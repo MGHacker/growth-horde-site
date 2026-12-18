@@ -1,0 +1,6 @@
+---
+// Mentions légales propres au domaine (texte : src/textes/mentions-legales.md).
+import PageLegale from '../components/PageLegale.astro';
+import { Content, frontmatter as fm } from '../textes/mentions-legales.md';
+---
+<PageLegale title={fm.title} titleSeo={fm.titleSeo} description={fm.description} path="/mentions-legales" maj={fm.maj}><Content /></PageLegale>

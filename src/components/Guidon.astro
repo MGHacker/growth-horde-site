@@ -1,0 +1,7 @@
+---
+// Étiquette en forme de fanion (guidon à queue d'aronde).
+interface Props { piste?: 'entreprises' | 'freelances' | 'encre'; as?: 'span' | 'p' }
+const { piste = 'encre', as: Tag = 'span' } = Astro.props;
+const cls = piste === 'entreprises' ? 'guidon guidon--red' : piste === 'freelances' ? 'guidon guidon--navy' : 'guidon';
+---
+<Tag class={cls}><slot /></Tag>

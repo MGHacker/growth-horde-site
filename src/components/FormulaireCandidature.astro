@@ -1,0 +1,147 @@
+---
+// La fiche freelance (deux minutes) : les champs dont les workflows n8n se servent pour filtrer les missions.
+// Sans JavaScript, le formulaire part quand même vers n8n, qui redirige vers la page merci.
+import { FORMULAIRES } from '../config';
+import { TERRAINS } from '../data/terrains';
+
+const RYTHMES = ['Temps plein', '3 à 4 jours par semaine', '1 à 2 jours par semaine', 'Ponctuel'];
+const DISPOS = ['Immédiate', 'Sous 1 mois', 'Sous 3 mois'];
+const STATUTS = ['Micro-entreprise', 'Entreprise individuelle', 'Société (SASU, EURL, SAS…)', 'Portage salarial', 'Autre'];
+const REMOTE = ['Full remote', 'Hybride', 'Sur site possible'];
+---
+<form
+  class="form"
+  data-form="candidature"
+  data-merci="/rejoindre/merci"
+  action={FORMULAIRES.candidature}
+  method="post"
+  enctype="multipart/form-data"
+  novalidate
+  aria-describedby="fiche-aide"
+>
+  <p id="fiche-aide" class="small muted">Tous les champs sont obligatoires, sauf la preuve. Comptez deux minutes.</p>
+
+  <input type="hidden" name="lead_magnet" value="candidature-horde" />
+  <input type="hidden" name="formulaire" value="fiche-site" />
+
+  <div class="row">
+    <div class="field">
+      <label for="prenom">Prénom</label>
+      <input id="prenom" name="prenom" type="text" autocomplete="given-name" required maxlength="60" aria-describedby="prenom-err" data-msg="Indiquez votre prénom." />
+      <p id="prenom-err" class="err" hidden></p>
+    </div>
+    <div class="field">
+      <label for="email">Email professionnel</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="email-err" data-msg="Indiquez un email valide, par exemple jean.dupont@exemple.fr." />
+      <p id="email-err" class="err" hidden></p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="terrain">Votre terrain principal</label>
+      <select id="terrain" name="terrain" required aria-describedby="terrain-hint terrain-err" data-msg="Choisissez votre terrain principal.">
+        <option value="">Choisir…</option>
+        {TERRAINS.map((t) => <option value={t.nom} data-slug={t.slug}>{t.nom}</option>)}
+        <option value="Autre">Autre</option>
+      </select>
+      <p id="terrain-hint" class="hint">Un seul : celui où vous êtes le plus solide.</p>
+      <p id="terrain-err" class="err" hidden></p>
+    </div>
+    <div class="field">
+      <label for="tjm_min">TJM minimum (€ HT par jour)</label>
+      <input id="tjm_min" name="tjm_min" type="number" inputmode="numeric" min="100" max="3000" step="10" required aria-describedby="tjm-hint tjm_min-err" data-msg="Indiquez votre TJM minimum, en euros HT, entre 100 et 3 000." />
+      <p id="tjm-hint" class="hint">En dessous, vous ne recevez pas la mission.</p>
+      <p id="tjm_min-err" class="err" hidden></p>
+    </div>
+  </div>
+
+  <fieldset class="field">
+    <legend>Vous travaillez aussi au forfait ?</legend>
+    <div class="choices">
+      <label class="choice"><input type="radio" name="forfait" value="Oui" required data-msg="Dites-moi si vous acceptez les missions au forfait." /><span>Oui</span></label>
+      <label class="choice"><input type="radio" name="forfait" value="Non" data-msg="Dites-moi si vous acceptez les missions au forfait." /><span>Non, TJM uniquement</span></label>
+    </div>
+    <p id="forfait-err" class="err" hidden></p>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Votre rythme possible</legend>
+    <div class="choices">
+      {RYTHMES.map((r, i) => (
+        <label class="choice"><input type="radio" name="rythme" value={r} required={i === 0} data-msg="Choisissez un rythme." /><span>{r}</span></label>
+      ))}
+    </div>
+    <p id="rythme-err" class="err" hidden></p>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Disponibilité</legend>
+    <div class="choices">
+      {DISPOS.map((d, i) => (
+        <label class="choice"><input type="radio" name="disponibilite" value={d} required={i === 0} data-msg="Choisissez une disponibilité." /><span>{d}</span></label>
+      ))}
+    </div>
+    <p id="disponibilite-err" class="err" hidden></p>
+  </fieldset>
+
+  <div class="row">
+    <div class="field">
+      <label for="statut">Statut</label>
+      <select id="statut" name="statut" required aria-describedby="statut-err" data-msg="Choisissez votre statut.">
+        <option value="">Choisir…</option>
+        {STATUTS.map((s) => <option value={s}>{s}</option>)}
+      </select>
+      <p id="statut-err" class="err" hidden></p>
+    </div>
+    <div class="field">
+      <label for="ville">Ville</label>
+      <input id="ville" name="ville" type="text" autocomplete="address-level2" required maxlength="80" aria-describedby="ville-err" data-msg="Indiquez votre ville." />
+      <p id="ville-err" class="err" hidden></p>
+    </div>
+  </div>
+
+  <fieldset class="field">
+    <legend>Préférence de travail</legend>
+    <div class="choices">
+      {REMOTE.map((r, i) => (
+        <label class="choice"><input type="radio" name="remote_pref" value={r} required={i === 0} data-msg="Choisissez une préférence de travail." /><span>{r}</span></label>
+      ))}
+    </div>
+    <p id="remote_pref-err" class="err" hidden></p>
+  </fieldset>
+
+  <div class="field">
+    <label for="site_web">Lien LinkedIn ou portfolio</label>
+    <input id="site_web" name="site_web" type="url" inputmode="url" autocomplete="url" required maxlength="300" placeholder="https://" aria-describedby="site_web-err" data-msg="Collez l'adresse complète, qui commence par https://." />
+    <p id="site_web-err" class="err" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="preuve">Une preuve (facultatif)</label>
+    <textarea id="preuve" name="preuve" maxlength="1200" aria-describedby="preuve-hint"></textarea>
+    <p id="preuve-hint" class="hint">Un résultat chiffré avec son contexte, ou le lien vers un cas. Exemple : « CPL divisé par deux en 3 mois pour un SaaS B2B, budget de 8 000 € par mois ».</p>
+  </div>
+
+  <div class="hp" aria-hidden="true">
+    <label for="website">Ne pas remplir ce champ</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <label class="consent-check">
+    <input type="checkbox" name="consentement" value="oui" required data-msg="Cochez la case pour que je puisse étudier votre fiche." />
+    <span>J'accepte que Growth Consult utilise ces informations pour étudier ma candidature, me proposer des missions et, si je deviens membre, présenter mon profil sans mon nom aux entreprises, y compris sur une page publique des membres disponibles. Je peux demander leur suppression à tout moment à contact@growthconsult.net. <a href="/confidentialite#candidature">Confidentialité</a></span>
+  </label>
+  <p id="consentement-err" class="err" hidden></p>
+
+  <p class="form-status" data-form-status role="alert" tabindex="-1" hidden></p>
+
+  <div>
+    <button type="submit" class="btn btn--navy" data-event="candidature_submit_click"><span data-label>Envoyer ma fiche</span> <span class="arrow" aria-hidden="true">→</span></button>
+    <p class="small muted form-note">Réponse sous deux jours ouvrés : le lien de la visio, ou un non avec la raison.</p>
+  </div>
+</form>
+
+<script>
+  import '../scripts/form';
+</script>

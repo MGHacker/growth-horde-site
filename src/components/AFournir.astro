@@ -1,0 +1,7 @@
+---
+// Contenu manquant : visible en preview, rien en production (le bloc parent doit aussi se masquer).
+import { IS_PROD } from '../config';
+interface Props { what: string }
+const { what } = Astro.props;
+---
+{!IS_PROD && <span class="a-fournir">[À FOURNIR : {what}]</span>}

@@ -1,0 +1,76 @@
+---
+// Gabarit commun : SEO (title, description, canonical, Open Graph, JSON-LD), en-tête, pied de page, consentement.
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Consent from '../components/Consent.astro';
+import { SITE, MESURE } from '../config';
+import { organization, website, person, breadcrumb, graph } from '../lib/schema';
+import { THEME_INIT } from '../lib/theme.mjs';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  og?: string;
+  ogAlt?: string;
+  noindex?: boolean;
+  jsonLd?: object[];
+  crumbs?: { name: string; href: string }[];
+  current?: string;
+}
+const { title, description, path, og = 'accueil', ogAlt, noindex = false, jsonLd = [], crumbs, current = path } = Astro.props;
+const canonical = `${SITE.url}${path === '/' ? '' : path}`;
+const ogImage = `${SITE.url}/og/${og}.png`;
+const nodes = [organization(), website(), person(), ...jsonLd];
+if (crumbs && crumbs.length > 1) nodes.push(breadcrumb(crumbs));
+const hasMesure = Boolean(MESURE.ga4 || MESURE.gtm || MESURE.hotjar || MESURE.clarity);
+---
+<!doctype html>
+<html lang="fr-FR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#F1ECDF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E0C07" media="(prefers-color-scheme: dark)" />
+    <script is:inline set:html={THEME_INIT}></script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Growth Horde" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt ?? title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {MESURE.gscVerification && <meta name="google-site-verification" content={MESURE.gscVerification} />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <script type="application/ld+json" set:html={graph(nodes)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <Header current={current} />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer showCookies={hasMesure} />
+    {hasMesure && <Consent />}
+    <script>
+      import '../scripts/utm';
+    </script>
+  </body>
+</html>

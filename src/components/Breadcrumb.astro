@@ -1,0 +1,27 @@
+---
+// Fil d'Ariane visible (le JSON-LD BreadcrumbList est produit par le layout).
+interface Props { items: { name: string; href?: string }[] }
+const { items } = Astro.props;
+---
+<nav class="breadcrumb wrap" aria-label="Fil d'Ariane">
+  <ol role="list">
+    {items.map((it, i) => (
+      <li>
+        {it.href && i < items.length - 1 ? <a href={it.href}>{it.name}</a> : <span aria-current="page">{it.name}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb { padding-top: 20px; }
+  /* Une seule ligne, quoi qu'il arrive : si le fil passait à la ligne à l'arrivée de Space Mono,
+     tout le hero descendrait (CLS). La page courante se tronque, son nom complet est dans le h1. */
+  .breadcrumb ol { display: flex; flex-wrap: nowrap; gap: 6px 10px; font-family: var(--font-mono); font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; }
+  .breadcrumb li { display: inline-flex; gap: 10px; align-items: center; flex: none; min-width: 0; white-space: nowrap; }
+  .breadcrumb li:last-child { flex: 0 1 auto; }
+  .breadcrumb [aria-current] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .breadcrumb li + li::before { content: '/'; color: var(--ink-muted); }
+  .breadcrumb a { color: var(--ink-muted); text-decoration: underline; }
+  .breadcrumb [aria-current] { color: var(--ink); font-weight: 700; }
+</style>

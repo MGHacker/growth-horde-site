@@ -1,0 +1,36 @@
+---
+// Agenda Calendly 20 min : façade sans JS tiers au chargement, iframe au clic seulement (le clic vaut accord pour les cookies de Calendly).
+import { CALENDLY } from '../config';
+interface Props { id?: string; merci?: string }
+const { id = 'reserver', merci = '/entreprises/merci' } = Astro.props;
+const src = `${CALENDLY.url}?${new URLSearchParams(CALENDLY.embedParams as unknown as Record<string, string>).toString()}`;
+const direct = `${CALENDLY.url}?utm_source=growth-horde.com&utm_medium=site&utm_campaign=growth-horde`;
+---
+<div class="calendly" id={id} data-calendly data-src={src} data-merci={merci}>
+  <div class="calendly__facade">
+    <p class="label calendly__kicker">Agenda de Mehdi · 20 min en visio</p>
+    <p class="calendly__title">Choisissez votre créneau</p>
+    <ul class="checks" role="list">
+      <li>Votre besoin : terrain, périmètre, budget, rythme.</li>
+      <li>Zéro engagement. Si aucun profil ne colle, je vous le dis.</li>
+      <li>Réponse sous deux jours ouvrés après l'appel.</li>
+    </ul>
+    <button type="button" class="btn btn--red" data-calendly-load data-event="book_call_click">Voir les créneaux disponibles <span class="arrow" aria-hidden="true">→</span></button>
+    <p class="small muted">L'agenda est géré par Calendly : en l'ouvrant, vous acceptez ses cookies, dont certains servent à sa mesure d'audience et à son marketing (<a href="/confidentialite#cookies">le détail</a>). Sans l'agenda, écrivez-moi à <a href="mailto:contact@growthconsult.net">contact@growthconsult.net</a>, je vous propose un créneau. <a href={direct} data-event="book_call_click" target="_blank" rel="noopener">Ouvrir l'agenda dans un nouvel onglet</a></p>
+  </div>
+  <div class="calendly__frame" data-calendly-frame></div>
+</div>
+
+<script>
+  import '../scripts/calendly';
+</script>
+
+<style>
+  .calendly { background: var(--panel); border: var(--bw) solid var(--ink); box-shadow: 8px 8px 0 var(--shadow-c); position: relative; }
+  .calendly__facade { padding: clamp(20px, 3vw, 32px); display: grid; gap: 16px; justify-items: start; }
+  .calendly__kicker { color: var(--red); }
+  .calendly__title { font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-h3); line-height: 1; }
+  .calendly.is-loaded .calendly__facade { display: none; }
+  .calendly__frame :global(iframe) { display: block; width: 100%; height: 760px; border: 0; background: var(--panel); }
+  @media (max-width: 640px) { .calendly__frame :global(iframe) { height: 1040px; } }
+</style>

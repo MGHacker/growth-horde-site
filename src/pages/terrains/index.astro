@@ -1,0 +1,90 @@
+---
+// Hub des 10 terrains : couvrez-vous mon besoin ? Plaques, fourchettes de TJM observées, maillage vers chaque page.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import CarteTerrain from '../../components/CarteTerrain.astro';
+import StickyCta from '../../components/StickyCta.astro';
+import { TERRAINS } from '../../data/terrains';
+import { SITE } from '../../config';
+
+const contenus = new Map((await getCollection('terrains')).map((e) => [e.id, e.data]));
+const fmt = (n: number) => n.toLocaleString('fr-FR');
+const tjmDe = (slug: string) => {
+  const d = contenus.get(slug);
+  if (!d) return undefined;
+  const { tjmMin, tjmMax } = d.tarifs;
+  return tjmMin && tjmMax ? `${fmt(tjmMin)} à ${fmt(tjmMax)} € HT / jour` : 'Surtout au forfait : pas de TJM public';
+};
+const jsonLd = [{
+  '@type': 'ItemList',
+  '@id': `${SITE.url}/terrains#liste`,
+  name: 'Les 10 terrains de la Growth Horde',
+  itemListElement: TERRAINS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `Freelance ${t.terme} senior`, url: `${SITE.url}/terrains/${t.slug}` })),
+}];
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Terrains', href: '/terrains' }];
+---
+<BaseLayout
+  title="Paid ads, SEO, outbound, IA : les 10 terrains | Growth Horde"
+  description="Paid ads, SEO et GEO, outbound, automatisation et IA, data et CRO… Les 10 terrains de la Growth Horde, avec les TJM seniors observés sur le marché."
+  path="/terrains"
+  og="terrains"
+  jsonLd={jsonLd}
+  crumbs={crumbs}
+>
+  <section class="page-hero" aria-labelledby="hero-t-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner">
+      <p class="guidon">Les terrains</p>
+      <h1 id="hero-t-titre">10 terrains <span class="t-red">de chasse.</span></h1>
+      <p class="lead">Chaque membre est référencé sur un terrain : celui où il est le plus solide. Une mission ne part que vers les membres dont la fiche correspond.</p>
+      <div class="cta-row">
+        <Button href="/entreprises#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button>
+        <Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button>
+      </div>
+    </div>
+  </section>
+
+  <div class="sticky-zone">
+    <Section id="liste" num="01" label="Les 10 terrains" title="Choisissez votre terrain.">
+      <ul class="plaques" role="list">
+        {TERRAINS.map((t) => <li><CarteTerrain terrain={t} headingLevel="h3" tjm={tjmDe(t.slug)} /></li>)}
+      </ul>
+      {contenus.size > 0 && (
+        <p class="small muted note-tjm">TJM seniors observés sur le marché, pas un barème. Chaque page terrain donne ses sources et sa date de relevé.</p>
+      )}
+    </Section>
+
+    <Section id="tri" num="02" label="Comment je trie" title="Le terrain d'abord, puis le reste." variant="panel">
+      <div class="cards">
+        <article class="fiche">
+          <h3 class="h3">Le terrain</h3>
+          <p>Chaque membre déclare un terrain principal, celui où il a le plus de preuves. Je le vérifie en visio.</p>
+        </article>
+        <article class="fiche">
+          <h3 class="h3">Le TJM</h3>
+          <p>Le freelance indique son TJM minimum. Si votre budget est en dessous de ce minimum, je ne vous le présente pas, et je ne lui fais pas perdre son temps.</p>
+        </article>
+        <article class="fiche">
+          <h3 class="h3">La disponibilité et le rythme</h3>
+          <p>Temps plein, quelques jours par semaine ou ponctuel. Un bon profil indisponible ne vous sert à rien.</p>
+        </article>
+      </div>
+      <p class="encadre"><strong>Votre besoin touche plusieurs terrains ?</strong> C'est fréquent. Dites-le pendant l'appel : on commence par celui qui débloque le reste.</p>
+    </Section>
+    <StickyCta mode="les-deux" />
+  </div>
+
+  <Section id="cta-final" num="03" label="On s'y met ?" title="Un terrain, un senior, 20 minutes pour cadrer.">
+    <div class="cta-row">
+      <Button href="/entreprises#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button>
+      <Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .note-tjm { margin-top: 18px; }
+  .encadre { margin-top: clamp(20px, 3vw, 32px); }
+</style>

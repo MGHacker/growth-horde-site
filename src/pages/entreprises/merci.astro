@@ -1,0 +1,47 @@
+---
+// Après la réservation Calendly : ce qu'il faut préparer pour l'appel. Page non indexée.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+---
+<BaseLayout
+  title="Rendez-vous réservé | Growth Horde"
+  description="Votre créneau de 20 minutes avec Mehdi Naceri est réservé. Voici les quatre points à préparer pour l'appel."
+  path="/entreprises/merci"
+  noindex
+>
+  <section class="page-hero" data-piste="entreprises" aria-labelledby="merci-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner">
+      <p class="guidon guidon--red">C'est réservé</p>
+      <h1 id="merci-titre">À très vite, <span class="t-red">en visio.</span></h1>
+      <p class="lead">Vous recevez la confirmation et le lien de la visio par email. D'ici là, quatre points à avoir en tête : 20 minutes passent vite.</p>
+    </div>
+  </section>
+
+  <Section id="preparer" num="01" label="Pour l'appel" title="Ce que je vais vous demander." piste="entreprises">
+    <ol class="etapes etapes--row" role="list">
+      <li><h3>Le terrain</h3><p>Paid ads, SEO, outbound, data… Où est le blocage, et qu'avez-vous déjà essayé ?</p></li>
+      <li><h3>Le périmètre</h3><p>Ce que le freelance doit livrer, et comment vous saurez que c'est réussi.</p></li>
+      <li><h3>Le budget</h3><p>Au TJM ou au forfait, une fourchette suffit. Elle m'évite de vous présenter un profil hors budget.</p></li>
+      <li><h3>Le rythme</h3><p>Temps plein, quelques jours par semaine ou ponctuel. Et la date de démarrage idéale.</p></li>
+    </ol>
+    <p class="encadre">Après l'appel, je reviens vers vous <strong>sous deux jours ouvrés</strong> : avec un membre dont la fiche colle, ou avec un non franc.</p>
+    <div class="cta-row">
+      <Button href="/formules" variant="red" event="merci_formules_click">Comparer les formules</Button>
+      <a class="link-arrow" href="/terrains">Voir les 10 terrains</a>
+    </div>
+  </Section>
+
+  <Section id="renvoi" num="02" label="Un dernier mot" title="Vous connaissez un freelance growth senior ?" variant="panel" piste="freelances">
+    <div class="merci-renvoi">
+      <p>La Horde cherche des seniors sur 10 terrains. Envoyez-lui la page : la fiche prend deux minutes, et l'entrée est gratuite.</p>
+      <Button href="/rejoindre" variant="navy" event="merci_renvoi_freelance_click">La page pour rejoindre la Horde</Button>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .encadre { margin-top: clamp(20px, 3vw, 32px); }
+  .merci-renvoi { display: grid; gap: 18px; justify-items: start; }
+</style>

@@ -1,0 +1,87 @@
+{
+  "entreprises-prix": {
+    "public": "entreprises",
+    "q": "Combien ça coûte ?",
+    "a": "<p>L'appel de 20 minutes est gratuit et sans engagement. Ensuite, deux formules, zéro frais d'entrée.</p><p><strong>Pilotée</strong> : Growth Consult vous facture, le freelance touche 80 % du prix HT. Exemple : un freelance à 500 € HT par jour vous coûte 625 € HT par jour.</p><p><strong>Placée</strong> : vous payez le freelance en direct et versez à Growth Consult 10 % HT de ses factures pendant 12 mois (50 € HT par jour si vous êtes une ESN). Exemple : 500 € HT au freelance et 50 € HT à Growth Consult par jour.</p><p>La commission est écrite dans le contrat. <a href=\"/formules\">Voir le détail des formules</a>.</p>"
+  },
+  "entreprises-delai": {
+    "public": "entreprises",
+    "q": "Sous quel délai avez-vous un profil ?",
+    "a": "<p>Après l'appel de 20 minutes, je reviens vers vous sous deux jours ouvrés. Avec un membre dont la fiche colle à votre besoin, ou avec un non franc. Vous rencontrez ensuite le freelance, 30 minutes à trois, avant toute signature.</p>"
+  },
+  "entreprises-aucunProfil": {
+    "public": "entreprises",
+    "q": "Et si aucun profil ne colle ?",
+    "a": "<p>Je vous le dis franchement, sans vous vendre un profil à côté. Parfois, un autre format convient mieux : je vous oriente vers celui de <a href=\"https://growthconsult.net\">Growth Consult</a> qui répond à votre besoin. Zéro engagement dans tous les cas.</p>"
+  },
+  "entreprises-remplacement": {
+    "public": "entreprises",
+    "q": "Et si ça ne colle pas en cours de mission ?",
+    "a": "<p>Vous me le dites. Je fais le point avec vous et le freelance sous deux jours ouvrés. Si le problème tient, je vous propose un autre membre du même terrain, sans frais de remplacement. Les jours déjà faits restent dus.</p><p>En formule pilotée, je gère le remplacement de bout en bout. En formule placée, je vous présente un nouveau profil ; la fin du premier contrat suit ses propres conditions.</p>"
+  },
+  "entreprises-garantie": {
+    "public": "entreprises",
+    "q": "Garantissez-vous des résultats ?",
+    "a": "<p>Non, et méfiez-vous de qui le fait. En formule pilotée, Growth Consult s'engage sur les moyens : un senior qui a déjà fait ses preuves ailleurs, un cadre écrit avant le premier jour, un suivi par moi. Le résultat dépend aussi de votre produit, de votre marché et de vos données.</p>"
+  },
+  "entreprises-distance": {
+    "public": "entreprises",
+    "q": "Le travail se fait à distance ?",
+    "a": "<p>Oui, par défaut : France, Belgique, Suisse, Luxembourg ou full remote. Si votre mission demande de la présence sur site, dites-le pendant l'appel : c'est un critère de sélection.</p>"
+  },
+  "entreprises-forfait": {
+    "public": "entreprises",
+    "q": "Au TJM ou au forfait ?",
+    "a": "<p>Les deux. Une mission peut se payer à la journée, ou au forfait pour un livrable défini. Les formules s'appliquent de la même façon. En pilotée, le freelance touche 80 % du prix HT. En placée, Growth Consult perçoit 10 % HT des factures pendant 12 mois.</p>"
+  },
+  "entreprises-contournement": {
+    "public": "entreprises",
+    "q": "Puis-je travailler en direct avec le freelance ensuite ?",
+    "a": "<p>Si je vous présente un membre, vous ne travaillez pas avec lui sans passer par l'une des deux formules, pendant 12 mois. C'est la clause de non-contournement, écrite dans le contrat. La formule placée existe justement pour signer en direct avec lui.</p>"
+  },
+  "entreprises-qui": {
+    "public": "entreprises",
+    "q": "Qui sont les freelances de la Horde ?",
+    "a": "<p>Des seniors, experts d'un terrain, qui ont déjà fait leurs preuves ailleurs. Je les ai tous vus en visio avant de les référencer. Des humains, choisis un par un : pas une base de profils, pas une liste de 40 CV à trier.</p>"
+  },
+  "freelances-prix": {
+    "public": "freelances",
+    "q": "Combien ça coûte de rejoindre la Horde ?",
+    "a": "<p>Rien. L'entrée est gratuite, sans frais. En formule pilotée, vous touchez 80 % du prix HT payé par le client. En formule placée, vous facturez le client en direct à votre tarif, et c'est lui qui verse la commission de Growth Consult : 0 € à votre charge.</p>"
+  },
+  "freelances-exclusivite": {
+    "public": "freelances",
+    "q": "Dois-je être exclusif ?",
+    "a": "<p>Non. Vous gardez votre statut, vos autres clients et votre TJM. Quand une mission colle à votre fiche, je vous la propose. Vous dites oui ou non.</p>"
+  },
+  "freelances-debutant": {
+    "public": "freelances",
+    "q": "Je débute en freelance, je peux candidater ?",
+    "a": "<p>Pas encore. La Horde réunit des seniors, avec un vrai track record et de l'autonomie sur leur terrain. Si vous débutez, commencez par <a href=\"https://growthconsult.net/blog\">le blog</a>, la newsletter <a href=\"https://ledgrowth.substack.com/\">Led Growth</a> et les <a href=\"https://growthloupe.com\">formations Growth Loupe</a>. Revenez quand vous aurez des résultats à montrer.</p>"
+  },
+  "freelances-origine": {
+    "public": "freelances",
+    "q": "D'où viennent les missions ?",
+    "a": "<p>D'une veille quotidienne sur LinkedIn, Collective, Codeur.com et Malt, du réseau Growth Consult et des demandes que les entreprises m'envoient directement. À distance par défaut : France, Belgique, Suisse, Luxembourg ou full remote.</p>"
+  },
+  "freelances-selection": {
+    "public": "freelances",
+    "q": "Comment se passe la sélection ?",
+    "a": "<p>Vous envoyez votre fiche. Je la lis moi-même et je réponds sous deux jours ouvrés : une invitation à la visio, ou un non avec la raison. En visio, on se découvre, je vous explique tout et je vous offre un mini-audit de positionnement. Réponse finale sous deux jours ouvrés après la visio.</p>"
+  },
+  "freelances-parrainage": {
+    "public": "freelances",
+    "q": "Je peux être payé pour apporter une mission ?",
+    "a": "<p>Oui, une fois membre. Vous apportez une mission et un freelance de la Horde la signe : vous touchez 5 % de son TJM pendant 12 mois. Exemple : 25 € HT par jour facturé pour un TJM de 500 € HT, soit 500 € HT par mois sur une mission de 20 jours par mois. C'est Growth Consult qui paie, pas le client, pas le freelance.</p>"
+  },
+  "freelances-forfait": {
+    "public": "freelances",
+    "q": "Les missions sont au TJM ou au forfait ?",
+    "a": "<p>Les deux. Dites dans votre fiche si vous acceptez le forfait. Votre TJM minimum sert de filtre : en dessous, la mission ne vous est pas proposée.</p>"
+  },
+  "freelances-apports": {
+    "public": "freelances",
+    "q": "Qu'est-ce que la Horde m'apporte, en plus des missions ?",
+    "a": "<p>Un contrat tripartite clair (client, freelance, Growth Consult), la communauté Skool Growth Loupe, les playbooks et templates, la newsletter Led Growth, les formations Growth Loupe, et le parrainage rémunéré quand vous apportez une mission.</p>"
+  }
+}

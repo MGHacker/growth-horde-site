@@ -1,0 +1,22 @@
+---
+// Bouton-lien. event = nom de l'événement de mesure envoyé au clic (ex. book_call_click).
+interface Props {
+  href: string;
+  variant?: 'red' | 'navy' | 'neutral' | 'piste';
+  size?: 'normal' | 'small';
+  block?: boolean;
+  event?: string;
+  arrow?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'neutral', size = 'normal', block = false, event, arrow = true, class: extra, ...rest } = Astro.props;
+const isExternal = /^https?:\/\//.test(href);
+---
+<a
+  href={href}
+  class:list={['btn', variant !== 'neutral' && `btn--${variant}`, size === 'small' && 'btn--small', block && 'btn--block', extra]}
+  data-event={event}
+  rel={isExternal ? 'noopener' : undefined}
+  {...rest}
+><span><slot /></span>{arrow && <span class="arrow" aria-hidden="true">→</span>}</a>

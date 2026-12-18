@@ -1,0 +1,28 @@
+---
+// Après le brief écrit (formulaire n8n « Déposer une mission ») : proposer les 20 minutes tout de suite. Non indexée.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import EmbedCalendly from '../../components/EmbedCalendly.astro';
+---
+<BaseLayout
+  title="Besoin bien reçu | Growth Horde"
+  description="Votre besoin est bien reçu. Mehdi Naceri le relit lui-même et revient vers vous sous deux jours ouvrés. Pour aller plus vite : 20 minutes en visio."
+  path="/entreprises/merci-brief"
+  noindex
+>
+  <section class="page-hero" data-piste="entreprises" aria-labelledby="merci-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner">
+      <p class="guidon guidon--red">Besoin reçu</p>
+      <h1 id="merci-titre">Je relis votre besoin <span class="t-red">moi-même.</span></h1>
+      <p class="lead">Je reviens vers vous sous deux jours ouvrés. Pour aller plus vite, réservez 20 minutes : on cadre le terrain, le périmètre, le budget et le rythme de vive voix.</p>
+      <p class="renvoi" data-piste="freelances">Vous êtes freelance growth ? <a href="/rejoindre">Rejoindre la Horde</a></p>
+    </div>
+  </section>
+
+  <Section id="appel" num="01" label="Pour aller plus vite" title="20 minutes, et on avance." piste="entreprises">
+    <div class="narrow-col">
+      <EmbedCalendly />
+    </div>
+  </Section>
+</BaseLayout>

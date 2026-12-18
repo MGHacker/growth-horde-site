@@ -1,0 +1,15 @@
+# Dépendances et builds
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# Environnement local (ne jamais committer de secrets)
+.env
+.env.*
+!.env.example
+
+# Divers
+.DS_Store
+npm-debug.log*
+lighthouse/

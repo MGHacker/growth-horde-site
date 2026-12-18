@@ -1,0 +1,353 @@
+---
+// Accueil : aiguiller les deux publics en 5 secondes, puis convaincre (garant, terrains, parcours, formules, règles).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import CarteTerrain from '../components/CarteTerrain.astro';
+import Garant from '../components/Garant.astro';
+import Avis from '../components/Avis.astro';
+import FAQ from '../components/FAQ.astro';
+import StickyCta from '../components/StickyCta.astro';
+import { TERRAINS } from '../data/terrains';
+import { REGLES } from '../data/regles';
+import { faqs } from '../lib/faq';
+import { faqPage, service } from '../lib/schema';
+
+const faqE = await faqs('entreprises', ['prix', 'delai', 'aucunProfil', 'distance']);
+const faqF = await faqs('freelances', ['prix', 'exclusivite', 'debutant', 'origine']);
+const jsonLd = [
+  service({
+    name: 'Growth Horde : freelances growth seniors sélectionnés',
+    description: 'Mehdi Naceri sélectionne pour vous un freelance growth senior sur 10 terrains (paid ads, SEO et GEO, outbound, automatisation et IA, data et CRO…), parmi des profils déjà vus en visio.',
+    path: '/',
+    audience: 'Startups, PME et scale-ups',
+  }),
+  faqPage('/', [...faqE, ...faqF]),
+];
+---
+<BaseLayout
+  title="Growth Horde : freelances growth seniors, choisis un par un"
+  description="Des freelances growth seniors, que Mehdi Naceri sélectionne un par un. Entreprises : un profil fiable, vite. Freelances : des missions qui collent."
+  path="/"
+  og="accueil"
+  jsonLd={jsonLd}
+>
+  <!-- Hero mix A+B : papier, courbes de niveau et portrait tamponné (A) ; titre géant, filet et bandes pleine largeur (B). -->
+  <section class="hero" aria-labelledby="hero-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <p class="hero__kicker"><span class="guidon">La Growth Horde</span><span class="label">Pas une plateforme. Un collectif.</span></p>
+      <h1 id="hero-titre" class="hero__title"><span class="hero__l">Des freelances growth</span> <span class="hero__l">seniors, sélectionnés</span> <span class="hero__l t-red">un&nbsp;par&nbsp;un.</span></h1>
+      <figure class="hero__garant">
+        <div class="hero__photo">
+          <img src="/images/mehdi-cutout-460.webp" srcset="/images/mehdi-cutout-240.webp 240w, /images/mehdi-cutout-460.webp 460w" sizes="(min-width: 960px) 220px, 72px" width="460" height="460" alt="Portrait de Mehdi Naceri" decoding="async" />
+        </div>
+        <div class="hero__meta">
+          <p class="hero__tampon" aria-hidden="true"><span>Sélection</span><span>Mehdi Naceri</span></p>
+          <figcaption><strong>Mehdi Naceri</strong><span>Freelance growth depuis 2012</span><span>CEO de Growth&nbsp;Consult</span></figcaption>
+        </div>
+      </figure>
+      <div class="hero__rule" aria-hidden="true"></div>
+      <p class="lead hero__lead">Je les choisis sur fiche, puis en visio, sur 10&nbsp;terrains. <strong class="t-red">Entreprises&#8239;:</strong> un profil fiable, vite. <strong class="t-navy">Freelances&#8239;:</strong> des missions qui collent.</p>
+    </div>
+    <div class="portes">
+      <a class="porte porte--entreprises" href="/entreprises#reserver" data-event="book_call_click">
+        <span class="porte__label">Entreprises</span>
+        <span class="porte__title">Je cherche un freelance growth</span>
+        <span class="porte__note">20&nbsp;min en visio, zéro engagement.</span>
+        <span class="porte__btn"><span class="porte__btn-txt">Réserver mes 20&nbsp;minutes</span><span class="porte__arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="porte porte--freelances" href="/rejoindre#fiche" data-event="porte_freelances_click">
+        <span class="porte__label">Freelances</span>
+        <span class="porte__title">Je suis freelance growth senior</span>
+        <span class="porte__note">Une fiche de deux minutes, entrée gratuite.</span>
+        <span class="porte__btn"><span class="porte__btn-txt">Candidater en 2&nbsp;minutes</span><span class="porte__arrow" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="sticky-zone">
+    <Section id="pourquoi" num="01" label="Pourquoi la Horde" title="Je fais le tri des deux côtés.">
+      <div class="grid-2 tri">
+        <div class="fiche fiche--piste" data-piste="entreprises">
+          <p class="label t-red">Côté entreprises</p>
+          <p>Trouver un bon freelance growth, c'est des semaines de sourcing et des dizaines de profils à trier. Vous avez mieux à faire.</p>
+        </div>
+        <div class="fiche fiche--piste" data-piste="freelances">
+          <p class="label t-navy">Côté freelances</p>
+          <p>Trouver la mission suivante, c'est du temps passé à chercher au lieu de faire. Vous aussi, vous avez mieux à faire.</p>
+        </div>
+      </div>
+      <p class="lead tri__line">Je ne mets en relation que ce qui colle : le terrain, le TJM, la disponibilité, le rythme.</p>
+      <p class="tri__reseau">Une centaine de freelances seniors dans mon réseau. Chaque année, des milliers de missions growth passent sur LinkedIn, Collective, Codeur.com et Malt. Je les trie chaque jour.</p>
+      <div class="garant-wrap"><Garant /></div>
+      <h3 class="avis-title">Ce que mes clients disent de moi et de Growth Consult</h3>
+      <Avis ids={['sghaier', 'paoli', 'dolat']} />
+      <div class="cta-row">
+        <Button href="/entreprises" variant="red" event="cta_entreprises_click">Trouver mon freelance growth</Button>
+        <Button href="/rejoindre" variant="navy" event="cta_freelances_click">Rejoindre la Horde</Button>
+      </div>
+    </Section>
+
+    <Section id="terrains" num="02" label="Les terrains" title="10 terrains de chasse." variant="panel">
+      <p class="lead sec-intro">Chaque membre est référencé sur son terrain. Une mission ne part que vers les membres dont la fiche correspond. Les 10 terrains sont couverts.</p>
+      <ul class="plaques" role="list">
+        {TERRAINS.map((t) => <li><CarteTerrain terrain={t} /></li>)}
+      </ul>
+      <div class="cta-row"><a class="link-arrow" href="/terrains">Voir les 10 terrains en détail</a></div>
+    </Section>
+
+    <Section id="comment" num="03" label="Comment ça marche" title="Du besoin à la mission, sans semaines de sourcing.">
+      <div class="grid-2 parcours">
+        <div class="parcours__col" data-piste="entreprises">
+          <p class="guidon guidon--red">Entreprises</p>
+          <h3 class="h3 parcours__title t-red">Un profil fiable, vite.</h3>
+          <ol class="etapes" role="list">
+            <li><h4>Vous décrivez le besoin</h4><p>20 min en visio : terrain, périmètre, budget, rythme.</p></li>
+            <li><h4>Je sélectionne le bon membre</h4><p>Parmi des profils déjà vus en visio. Pas une liste de 40 CV à trier.</p></li>
+            <li><h4>Vous le rencontrez</h4><p>30 minutes à trois, avant toute signature.</p></li>
+            <li><h4>On signe, vous démarrez</h4><p>Le cadre est écrit avant le premier jour.</p></li>
+          </ol>
+          <p class="encadre"><strong>Zéro engagement.</strong> Si aucun profil ne colle, je vous le dis franchement, ou je vous oriente vers <a href="https://growthconsult.net">un autre format</a>.</p>
+        </div>
+        <div class="parcours__col" data-piste="freelances">
+          <p class="guidon guidon--navy">Freelances</p>
+          <h3 class="h3 parcours__title t-navy">Des missions qui collent.</h3>
+          <ol class="etapes" role="list">
+            <li><h4>La fiche</h4><p>Terrain, TJM, rythme, statut. Deux minutes.</p></li>
+            <li><h4>La visio</h4><p>Si votre fiche colle, je vous invite sous deux jours ouvrés (sinon, un non avec la raison). On se découvre, je vous explique tout, mini-audit de positionnement offert.</p></li>
+            <li><h4>La validation</h4><p>Réponse sous deux jours ouvrés, oui ou non, avec la raison.</p></li>
+            <li><h4>La mission</h4><p>Une mission colle à votre fiche : je vous la propose, vous dites oui ou non. Je choisis ensuite qui je présente au client.</p></li>
+          </ol>
+          <p class="encadre"><strong>Zéro exclusivité.</strong> Vous gardez votre statut, vos autres clients et votre TJM. Entrée gratuite.</p>
+        </div>
+      </div>
+      <div class="cta-row">
+        <Button href="/entreprises#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button>
+        <Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button>
+      </div>
+    </Section>
+
+    <Section id="formules" num="04" label="Les formules" title="Deux formules, zéro frais d'entrée." variant="panel">
+      <div class="grid-2">
+        <article class="fiche formule">
+          <p class="fiche__code">Formule 1</p>
+          <h3 class="h3">Pilotée</h3>
+          <p>Vous signez avec Growth Consult, qui vous facture. Le freelance intervient en sous-traitance acceptée, sous mon pilotage, et touche 80 % du prix HT. Growth Consult se porte garant de la mission.</p>
+          <p class="formule__ex"><span class="label">Exemple</span> Freelance à 500 € HT par jour : vous payez 625 € HT par jour.</p>
+        </article>
+        <article class="fiche formule">
+          <p class="fiche__code">Formule 2</p>
+          <h3 class="h3">Placée</h3>
+          <p>Vous signez en direct avec le freelance et versez à Growth Consult 10 % HT de ses factures pendant 12 mois (50 € HT par jour si vous êtes une ESN). 0 € à sa charge, son tarif reste intact.</p>
+          <p class="formule__ex"><span class="label">Exemple</span> Freelance à 500 € HT par jour : 500 € HT au freelance et 50 € HT à Growth Consult.</p>
+        </article>
+      </div>
+      <p class="formules__foot">Au TJM ou au forfait, les deux formules s'appliquent. La commission est écrite dans le contrat. Non-contournement de 12 mois côté client.</p>
+      <div class="cta-row">
+        <Button href="/entreprises#reserver" variant="red" event="book_call_click">En parler en 20 minutes</Button>
+        <Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button>
+        <a class="link-arrow" href="/formules">Comparer les formules</a>
+      </div>
+    </Section>
+
+    <Section id="regles" num="05" label="Les règles du jeu" title="Les mêmes règles des deux côtés.">
+      <ol class="regles" role="list">
+        {REGLES.map((r, i) => (
+          <li class="regle">
+            <span class="regle__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="regle__nom">{r.nom}</h3>
+            <p>{r.def}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="cta-row"><a class="link-arrow" href="/manifeste">Lire le manifeste</a></div>
+    </Section>
+
+    <Section id="faq" num="06" label="Questions fréquentes" title="Vos questions, mes réponses." variant="panel">
+      <div class="grid-2 faq-cols">
+        <div>
+          <h3 class="faq-cols__title t-red">Entreprises</h3>
+          <FAQ items={faqE} piste="entreprises" />
+          <div class="cta-row"><Button href="/entreprises#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button></div>
+        </div>
+        <div>
+          <h3 class="faq-cols__title t-navy">Freelances</h3>
+          <FAQ items={faqF} piste="freelances" />
+          <div class="cta-row"><Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button></div>
+        </div>
+      </div>
+    </Section>
+    <StickyCta mode="les-deux" />
+  </div>
+
+  <Section id="cta-final" num="07" label="On s'y met ?" title="La croissance ne se hacke pas. Elle se construit.">
+    <div class="grid-2 final">
+      <div class="final__panel" data-piste="entreprises">
+        <p class="label t-red">Entreprises</p>
+        <p class="final__title">20 minutes pour cadrer votre besoin.</p>
+        <p class="muted">20 min · en visio · zéro engagement</p>
+        <Button href="/entreprises#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button>
+      </div>
+      <div class="final__panel" data-piste="freelances">
+        <p class="label t-navy">Freelances</p>
+        <p class="final__title">Une fiche, deux minutes.</p>
+        <p class="muted">entrée gratuite · zéro exclusivité</p>
+        <Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  /* ---------- Hero mix A+B ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    /* taille du titre : pilote aussi la taille du portrait, pour qu'il tienne toujours à côté de « un par un. » */
+    --h1fs: clamp(2.5rem, 11.4vw, 3.6rem);
+    --h1lh: 1.08;
+    /* couleurs fixes des bandes : identiques en clair et en sombre (contrastes AA vérifiés) */
+    --b-red: #C21A12; --b-navy: #1E3A5F; --b-paper: #F1ECDF; --b-ink: #15120B;
+  }
+  .hero__grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    padding-block: clamp(22px, 3.6vw, 48px) clamp(18px, 1.8vw, 26px);
+  }
+  .hero__kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .hero__title { margin-top: clamp(12px, 1.4vw, 20px); font-size: var(--h1fs); line-height: var(--h1lh); text-wrap: wrap; }
+  .hero__rule { height: var(--bw); background: var(--ink); margin-top: clamp(18px, 2vw, 28px); }
+  .hero__lead { margin-top: clamp(14px, 1.6vw, 22px); max-width: 60ch; }
+  .hero__lead strong { font-weight: 700; }
+  .hero__lead .t-red { color: var(--red-text); }
+
+  /* Portrait tamponné (A) */
+  .hero__garant { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 14px; margin-top: 20px; }
+  .hero__photo { border: var(--bw) solid var(--ink); background: #E7E1D1; aspect-ratio: 1; overflow: hidden; }
+  .hero__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hero__meta { display: grid; gap: 8px; justify-items: start; }
+  .hero__tampon {
+    display: inline-block; color: var(--ink); background: var(--paper);
+    border: var(--bw) solid currentColor; outline: 2px solid currentColor; outline-offset: 2px;
+    padding: 5px 9px; margin: 4px 0 0 4px;
+    font-family: var(--font-mono); font-weight: 700; font-size: .6875rem; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase;
+    transform: rotate(-4deg); white-space: nowrap;
+  }
+  .hero__tampon span { display: block; }
+  .hero__garant figcaption { font-family: var(--font-mono); font-size: .75rem; line-height: 1.45; }
+  .hero__garant figcaption strong { display: none; }
+  .hero__garant figcaption span { display: block; }
+
+  /* Bandes pleine largeur (B) */
+  .portes { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .porte {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'label btn' 'title btn' 'note note';
+    align-items: center; gap: 6px 16px;
+    padding: 16px var(--gutter) 18px; color: var(--b-paper); text-decoration: none;
+  }
+  .porte--entreprises { background: var(--b-red); }
+  .porte--freelances { background: var(--b-navy); }
+  .porte__label {
+    grid-area: label; justify-self: start; padding: 5px 9px; background: var(--b-paper);
+    font-family: var(--font-mono); font-weight: 700; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2;
+  }
+  .porte--entreprises .porte__label { color: var(--b-red); }
+  .porte--freelances .porte__label { color: var(--b-navy); }
+  .porte__title { grid-area: title; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.75rem); line-height: .98; letter-spacing: .005em; max-width: 15ch; }
+  .porte__note { grid-area: note; font-size: .9375rem; font-weight: 500; line-height: 1.35; }
+  .porte__btn {
+    grid-area: btn; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-width: 52px; min-height: 52px; padding: 0 12px;
+    background: var(--b-paper); color: var(--b-ink); border: var(--bw) solid var(--b-ink); box-shadow: 5px 5px 0 var(--b-ink);
+    font-weight: 700; font-size: 1rem; line-height: 1.2;
+    transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
+  }
+  .porte__btn-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .porte__arrow { font-family: var(--font-mono); font-size: 1.375rem; line-height: 1; }
+  .porte:hover .porte__btn { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--b-ink); }
+  .porte:active .porte__btn { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--b-ink); }
+  .porte:focus-visible { outline: 3px solid var(--b-paper); outline-offset: -9px; }
+
+  @media (min-width: 760px) {
+    .portes { grid-template-columns: 1fr 1fr; }
+    .porte {
+      grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'label label' 'title title' 'note btn';
+      align-content: start; gap: 10px 20px; padding: 20px 28px 24px;
+    }
+    /* le contenu des bandes s'aligne sur la grille du site (même bord que .wrap) */
+    .porte--entreprises { padding-left: max(var(--gutter), calc(100% - var(--max) / 2)); }
+    .porte--freelances { padding-right: max(var(--gutter), calc(100% - var(--max) / 2)); }
+    .porte__title { max-width: none; font-size: clamp(1.625rem, 1rem + 1.6vw, 2.375rem); }
+    .porte__btn { padding: 0 16px 0 18px; justify-self: end; }
+    .porte__btn-txt { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  }
+  @media (min-width: 760px) and (max-width: 1099px) {
+    .porte { grid-template-areas: 'label' 'title' 'note' 'btn'; grid-template-columns: minmax(0, 1fr); }
+    .porte__btn { justify-self: start; margin-top: 4px; }
+  }
+
+  @media (min-width: 960px) {
+    /* B : titre géant sur trois lignes ; « un par un. » est court, le portrait se loge à sa droite */
+    .hero { --h1fs: clamp(4rem, 7.6vw, 6.75rem); --h1lh: 1.04; }
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'kicker kicker' 'title title' 'rule garant' 'lead garant';
+      column-gap: 32px;
+    }
+    .hero__kicker { grid-area: kicker; }
+    .hero__title { grid-area: title; }
+    .hero__l { display: block; }
+    /* le filet s'arrête avant le tampon et la légende : rien ne le chevauche, quelle que soit la largeur */
+    .hero__rule { grid-area: rule; }
+    .hero__lead { grid-area: lead; }
+    .hero__garant {
+      grid-area: garant; z-index: 1; align-self: start;
+      /* remonte d'une ligne de titre : le haut du portrait s'aligne sur « un par un. » */
+      margin-top: calc(-1 * var(--h1fs) * var(--h1lh));
+      grid-template-columns: auto calc(var(--h1fs) * 1.9);
+      align-items: start; gap: 18px;
+    }
+    .hero__photo { grid-column: 2; grid-row: 1; }
+    .hero__meta { grid-column: 1; grid-row: 1; gap: 14px; padding-top: calc(var(--h1fs) * .12); }
+    .hero__tampon { font-size: .875rem; padding: 8px 13px; outline-offset: 3px; margin: 0; }
+    .hero__garant figcaption { font-size: var(--fs-label); line-height: 1.5; }
+    .hero__garant figcaption strong { display: block; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__tampon { animation: tampon 220ms var(--ease) 120ms both; }
+    @keyframes tampon { from { transform: rotate(-9deg) scale(1.18); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .porte:hover .porte__btn, .porte:active .porte__btn { transform: none; } }
+
+  .tri { margin-bottom: clamp(20px, 3vw, 32px); }
+  .tri .label { margin-bottom: 8px; }
+  .tri__line { margin-top: 8px; }
+  .tri__reseau { margin-top: 12px; color: var(--ink-muted); }
+  .garant-wrap { margin-top: clamp(28px, 4vw, 44px); }
+  .avis-title { margin: clamp(32px, 4vw, 48px) 0 16px; font-size: 1.125rem; }
+
+  .plaques { display: grid; gap: clamp(14px, 2vw, 22px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+  @media (min-width: 1100px) { .plaques { grid-template-columns: repeat(5, 1fr); } }
+
+  .parcours__col { display: grid; gap: 18px; align-content: start; }
+  .parcours__title { margin-bottom: 4px; }
+
+  .formule { display: grid; gap: 12px; align-content: start; }
+  .formule__ex { border-top: var(--bw-thin) solid var(--ink); padding-top: 12px; font-weight: 500; }
+  .formule__ex .label { display: block; color: var(--ink-muted); margin-bottom: 4px; }
+  .formules__foot { margin-top: clamp(20px, 3vw, 28px); font-weight: 700; max-width: none; }
+
+  .regles { display: grid; gap: 0; border-top: var(--bw) solid var(--ink); }
+  .regle { display: grid; grid-template-columns: 64px minmax(0, 220px) 1fr; gap: 8px 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  .regle__num { font-family: var(--font-mono); font-weight: 700; color: var(--red); }
+  .regle__nom { font-size: 1.125rem; }
+  @media (max-width: 720px) { .regle { grid-template-columns: 48px 1fr; } .regle p { grid-column: 2; } }
+
+  .faq-cols { align-items: start; }
+  .faq-cols__title { font-family: var(--font-display); text-transform: uppercase; font-weight: 400; font-size: var(--fs-h3); margin-bottom: 16px; }
+
+  .final__panel { display: grid; gap: 12px; justify-items: start; align-content: start; background: var(--panel); border: var(--bw) solid var(--ink); border-top: 10px solid var(--piste); padding: clamp(20px, 3vw, 32px); }
+  .final__title { font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-h3); line-height: 1; }
+</style>

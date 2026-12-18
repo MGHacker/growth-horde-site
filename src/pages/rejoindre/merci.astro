@@ -1,0 +1,53 @@
+---
+// Après l'envoi de la fiche freelance : la suite, et de quoi patienter utilement. Non indexée.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import { LIENS } from '../../config';
+---
+<BaseLayout
+  title="Fiche bien reçue | Growth Horde"
+  description="Votre fiche est bien reçue. Mehdi Naceri la lit lui-même et vous répond sous deux jours ouvrés : le lien de la visio, ou un non avec la raison."
+  path="/rejoindre/merci"
+  noindex
+>
+  <section class="page-hero" data-piste="freelances" aria-labelledby="merci-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner">
+      <p class="guidon guidon--navy">Fiche reçue</p>
+      <h1 id="merci-titre">Je lis votre fiche <span class="t-navy">moi-même.</span></h1>
+      <p class="lead">Vous avez ma réponse sous deux jours ouvrés, par email : le lien de la visio, ou un non avec la raison. Pensez à vérifier vos spams.</p>
+    </div>
+  </section>
+
+  <Section id="attente" num="01" label="En attendant" title="De quoi patienter utilement." piste="freelances">
+    <div class="cards">
+      <article class="fiche">
+        <h3 class="h3">Le manifeste</h3>
+        <p>Les cinq règles de la Horde, et d'où elle vient. Si elles ne vous parlent pas, autant le savoir avant la visio.</p>
+        <a class="link-arrow" href="/manifeste">Lire le manifeste</a>
+      </article>
+      <article class="fiche">
+        <h3 class="h3">Led Growth</h3>
+        <p>Ma newsletter : des systèmes growth qui tiennent, chiffres à l'appui.</p>
+        <a class="link-arrow" href={LIENS.ledGrowth}>S'abonner à Led Growth</a>
+      </article>
+      <article class="fiche">
+        <h3 class="h3">Growth Loupe</h3>
+        <p>La chaîne YouTube : des méthodes growth décortiquées, pas à pas.</p>
+        <a class="link-arrow" href={LIENS.youtube}>Voir la chaîne</a>
+      </article>
+    </div>
+  </Section>
+
+  <Section id="renvoi" num="02" label="Un dernier mot" title="Vous connaissez une entreprise qui cherche ?" variant="panel" piste="entreprises">
+    <div class="merci-renvoi">
+      <p>Envoyez-lui la page entreprises. Quand vous serez membre, chaque mission que vous apporterez et qu'un membre signera vous rapportera 5 % de son TJM pendant 12 mois.</p>
+      <Button href="/entreprises" variant="red" event="merci_renvoi_entreprise_click">La page entreprises</Button>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .merci-renvoi { display: grid; gap: 18px; justify-items: start; }
+</style>
