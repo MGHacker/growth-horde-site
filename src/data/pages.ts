@@ -17,7 +17,7 @@ export interface PageInfo {
 }
 
 export const PAGES: PageInfo[] = [
-  { path: '/', og: 'accueil', ogTitle: 'Des freelances growth seniors,', ogRed: 'sélectionnés un par un.', ogSub: 'Sur fiche, puis en visio, sur 10 terrains. Par Mehdi Naceri.', piste: 'les-deux', index: true },
+  { path: '/', og: 'accueil', ogTitle: 'Des freelances growth seniors, sélectionnés', ogRed: 'un par un.', ogSub: '', piste: 'les-deux', index: true },
   { path: '/entreprises', og: 'entreprises', ogTitle: 'Un freelance growth senior,', ogRed: 'choisi pour vous.', ogSub: '20 minutes en visio, zéro engagement. Réponse sous deux jours ouvrés.', piste: 'entreprises', index: true },
   { path: '/rejoindre', og: 'rejoindre', ogTitle: 'Freelance growth senior ?', ogRed: 'Des missions qui collent.', ogSub: 'Une fiche de deux minutes. Entrée gratuite, zéro exclusivité.', piste: 'freelances', index: true },
   { path: '/terrains', og: 'terrains', ogTitle: '10 terrains', ogRed: 'de chasse.', ogSub: 'Paid ads, SEO et GEO, outbound, automatisation et IA, data et CRO…', piste: 'les-deux', index: true },
@@ -26,7 +26,7 @@ export const PAGES: PageInfo[] = [
     og: `terrain-${t.slug}`,
     ogTitle: 'Freelance',
     ogRed: `${t.nom} senior`,
-    ogSub: `Sélectionnés sur fiche, puis en visio. ${cap(t.outils)}.`,
+    ogSub: `Sélection sur fiche, puis en visio. ${cap(t.outils)}.`,
     piste: 'les-deux',
     kicker: `Terrain ${t.code.slice(1)} / 10`,
     index: true,
