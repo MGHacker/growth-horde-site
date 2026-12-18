@@ -13,7 +13,9 @@ const contenus = new Map((await getCollection('terrains')).map((e) => [e.id, e.d
 const fmt = (n: number) => n.toLocaleString('fr-FR');
 const tjmDe = (slug: string) => {
   const d = contenus.get(slug);
-  return d ? `${fmt(d.tarifs.tjmMin)} à ${fmt(d.tarifs.tjmMax)} € HT / jour` : undefined;
+  if (!d) return undefined;
+  const { tjmMin, tjmMax } = d.tarifs;
+  return tjmMin && tjmMax ? `${fmt(tjmMin)} à ${fmt(tjmMax)} € HT / jour` : 'TJM non publié : surtout au forfait';
 };
 const jsonLd = [{
   '@type': 'ItemList',

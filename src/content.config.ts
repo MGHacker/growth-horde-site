@@ -12,17 +12,24 @@ const terrains = defineCollection({
     accroche: z.string(),
     missions: z
       .array(z.object({ titre: z.string(), contexte: z.string(), livrables: z.string(), format: z.string() }))
-      .min(3)
+      .min(2)
       .max(5),
     attentes: z.array(z.object({ titre: z.string(), texte: z.string() })).min(4).max(6),
-    tarifs: z.object({
-      tjmMin: z.number().int().positive(),
-      tjmMax: z.number().int().positive(),
-      tjmNote: z.string(),
-      forfaits: z.array(z.object({ livrable: z.string(), prix: z.string() })).max(4),
-      sources: z.array(z.object({ nom: z.string(), url: z.string().url().optional() })).min(1),
-      maj: z.string().regex(/^\d{2}\/\d{2}\/\d{4}$/),
-    }),
+    // TJM optionnel : sans source publique fiable (cas de l'outbound), on n'affiche pas de fourchette inventée.
+    tarifs: z
+      .object({
+        tjmMin: z.number().int().positive().optional(),
+        tjmMax: z.number().int().positive().optional(),
+        tjmNote: z.string(),
+        forfaits: z.array(z.object({ livrable: z.string(), prix: z.string() })).max(4),
+        forfaitsNote: z.string().optional(),
+        sources: z.array(z.object({ nom: z.string(), url: z.string().url().optional() })).min(1),
+        maj: z.string().regex(/^\d{2}\/\d{2}\/\d{4}$/),
+      })
+      .refine(
+        (t) => (t.tjmMin === undefined) === (t.tjmMax === undefined) && (t.tjmMin === undefined || t.tjmMin < (t.tjmMax ?? 0)),
+        { message: 'tjmMin et tjmMax vont ensemble, avec tjmMin < tjmMax' },
+      ),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).min(3).max(5),
   }),
 });

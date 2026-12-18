@@ -102,10 +102,20 @@ const crumbs = [
       <div class="tarifs">
         <div class="tarifs__tjm">
           <p class="label">TJM senior observé</p>
-          <p class="fig tarifs__fig">{fmt(d.tarifs.tjmMin)} à {fmt(d.tarifs.tjmMax)} €</p>
-          <p class="small">HT par jour. {d.tarifs.tjmNote}</p>
+          {d.tarifs.tjmMin && d.tarifs.tjmMax ? (
+            <>
+              <p class="fig tarifs__fig">{fmt(d.tarifs.tjmMin)} à {fmt(d.tarifs.tjmMax)} €</p>
+              <p class="small">HT par jour. {d.tarifs.tjmNote}</p>
+            </>
+          ) : (
+            <>
+              <p class="fig tarifs__fig">Non publié</p>
+              <p class="small">{d.tarifs.tjmNote}</p>
+            </>
+          )}
         </div>
         {d.tarifs.forfaits.length > 0 && (
+          <div class="tarifs__forfaits">
           <div class="table-scroll" role="region" aria-labelledby="forfaits-cap" tabindex="0">
             <table class="tableau">
               <caption id="forfaits-cap">Exemples de forfaits observés</caption>
@@ -114,6 +124,8 @@ const crumbs = [
                 {d.tarifs.forfaits.map((f) => (<tr><th scope="row">{f.livrable}</th><td>{f.prix}</td></tr>))}
               </tbody>
             </table>
+          </div>
+          {d.tarifs.forfaitsNote && <p class="small muted tarifs__fnote">{d.tarifs.forfaitsNote}</p>}
           </div>
         )}
       </div>
@@ -179,6 +191,7 @@ const crumbs = [
   @media (min-width: 900px) { .tarifs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
   .tarifs__tjm { display: grid; gap: 8px; background: var(--paper); border: var(--bw) solid var(--ink); padding: clamp(18px, 3vw, 28px); }
   .tarifs__fig { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
+  .tarifs__fnote { margin-top: 10px; }
   .tarifs__sources { margin-top: 20px; max-width: 90ch; }
   .tarifs__sources a { color: inherit; }
   .tarifs__formules { margin-top: 16px; font-weight: 500; max-width: 90ch; }
