@@ -79,6 +79,8 @@ Pour Clarity, je transmets votre accord pour l'analyse et votre refus du stockag
 
 ### Les cookies et le stockage du site
 
+<div class="table-scroll" role="region" aria-label="Cookies et stockage du site" tabindex="0">
+
 | Nom | Outil | Finalité | Durée |
 | --- | --- | --- | --- |
 | `gh_consent_v1` (stockage local) | growth-horde.com | Garder votre choix sur les cookies | 6 mois |
@@ -97,9 +99,13 @@ Pour Clarity, je transmets votre accord pour l'analyse et votre refus du stockag
 | `SM` (domaine clarity.ms) | Microsoft Clarity | Synchroniser l'identifiant `MUID` entre les domaines de Microsoft | Non publiée par Microsoft (fin de la session selon les relevés courants) |
 | `MUID` (domaines clarity.ms et bing.com) | Microsoft | Identifiant utilisé par Microsoft, notamment pour la publicité. Il n'est pas déposé ici, car le stockage publicitaire est refusé | 1 an s'il était déposé |
 
+</div>
+
 ### Les traceurs de Calendly
 
 Relevé fait le 18/12/2026, en affichant l'agenda dans un navigateur. Calendly peut changer ces traceurs sans me prévenir.
+
+<div class="table-scroll" role="region" aria-label="Traceurs de Calendly" tabindex="0">
 
 | Nom | Outil | Finalité | Durée |
 | --- | --- | --- | --- |
@@ -112,9 +118,13 @@ Relevé fait le 18/12/2026, en affichant l'agenda dans un navigateur. Calendly p
 | `userleap.ids`, `sprig.anon.env.vid.map` (stockage local) | Sprig, pour Calendly | Enquêtes et analyse produit de Calendly | Jusqu'à ce que votre navigateur les efface |
 | `lastExternalReferrer`, `lastExternalReferrerTime` (stockage local) | Pixel Meta, pour Calendly | Mesure publicitaire de Calendly | Jusqu'à ce que votre navigateur les efface |
 
+</div>
+
 ## Destinataires et transferts hors de l'Union européenne
 
 En dehors de moi, seuls les prestataires ci-dessous traitent vos données, chacun pour son rôle. Les cas où un membre ou une entreprise reçoit des informations sont décrits plus haut.
+
+<div class="table-scroll" role="region" aria-label="Prestataires et transferts de données" tabindex="0">
 
 | Prestataire | Rôle | Lieu des données | Garanties |
 | --- | --- | --- | --- |
@@ -125,6 +135,8 @@ En dehors de moi, seuls les prestataires ci-dessous traitent vos données, chacu
 | Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande | Mesure d'audience, si vous l'acceptez | Union européenne et États-Unis | Data Privacy Framework (Google LLC), clauses contractuelles types |
 | Content Square SAS (Hotjar), 7 rue de Madrid, 75008 Paris | Analyse des sessions, si vous l'acceptez | Irlande, accès possible du support hors Union européenne | Données stockées dans l'Union européenne, clauses contractuelles types pour le support |
 | Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irlande | Analyse des sessions (Clarity), si vous l'acceptez | États-Unis | Clauses contractuelles types, Data Privacy Framework (Microsoft Corporation) |
+
+</div>
 
 Le Data Privacy Framework est le cadre reconnu par la Commission européenne pour les transferts vers les entreprises américaines certifiées. Les clauses contractuelles types sont des contrats adoptés par la Commission européenne pour encadrer les transferts.
 

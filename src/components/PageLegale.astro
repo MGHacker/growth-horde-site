@@ -24,4 +24,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: title, href: path }];
   .legal :global(h2) { margin-top: 2.2rem; }
   .legal :global(table) { border-collapse: collapse; width: 100%; font-size: var(--fs-small); }
   .legal :global(th), .legal :global(td) { border: var(--bw-thin) solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; }
+  /* Tableaux à 4 colonnes : sur mobile, ils défilent dans leur propre zone (role="region",
+     tabindex="0" et aria-label posés dans le Markdown, pour le clavier et les lecteurs d'écran)
+     au lieu de faire déborder la page. */
+  .legal :global(.table-scroll) { overflow-x: auto; margin: 1.25rem 0; }
+  .legal :global(.table-scroll table) { min-width: 680px; }
 </style>
