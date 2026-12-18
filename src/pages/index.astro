@@ -32,30 +32,37 @@ const jsonLd = [
   og="accueil"
   jsonLd={jsonLd}
 >
+  <!-- Hero mix A+B : papier, courbes de niveau et portrait tamponné (A) ; titre géant, filet et bandes pleine largeur (B). -->
   <section class="hero" aria-labelledby="hero-titre">
     <div class="contours" aria-hidden="true"></div>
-    <div class="wrap hero__inner">
-      <p class="guidon">La Growth Horde · Pas une plateforme. Un collectif.</p>
-      <h1 id="hero-titre" class="hero__title">Des freelances growth seniors, <span class="t-red">sélectionnés un par un.</span></h1>
-      <p class="lead hero__lead">Je les choisis sur fiche, puis en visio, sur 10 terrains. Entreprises : un profil fiable, vite. Freelances : des missions qui collent.</p>
-      <div class="portes">
-        <a class="porte porte--entreprises" href="/entreprises" data-event="porte_entreprises_click">
-          <span class="porte__label">Entreprises</span>
-          <span class="porte__title">Je cherche un freelance growth</span>
-          <span class="porte__sub">20 min en visio, zéro engagement</span>
-          <span class="porte__arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="porte porte--freelances" href="/rejoindre" data-event="porte_freelances_click">
-          <span class="porte__label">Freelances</span>
-          <span class="porte__title">Je suis freelance growth senior</span>
-          <span class="porte__sub">Une fiche de deux minutes, entrée gratuite</span>
-          <span class="porte__arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-      <p class="hero__garant">
-        <img src="/images/mehdi-160.webp" width="56" height="56" alt="" decoding="async" />
-        <span><strong>Sélection : Mehdi Naceri</strong>, freelance growth depuis 2012</span>
-      </p>
+    <div class="wrap hero__grid">
+      <p class="hero__kicker"><span class="guidon">La Growth Horde</span><span class="label">Pas une plateforme. Un collectif.</span></p>
+      <h1 id="hero-titre" class="hero__title"><span class="hero__l">Des freelances growth</span> <span class="hero__l">seniors, sélectionnés</span> <span class="hero__l t-red">un&nbsp;par&nbsp;un.</span></h1>
+      <figure class="hero__garant">
+        <div class="hero__photo">
+          <img src="/images/mehdi-cutout-460.webp" srcset="/images/mehdi-cutout-240.webp 240w, /images/mehdi-cutout-460.webp 460w" sizes="(min-width: 960px) 220px, 72px" width="460" height="460" alt="Portrait de Mehdi Naceri" decoding="async" />
+        </div>
+        <div class="hero__meta">
+          <p class="hero__tampon" aria-hidden="true"><span>Sélection</span><span>Mehdi Naceri</span></p>
+          <figcaption><strong>Mehdi Naceri</strong><span>Freelance growth depuis 2012</span><span>CEO de Growth&nbsp;Consult</span></figcaption>
+        </div>
+      </figure>
+      <div class="hero__rule" aria-hidden="true"></div>
+      <p class="lead hero__lead">Je les choisis sur fiche, puis en visio, sur 10&nbsp;terrains. <strong class="t-red">Entreprises&#8239;:</strong> un profil fiable, vite. <strong class="t-navy">Freelances&#8239;:</strong> des missions qui collent.</p>
+    </div>
+    <div class="portes">
+      <a class="porte porte--entreprises" href="/entreprises#reserver" data-event="book_call_click">
+        <span class="porte__label">Entreprises</span>
+        <span class="porte__title">Je cherche un freelance growth</span>
+        <span class="porte__note">20&nbsp;min en visio, zéro engagement.</span>
+        <span class="porte__btn"><span class="porte__btn-txt">Réserver mes 20&nbsp;minutes</span><span class="porte__arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="porte porte--freelances" href="/rejoindre#fiche" data-event="porte_freelances_click">
+        <span class="porte__label">Freelances</span>
+        <span class="porte__title">Je suis freelance growth senior</span>
+        <span class="porte__note">Une fiche de deux minutes, entrée gratuite.</span>
+        <span class="porte__btn"><span class="porte__btn-txt">Candidater en 2&nbsp;minutes</span><span class="porte__arrow" aria-hidden="true">→</span></span>
+      </a>
     </div>
   </section>
 
@@ -193,32 +200,126 @@ const jsonLd = [
 </BaseLayout>
 
 <style>
-  .hero { position: relative; overflow: hidden; padding-block: clamp(28px, 5vw, 72px) clamp(40px, 6vw, 88px); border-bottom: var(--bw) solid var(--ink); }
-  .hero__inner { position: relative; z-index: 1; display: grid; gap: clamp(16px, 2.4vw, 26px); justify-items: start; }
-  .hero__title { max-width: 15ch; }
-  .hero__lead { max-width: 54ch; }
-  .portes { display: grid; gap: 16px; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 6px; max-width: 980px; }
+  /* ---------- Hero mix A+B ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    /* taille du titre : pilote aussi la taille du portrait, pour qu'il tienne toujours à côté de « un par un. » */
+    --h1fs: clamp(2.5rem, 11.4vw, 3.6rem);
+    --h1lh: 1.08;
+    /* couleurs fixes des bandes : identiques en clair et en sombre (contrastes AA vérifiés) */
+    --b-red: #C21A12; --b-navy: #1E3A5F; --b-paper: #F1ECDF; --b-ink: #15120B;
+  }
+  .hero__grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    padding-block: clamp(22px, 3.6vw, 48px) clamp(18px, 1.8vw, 26px);
+  }
+  .hero__kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .hero__title { margin-top: clamp(12px, 1.4vw, 20px); font-size: var(--h1fs); line-height: var(--h1lh); text-wrap: wrap; }
+  .hero__rule { height: var(--bw); background: var(--ink); margin-top: clamp(18px, 2vw, 28px); }
+  .hero__lead { margin-top: clamp(14px, 1.6vw, 22px); max-width: 60ch; }
+  .hero__lead strong { font-weight: 700; }
+  .hero__lead .t-red { color: var(--red-text); }
+
+  /* Portrait tamponné (A) */
+  .hero__garant { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 14px; margin-top: 20px; }
+  .hero__photo { border: var(--bw) solid var(--ink); background: #E7E1D1; aspect-ratio: 1; overflow: hidden; }
+  .hero__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hero__meta { display: grid; gap: 8px; justify-items: start; }
+  .hero__tampon {
+    display: inline-block; color: var(--ink); background: var(--paper);
+    border: var(--bw) solid currentColor; outline: 2px solid currentColor; outline-offset: 2px;
+    padding: 5px 9px; margin: 4px 0 0 4px;
+    font-family: var(--font-mono); font-weight: 700; font-size: .6875rem; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase;
+    transform: rotate(-4deg); white-space: nowrap;
+  }
+  .hero__tampon span { display: block; }
+  .hero__garant figcaption { font-family: var(--font-mono); font-size: .75rem; line-height: 1.45; }
+  .hero__garant figcaption strong { display: none; }
+  .hero__garant figcaption span { display: block; }
+
+  /* Bandes pleine largeur (B) */
+  .portes { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
   .porte {
-    position: relative; display: grid; gap: 4px; padding: 18px 56px 18px 20px; text-decoration: none;
-    border: var(--bw) solid var(--ink); box-shadow: 6px 6px 0 var(--shadow-c);
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'label btn' 'title btn' 'note note';
+    align-items: center; gap: 6px 16px;
+    padding: 16px var(--gutter) 18px; color: var(--b-paper); text-decoration: none;
+  }
+  .porte--entreprises { background: var(--b-red); }
+  .porte--freelances { background: var(--b-navy); }
+  .porte__label {
+    grid-area: label; justify-self: start; padding: 5px 9px; background: var(--b-paper);
+    font-family: var(--font-mono); font-weight: 700; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2;
+  }
+  .porte--entreprises .porte__label { color: var(--b-red); }
+  .porte--freelances .porte__label { color: var(--b-navy); }
+  .porte__title { grid-area: title; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.75rem); line-height: .98; letter-spacing: .005em; max-width: 15ch; }
+  .porte__note { grid-area: note; font-size: .9375rem; font-weight: 500; line-height: 1.35; }
+  .porte__btn {
+    grid-area: btn; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-width: 52px; min-height: 52px; padding: 0 12px;
+    background: var(--b-paper); color: var(--b-ink); border: var(--bw) solid var(--b-ink); box-shadow: 5px 5px 0 var(--b-ink);
+    font-weight: 700; font-size: 1rem; line-height: 1.2;
     transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
   }
-  .porte:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--shadow-c); }
-  .porte:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--shadow-c); }
-  .porte--entreprises { background: var(--red); color: var(--on-red); }
-  .porte--freelances { background: var(--navy); color: var(--on-navy); }
-  .porte__label { font-family: var(--font-mono); font-weight: 700; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; }
-  .porte__title { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1; }
-  .porte__sub { font-size: .9375rem; font-weight: 500; }
-  .porte__arrow { position: absolute; right: 18px; top: 50%; translate: 0 -50%; font-family: var(--font-mono); font-weight: 700; font-size: 1.6rem; }
-  .hero__garant { display: flex; align-items: center; gap: 12px; font-size: .9375rem; margin-top: 4px; }
-  .hero__garant img { width: 56px; height: 56px; border: var(--bw) solid var(--ink); object-fit: cover; }
-  @media (max-width: 480px) {
-    .porte { padding: 14px 48px 14px 16px; }
-    .porte__sub { font-size: .875rem; }
-    .hero__garant img { width: 44px; height: 44px; }
+  .porte__btn-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .porte__arrow { font-family: var(--font-mono); font-size: 1.375rem; line-height: 1; }
+  .porte:hover .porte__btn { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--b-ink); }
+  .porte:active .porte__btn { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--b-ink); }
+  .porte:focus-visible { outline: 3px solid var(--b-paper); outline-offset: -9px; }
+
+  @media (min-width: 760px) {
+    .portes { grid-template-columns: 1fr 1fr; }
+    .porte {
+      grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'label label' 'title title' 'note btn';
+      align-content: start; gap: 10px 20px; padding: 20px 28px 24px;
+    }
+    /* le contenu des bandes s'aligne sur la grille du site (même bord que .wrap) */
+    .porte--entreprises { padding-left: max(var(--gutter), calc(100% - var(--max) / 2)); }
+    .porte--freelances { padding-right: max(var(--gutter), calc(100% - var(--max) / 2)); }
+    .porte__title { max-width: none; font-size: clamp(1.625rem, 1rem + 1.6vw, 2.375rem); }
+    .porte__btn { padding: 0 16px 0 18px; justify-self: end; }
+    .porte__btn-txt { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   }
-  @media (prefers-reduced-motion: reduce) { .porte:hover, .porte:active { transform: none; } }
+  @media (min-width: 760px) and (max-width: 1099px) {
+    .porte { grid-template-areas: 'label' 'title' 'note' 'btn'; grid-template-columns: minmax(0, 1fr); }
+    .porte__btn { justify-self: start; margin-top: 4px; }
+  }
+
+  @media (min-width: 960px) {
+    /* B : titre géant sur trois lignes ; « un par un. » est court, le portrait se loge à sa droite */
+    .hero { --h1fs: clamp(4rem, 7.6vw, 6.75rem); --h1lh: 1.04; }
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'kicker kicker' 'title title' 'rule garant' 'lead garant';
+      column-gap: 32px;
+    }
+    .hero__kicker { grid-area: kicker; }
+    .hero__title { grid-area: title; }
+    .hero__l { display: block; }
+    /* le filet s'arrête avant le tampon et la légende : rien ne le chevauche, quelle que soit la largeur */
+    .hero__rule { grid-area: rule; }
+    .hero__lead { grid-area: lead; }
+    .hero__garant {
+      grid-area: garant; z-index: 1; align-self: start;
+      /* remonte d'une ligne de titre : le haut du portrait s'aligne sur « un par un. » */
+      margin-top: calc(-1 * var(--h1fs) * var(--h1lh));
+      grid-template-columns: auto calc(var(--h1fs) * 1.9);
+      align-items: start; gap: 18px;
+    }
+    .hero__photo { grid-column: 2; grid-row: 1; }
+    .hero__meta { grid-column: 1; grid-row: 1; gap: 14px; padding-top: calc(var(--h1fs) * .12); }
+    .hero__tampon { font-size: .875rem; padding: 8px 13px; outline-offset: 3px; margin: 0; }
+    .hero__garant figcaption { font-size: var(--fs-label); line-height: 1.5; }
+    .hero__garant figcaption strong { display: block; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__tampon { animation: tampon 220ms var(--ease) 120ms both; }
+    @keyframes tampon { from { transform: rotate(-9deg) scale(1.18); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .porte:hover .porte__btn, .porte:active .porte__btn { transform: none; } }
 
   .tri { margin-bottom: clamp(20px, 3vw, 32px); }
   .tri .label { margin-bottom: 8px; }
