@@ -21,6 +21,7 @@ const { entry } = Astro.props;
 const t = terrainBySlug(entry.id);
 if (!t) throw new Error(`Terrain inconnu : ${entry.id}`);
 const d = entry.data;
+const aTjm = Boolean(d.tarifs.tjmMin && d.tarifs.tjmMax);
 const { Content } = await render(entry);
 const fmt = (n: number) => n.toLocaleString('fr-FR');
 const path = `/terrains/${t.slug}`;
@@ -63,7 +64,8 @@ const crumbs = [
       </p>
       <h1 id="hero-titre">Freelance {t.terme} <span class="t-red">senior.</span></h1>
       <p class="lead">{d.accroche}</p>
-      <p class="hero-t__outils"><span class="label">Outils et canaux</span> {t.outils}</p>
+      <p class="hero-t__outils"><span class="label">Sur ce terrain</span> {t.outils}</p>
+      <p class="hero-t__promesse">L'appel de 20 minutes est gratuit et sans engagement. Sous deux jours ouvrés, je reviens vers vous avec un membre que j'ai déjà vu en visio, ou avec un non franc et sa raison.</p>
       <div class="cta-row">
         <Button href={`/entreprises?terrain=${t.slug}#reserver`} variant="red" event="book_call_click">Trouver mon freelance {t.terme}</Button>
       </div>
@@ -71,11 +73,12 @@ const crumbs = [
     </div>
   </section>
 
-  <div class="sticky-zone">
-    <Section id="terrain" num="01" label="Le terrain" title={`Ce que fait un freelance ${t.terme} senior.`}>
-      <div class="prose narrow-col"><Content /></div>
-    </Section>
+  <Section id="terrain" num="01" label="Le terrain" title={`Ce que fait un freelance ${t.terme} senior.`}>
+    <div class="prose narrow-col"><Content /></div>
+  </Section>
 
+  <!-- La barre d'appel collante ne vit qu'à partir des missions : au premier écran mobile, elle apparaissait à moitié sous le hero. -->
+  <div class="sticky-zone">
     <Section id="missions" num="02" label="Missions typiques" title="Le genre de missions qui passent." variant="panel">
       <p class="lead sec-intro">Des exemples anonymisés, tirés des missions que je trie chaque jour. Aucun nom d'entreprise.</p>
       <ul class="missions" role="list">
@@ -101,15 +104,15 @@ const crumbs = [
     <Section id="tarifs" num="04" label="Tarifs observés" title="Combien coûte un senior sur ce terrain ?" variant="panel">
       <div class="tarifs">
         <div class="tarifs__tjm">
-          <p class="label">{d.tarifs.tjmMin && d.tarifs.tjmMax ? 'TJM senior observé' : 'Tarif senior'}</p>
-          {d.tarifs.tjmMin && d.tarifs.tjmMax ? (
+          <p class="label">{aTjm ? 'TJM senior observé' : 'Tarif senior observé'}</p>
+          {aTjm ? (
             <>
               <p class="fig tarifs__fig">{fmt(d.tarifs.tjmMin)} à {fmt(d.tarifs.tjmMax)} €</p>
               <p class="small">HT par jour. {d.tarifs.tjmNote}</p>
             </>
           ) : (
             <>
-              <p class="fig tarifs__fig">Au forfait</p>
+              <p class="fig tarifs__fig">Surtout au forfait</p>
               <p class="small">{d.tarifs.tjmNote}</p>
             </>
           )}
@@ -130,7 +133,7 @@ const crumbs = [
         )}
       </div>
       <p class="tarifs__sources small muted">
-        Fourchettes observées sur le marché, pas un barème : le prix de votre mission dépend du périmètre, de l'urgence et du niveau attendu.
+        {aTjm ? 'Fourchettes observées' : 'Repères observés'} sur le marché, pas un barème : le prix de votre mission dépend du périmètre, de l'urgence et du niveau attendu.
         Sources : {d.tarifs.sources.map((s, i) => (
           <>{i > 0 && ', '}{s.url ? <a href={s.url}>{s.nom}</a> : s.nom}</>
         ))}. Relevé le {d.tarifs.maj}.
@@ -143,7 +146,7 @@ const crumbs = [
         <ol class="etapes" role="list" data-piste="entreprises">
           <li><h3>Une fiche</h3><p>Terrain, TJM, rythme, disponibilité, preuves. Je la lis moi-même.</p></li>
           <li><h3>Une visio</h3><p>Je vérifie le terrain, le track record et la façon de raisonner.</p></li>
-          <li><h3>Un tri sur votre besoin</h3><p>Terrain, TJM, disponibilité, rythme. Puis je vous présente le bon membre, et vous le rencontrez avant de signer.</p></li>
+          <li><h3>Mon choix, sur votre besoin</h3><p>Je reprends les fiches de ceux que j'ai vus en visio : terrain, TJM, disponibilité, rythme. Puis je vous présente le bon membre, et vous le rencontrez avant de signer.</p></li>
         </ol>
         <Garant compact />
       </div>
@@ -179,6 +182,7 @@ const crumbs = [
   .hero-t__kicker { display: flex; align-items: center; gap: 12px; }
   .hero-t__code { font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-label); letter-spacing: .12em; padding: 6px 20px 6px 10px; background: var(--ink); color: var(--paper); clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%); }
   .hero-t__outils { font-weight: 500; }
+  .hero-t__promesse { font-weight: 500; max-width: 60ch; }
   .hero-t__outils .label { display: block; color: var(--ink-muted); margin-bottom: 2px; }
   .missions { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
   .mission { display: grid; gap: 10px; align-content: start; }
