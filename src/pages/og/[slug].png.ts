@@ -7,6 +7,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ogPages, type PageInfo } from '../../data/pages';
+import { bindPunctuation } from '../../lib/typo-fr.mjs';
 import { logoSvg, LOGO_RATIO } from '../../lib/logo.mjs';
 
 const root = process.cwd();
@@ -32,6 +33,9 @@ const TITLE_W = W - 2 * PAD - PHOTO_W - 60 - 16;
 // sous-titre plus étroit : il ne touche jamais la légende du portrait
 const SUB_W = 640;
 const BAND_H = 66;
+// halo couleur papier autour des textes posés sur les courbes de niveau, comme une carte
+const HALO = `0 0 3px ${PAPER}, 0 0 5px ${PAPER}, 0 0 7px ${PAPER}`;
+const HALO_S = `0 0 2px ${PAPER}, 0 0 4px ${PAPER}`;
 
 type Node = { type: string; props: Record<string, unknown> };
 const h = (type: string, style: Record<string, unknown>, children?: unknown, extra: Record<string, unknown> = {}): Node => ({ type, props: { style, children, ...extra } });
@@ -77,8 +81,11 @@ const tampon = () =>
     ]),
   ]);
 
+// bandes en guidon : encoche en queue d'aronde de 25 px à droite (proportions des étiquettes)
+const NOTCH = 25;
 const band = (label: string, phrase: string, bg: string) =>
-  h('div', { display: 'flex', alignItems: 'center', height: BAND_H, padding: `0 ${PAD}px`, backgroundColor: bg, color: PAPER }, [
+  h('div', { display: 'flex', alignItems: 'center', height: BAND_H, padding: `0 ${PAD}px`, backgroundColor: bg, color: PAPER,
+    clipPath: `polygon(0px 0px, ${W}px 0px, ${W - NOTCH}px ${BAND_H / 2}px, ${W}px ${BAND_H}px, 0px ${BAND_H}px)` }, [
     h('span', { fontFamily: 'Space Mono', fontWeight: 700, fontSize: 19, letterSpacing: 2.7, textTransform: 'uppercase' }, label),
     h('span', { fontFamily: 'Space Mono', fontWeight: 700, fontSize: 19, margin: '0 16px' }, '·'),
     h('span', { fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 30 }, phrase),
@@ -95,11 +102,11 @@ const card = (p: PageInfo): Node => {
     ]),
     // titre (dernier fragment en rouge) et sous-titre
     h('div', { position: 'absolute', left: PAD, top: 152, width: TITLE_W, display: 'flex', flexDirection: 'column', gap: 18 }, [
-      h('div', { display: 'flex', flexDirection: 'column', fontFamily: 'Anton', fontSize: fs, lineHeight: 1.04, textTransform: 'uppercase', letterSpacing: 0.5 }, [
-        h('span', {}, p.ogTitle),
-        p.ogRed ? h('span', { color: RED }, p.ogRed) : h('span', {}, ''),
+      h('div', { display: 'flex', flexDirection: 'column', fontFamily: 'Anton', fontSize: fs, lineHeight: 1.04, textTransform: 'uppercase', letterSpacing: 0.5, textShadow: HALO }, [
+        h('span', {}, bindPunctuation(p.ogTitle)),
+        p.ogRed ? h('span', { color: RED }, bindPunctuation(p.ogRed)) : h('span', {}, ''),
       ]),
-      p.ogSub ? h('div', { display: 'flex', width: SUB_W, fontSize: 25, fontWeight: 500, color: MUTED, lineHeight: 1.3 }, p.ogSub) : h('div', {}, ''),
+      p.ogSub ? h('div', { display: 'flex', width: SUB_W, fontSize: 25, fontWeight: 500, color: MUTED, lineHeight: 1.3, textShadow: HALO_S }, bindPunctuation(p.ogSub)) : h('div', {}, ''),
     ]),
     // portrait tamponné
     h('div', { position: 'absolute', right: PAD, top: 160, width: PHOTO_W, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }, [
@@ -107,7 +114,7 @@ const card = (p: PageInfo): Node => {
         h('img', { width: PHOTO_W - 6, height: PHOTO_H - 6 }, undefined, { src: portraitUri, width: PHOTO_W - 6, height: PHOTO_H - 6 }),
       ]),
       tampon(),
-      h('div', { display: 'flex', marginTop: 12, fontFamily: 'Space Mono', fontSize: 15, letterSpacing: 0.3, color: MUTED, whiteSpace: 'nowrap' }, [
+      h('div', { display: 'flex', marginTop: 12, fontFamily: 'Space Mono', fontSize: 15, letterSpacing: 0.3, color: MUTED, whiteSpace: 'nowrap', textShadow: HALO_S }, [
         h('span', { fontWeight: 700, color: INK }, 'Mehdi Naceri'), h('span', {}, '\u00a0· Freelance growth depuis 2012'),
       ]),
     ]),
