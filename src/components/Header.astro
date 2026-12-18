@@ -10,7 +10,19 @@ const isCurrent = (href: string) => current === href || current.startsWith(href 
 <div class="topbar">
   <div class="wrap topbar__inner">
     <span class="topbar__claim">Un collectif de freelances growth seniors</span>
-    <a class="topbar__gc" href={LIENS.growthConsult}>Par Growth Consult <span aria-hidden="true">↗</span></a>
+    <div class="topbar__actions">
+      <button type="button" class="theme-toggle" data-theme-toggle>
+        <span class="theme-toggle__opt theme-toggle__opt--sombre">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.6 10.4A6.2 6.2 0 0 1 5.6 2.4 6.4 6.4 0 1 0 13.6 10.4z"/></svg>
+          Mode sombre
+        </span>
+        <span class="theme-toggle__opt theme-toggle__opt--clair">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="3.1" fill="currentColor"/><path stroke="currentColor" stroke-width="1.7" d="M8 .6v2.3M8 13.1v2.3M.6 8h2.3M13.1 8h2.3M2.8 2.8l1.6 1.6M11.6 11.6l1.6 1.6M2.8 13.2l1.6-1.6M11.6 4.4l1.6-1.6"/></svg>
+          Mode clair
+        </span>
+      </button>
+      <a class="topbar__gc" href={LIENS.growthConsult}>Par Growth Consult <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </div>
 <header class="site-header">
@@ -41,13 +53,34 @@ const isCurrent = (href: string) => current === href || current.startsWith(href 
   </div>
 </header>
 
+<script>
+  import '../scripts/theme';
+</script>
+
 <style>
   .topbar { background: var(--ink); color: var(--paper); }
   .topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 36px; }
   .topbar__claim, .topbar__gc { font-family: var(--font-mono); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .topbar__gc { color: var(--paper); text-decoration: underline; text-decoration-color: var(--red-bright); text-decoration-thickness: 2px; padding-block: 8px; }
   .topbar :focus-visible { outline-color: var(--paper); }
-  @media (max-width: 560px) { .topbar__claim { display: none; } .topbar__inner { justify-content: flex-end; } }
+  .topbar__actions { display: flex; align-items: center; gap: 18px; }
+  @media (max-width: 560px) { .topbar__claim { display: none; } .topbar__inner { justify-content: flex-end; } .topbar__actions { gap: 14px; } }
+
+  /* Bouton clair/sombre : le libellé affiché dépend du thème actif, en CSS pur (juste dès le premier rendu). */
+  .theme-toggle {
+    display: inline-flex; align-items: center; min-height: 28px; padding: 2px 9px;
+    background: transparent; color: var(--paper); border: var(--bw-thin) solid currentColor; cursor: pointer;
+    font-family: var(--font-mono); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .theme-toggle:hover { background: var(--paper); color: var(--ink); }
+  .theme-toggle__opt { display: inline-flex; align-items: center; gap: 7px; }
+  .theme-toggle__opt--clair { display: none; }
+  :global(:root[data-theme='dark']) .theme-toggle__opt--sombre { display: none; }
+  :global(:root[data-theme='dark']) .theme-toggle__opt--clair { display: inline-flex; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme-toggle__opt--sombre { display: none; }
+    :global(:root:not([data-theme='light'])) .theme-toggle__opt--clair { display: inline-flex; }
+  }
 
   .site-header { border-bottom: var(--bw) solid var(--ink); background: var(--paper); position: relative; z-index: 20; }
   .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
@@ -63,6 +96,14 @@ const isCurrent = (href: string) => current === href || current.startsWith(href 
   .nav-links a:hover { border-bottom-color: var(--ink); }
   .nav-links a[aria-current='page'] { border-bottom-color: var(--red); }
   @media (max-width: 1199px) { .pfx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+  .nav-desktop .btn { white-space: nowrap; }
+  /* 960 à 1023 px : on resserre pour garder les deux boutons sur une ligne */
+  @media (min-width: 960px) and (max-width: 1023px) {
+    .nav-desktop { gap: 10px; }
+    .nav-links { gap: 0; margin-right: 4px; }
+    .nav-links a { padding: 0 7px; }
+    .site-header__logo :global(.logo__svg) { height: 32px; }
+  }
 
   .nav-mobile { display: none; }
   @media (max-width: 959px) {

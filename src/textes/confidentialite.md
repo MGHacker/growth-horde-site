@@ -84,6 +84,7 @@ Pour Clarity, je transmets votre accord pour l'analyse et votre refus du stockag
 | Nom | Outil | Finalité | Durée |
 | --- | --- | --- | --- |
 | `gh_consent_v1` (stockage local) | growth-horde.com | Garder votre choix sur les cookies | 6 mois |
+| `gh_theme` (stockage local) | growth-horde.com | Garder le thème clair ou sombre que vous avez choisi avec le bouton du bandeau, sans consentement car c'est vous qui le demandez | Jusqu'à ce que vous changiez de thème ou vidiez le stockage du navigateur |
 | `gh_utm`, `gh_ref` (stockage de session) | growth-horde.com | Garder la source de la visite, si la mesure d'audience est acceptée | Jusqu'à la fermeture de l'onglet |
 | `_ga` | Google Analytics 4 | Distinguer les visiteurs | 13 mois après la dernière visite |
 | `_ga_<identifiant>` | Google Analytics 4 | Garder l'état de la session | 13 mois après la dernière visite |

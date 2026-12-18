@@ -40,6 +40,8 @@
   --ink: #15120B;
   --ink-muted: #5B5648;
   --red: #C21A12;
+  /* rouge des petits textes posés sur les courbes de niveau : AA même au pire croisement */
+  --red-text: #AD170F;
   --red-bright: #E12C22;
   --navy: #1E3A5F;
   --on-red: #F1ECDF;
@@ -71,14 +73,37 @@
   --on-piste: var(--on-ink);
 }
 
+/* Thème sombre : choix explicite (bouton du bandeau, data-theme sur <html>) ou, sans choix, préférence système.
+   Les deux blocs portent les mêmes valeurs : les garder identiques. */
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0E0C07;
+  --panel: #1A1610;
+  --ink: #F1ECDF;
+  --ink-muted: #C9C2B0;
+  --red: #FF4A40;
+  --red-text: #FF4A40;
+  --red-bright: #FF4A40;
+  --navy: #6BA6D6;
+  --on-red: #0E0C07;
+  --on-navy: #0E0C07;
+  --on-ink: #0E0C07;
+  --focus: #F1ECDF;
+  --shadow-c: #3A3625;
+  --contour-c: rgba(241, 236, 223, .09);
+  --fanion-pole: #F1ECDF;
+  --fanion-flag: #FF4A40;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     color-scheme: dark;
     --paper: #0E0C07;
     --panel: #1A1610;
     --ink: #F1ECDF;
     --ink-muted: #C9C2B0;
     --red: #FF4A40;
+    --red-text: #FF4A40;
     --red-bright: #FF4A40;
     --navy: #6BA6D6;
     --on-red: #0E0C07;

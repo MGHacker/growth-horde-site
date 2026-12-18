@@ -3,6 +3,7 @@
 // Usage : npm run check:seo (après npm run build). Code de sortie 1 si un problème est trouvé.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const SITE = 'https://growth-horde.com';
 const dist = new URL('../dist', import.meta.url).pathname;
@@ -17,6 +18,14 @@ const pathOf = (file) => {
 };
 const decode = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const attr = (html, re) => { const m = html.match(re); return m ? decode(m[1]) : null; };
+
+// Empreintes sha256 autorisées par la CSP de vercel.json (script-src) : seul un script inline
+// dont l'empreinte y figure peut s'exécuter en production.
+const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+const csp = vercel.headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy')?.value ?? '';
+const scriptSrc = csp.split(';').map((d) => d.trim()).find((d) => d.startsWith('script-src')) ?? '';
+const hashes = new Set([...scriptSrc.matchAll(/'(sha256-[^']+)'/g)].map((m) => m[1]));
+const sha = (s) => 'sha256-' + createHash('sha256').update(s, 'utf8').digest('base64');
 
 const pages = walk(dist).map((f) => ({ file: f, path: pathOf(f), html: readFileSync(f, 'utf8') }));
 const known = new Set(pages.map((p) => p.path));
@@ -66,8 +75,10 @@ for (const { path, html } of pages) {
     if (/\.(png|svg|txt|xml|jpg|webp)$/.test(target)) { if (!existsSync(join(dist, target))) ko(path, `lien cassé : ${target}`); continue; }
     if (!known.has(target)) ko(path, `lien interne cassé : ${target}`);
   }
-  // Pas de script inline exécutable (CSP sans 'unsafe-inline')
-  for (const s of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/g)) ko(path, `script inline : ${s[0]}`);
+  // Pas de script inline exécutable hors empreintes de la CSP (pas de 'unsafe-inline')
+  for (const s of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) {
+    if (!hashes.has(sha(s[1]))) ko(path, `script inline non autorisé par la CSP : ${s[0].slice(0, 60)}`);
+  }
   if (/\sstyle="/.test(html)) ko(path, 'attribut style inline');
 }
 

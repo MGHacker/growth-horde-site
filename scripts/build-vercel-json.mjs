@@ -1,13 +1,19 @@
 // Génère vercel.json (en-têtes de sécurité, CSP, cache, redirection www → apex).
 // La CSP est écrite ici en clair, source par source, pour rester relisible : node scripts/build-vercel-json.mjs
 import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { THEME_INIT } from '../src/lib/theme.mjs';
+
+// Seul script inline du site : l'initialisation du thème clair/sombre, autorisée par son empreinte.
+const themeHash = `'sha256-${createHash('sha256').update(THEME_INIT).digest('base64')}'`;
 
 const csp = {
   'default-src': ["'self'"],
-  // Pas de 'unsafe-inline' pour les scripts : Astro sort tout en fichiers, le consentement charge les outils.
+  // Pas de 'unsafe-inline' pour les scripts : Astro sort tout en fichiers (sauf l'init du thème, autorisée par empreinte), le consentement charge les outils.
   // Conséquence pour GTM : ses balises « HTML personnalisé » ne s'exécutent pas, les modèles Google (GA4) oui.
   'script-src': [
     "'self'",
+    themeHash,
     'https://www.googletagmanager.com',
     // Hotjar classique (static/script.hotjar.com) et compte migré chez Contentsquare (t.cs.hotjar.io)
     'https://static.hotjar.com', 'https://script.hotjar.com', 'https://*.hotjar.io',

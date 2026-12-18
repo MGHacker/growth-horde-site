@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import Consent from '../components/Consent.astro';
 import { SITE, MESURE } from '../config';
 import { organization, website, person, breadcrumb, graph } from '../lib/schema';
+import { THEME_INIT } from '../lib/theme.mjs';
 
 interface Props {
   title: string;
@@ -36,6 +37,7 @@ const hasMesure = Boolean(MESURE.ga4 || MESURE.gtm || MESURE.hotjar || MESURE.cl
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#F1ECDF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0E0C07" media="(prefers-color-scheme: dark)" />
+    <script is:inline set:html={THEME_INIT}></script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
