@@ -101,7 +101,7 @@ const crumbs = [
     <Section id="tarifs" num="04" label="Tarifs observés" title="Combien coûte un senior sur ce terrain ?" variant="panel">
       <div class="tarifs">
         <div class="tarifs__tjm">
-          <p class="label">TJM senior observé</p>
+          <p class="label">{d.tarifs.tjmMin && d.tarifs.tjmMax ? 'TJM senior observé' : 'Tarif senior'}</p>
           {d.tarifs.tjmMin && d.tarifs.tjmMax ? (
             <>
               <p class="fig tarifs__fig">{fmt(d.tarifs.tjmMin)} à {fmt(d.tarifs.tjmMax)} €</p>
@@ -109,7 +109,7 @@ const crumbs = [
             </>
           ) : (
             <>
-              <p class="fig tarifs__fig">Non publié</p>
+              <p class="fig tarifs__fig">Au forfait</p>
               <p class="small">{d.tarifs.tjmNote}</p>
             </>
           )}

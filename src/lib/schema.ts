@@ -6,7 +6,14 @@ const SITE_ID = `${SITE.url}/#site`;
 const GC_ID = 'https://growthconsult.net/#org';
 const MEHDI_ID = 'https://growthconsult.net/a-propos#mehdi';
 
-const stripHtml = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+// Texte brut pour le JSON-LD : une espace à la place des balises de bloc, rien à la place des
+// balises en ligne (sinon « formules</a>. » devient « formules . »).
+const stripHtml = (html: string) =>
+  html
+    .replace(/<br\s*\/?>|<\/(?:p|li|ul|ol|div|h[1-6])>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 export const organization = () => ({
   '@type': 'Organization',

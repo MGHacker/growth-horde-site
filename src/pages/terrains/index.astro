@@ -15,7 +15,7 @@ const tjmDe = (slug: string) => {
   const d = contenus.get(slug);
   if (!d) return undefined;
   const { tjmMin, tjmMax } = d.tarifs;
-  return tjmMin && tjmMax ? `${fmt(tjmMin)} à ${fmt(tjmMax)} € HT / jour` : 'TJM non publié : surtout au forfait';
+  return tjmMin && tjmMax ? `${fmt(tjmMin)} à ${fmt(tjmMax)} € HT / jour` : 'Surtout au forfait : pas de TJM public';
 };
 const jsonLd = [{
   '@type': 'ItemList',
