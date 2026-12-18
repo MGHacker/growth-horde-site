@@ -1,0 +1,164 @@
+---
+// Page entreprises : KPI n°1. Agenda 20 min visible sans scroller sur desktop, puis réassurance et FAQ.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import EmbedCalendly from '../../components/EmbedCalendly.astro';
+import CarteTerrain from '../../components/CarteTerrain.astro';
+import Garant from '../../components/Garant.astro';
+import Avis from '../../components/Avis.astro';
+import FAQ from '../../components/FAQ.astro';
+import TableauFormules from '../../components/TableauFormules.astro';
+import StickyCta from '../../components/StickyCta.astro';
+import { TERRAINS } from '../../data/terrains';
+import { FORMULAIRES } from '../../config';
+import { faqs } from '../../lib/faq';
+import { faqPage, service } from '../../lib/schema';
+
+const faq = await faqs('entreprises', ['prix', 'delai', 'aucunProfil', 'remplacement', 'garantie', 'forfait', 'distance', 'contournement', 'qui']);
+const jsonLd = [
+  service({
+    name: 'Trouver un freelance growth senior',
+    description: "Vous décrivez votre besoin en 20 minutes de visio. Mehdi Naceri sélectionne un freelance growth senior parmi des profils déjà vus en visio, sur 10 terrains. Formule pilotée ou placée, au TJM ou au forfait.",
+    path: '/entreprises',
+    audience: 'Startups, PME et scale-ups',
+  }),
+  faqPage('/entreprises', faq),
+];
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Entreprises', href: '/entreprises' }];
+---
+<BaseLayout
+  title="Trouver un freelance growth senior | Growth Horde"
+  description="Décrivez votre besoin en 20 minutes de visio : je sélectionne un freelance growth senior déjà vu en visio. Zéro engagement, réponse sous deux jours ouvrés."
+  path="/entreprises"
+  og="entreprises"
+  jsonLd={jsonLd}
+  crumbs={crumbs}
+>
+  <section class="hero-e" data-piste="entreprises" aria-labelledby="hero-e-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap hero-e__grid">
+      <div class="hero-e__text">
+        <p class="guidon guidon--red">Entreprises</p>
+        <h1 id="hero-e-titre">Un freelance growth senior, <span class="t-red">choisi pour vous.</span></h1>
+        <p class="lead">Vous me décrivez votre besoin en 20 minutes de visio. Je sélectionne le bon membre parmi des profils que j'ai déjà vus en visio. Vous le rencontrez avant de signer quoi que ce soit.</p>
+        <ul class="checks" role="list">
+          <li>20 minutes en visio, zéro engagement.</li>
+          <li>Ma réponse sous deux jours ouvrés après l'appel.</li>
+          <li>10 terrains couverts, du paid ads au développement web.</li>
+        </ul>
+        <div class="hero-e__garant"><Garant compact /></div>
+        {FORMULAIRES.brief && (
+          <p class="hero-e__brief"><a class="link-arrow" href={FORMULAIRES.brief} data-event="brief_click">Pas le temps d'un appel ? Décrivez votre besoin par écrit</a></p>
+        )}
+        <p class="renvoi" data-piste="freelances">Vous êtes freelance growth ? <a href="/rejoindre">Rejoindre la Horde</a></p>
+      </div>
+      <div class="hero-e__cal">
+        <EmbedCalendly />
+      </div>
+    </div>
+  </section>
+
+  <div class="sticky-zone">
+    <Section id="comment" num="01" label="Comment ça marche" title="Quatre étapes, pas de casting." piste="entreprises">
+      <ol class="etapes etapes--row" role="list">
+        <li><h3>Vous décrivez le besoin</h3><p>20 minutes en visio : terrain, périmètre, budget, rythme. Je pose les questions, vous n'avez rien à préparer par écrit.</p></li>
+        <li><h3>Je sélectionne le bon membre</h3><p>Parmi des profils déjà vus en visio, dont la fiche colle à votre terrain, votre budget et votre rythme. Pas une liste de 40 CV à trier.</p></li>
+        <li><h3>Vous le rencontrez</h3><p>30 minutes à trois, avant toute signature. S'il ne vous convient pas, vous ne signez pas.</p></li>
+        <li><h3>On signe, vous démarrez</h3><p>Périmètre, prix, formule : le cadre est écrit avant le premier jour.</p></li>
+      </ol>
+      <p class="encadre"><strong>Zéro engagement.</strong> Si aucun profil ne colle, je vous le dis franchement, ou je vous oriente vers <a href="https://growthconsult.net">un autre format</a>.</p>
+    </Section>
+
+    <Section id="pourquoi" num="02" label="Ce que vous obtenez" title="Un profil fiable, vite." variant="panel">
+      <div class="grid-2 atouts">
+        <article class="fiche">
+          <p class="fiche__code">01</p>
+          <h3 class="h3">Des seniors déjà vus en visio</h3>
+          <p>Chaque membre a rempli sa fiche et passé une visio avec moi avant d'être référencé. Tous ont déjà fait leurs preuves ailleurs, sur un terrain précis.</p>
+        </article>
+        <article class="fiche">
+          <p class="fiche__code">02</p>
+          <h3 class="h3">Un tri sur quatre critères</h3>
+          <p>Terrain, TJM, disponibilité, rythme. Une mission ne part que vers les membres dont la fiche correspond. Je choisis ensuite qui je vous présente.</p>
+        </article>
+        <article class="fiche">
+          <p class="fiche__code">03</p>
+          <h3 class="h3">Un cadre écrit avant le premier jour</h3>
+          <p>Périmètre, prix, formule, commission : tout est dans le contrat. Au TJM ou au forfait, vous savez ce que vous payez avant de commencer.</p>
+        </article>
+        <article class="fiche">
+          <p class="fiche__code">04</p>
+          <h3 class="h3">Un remplaçant si ça ne colle pas</h3>
+          <p>Vous me le dites, je fais le point sous deux jours ouvrés. Si le problème tient, je vous propose un autre membre du même terrain, sans frais de remplacement.</p>
+        </article>
+      </div>
+      <div class="garant-wrap"><Garant /></div>
+      <h3 class="avis-title">Ce que disent les clients de Growth Consult</h3>
+      <Avis ids={['jeanne', 'jonathan', 'helene']} />
+      <div class="cta-row">
+        <Button href="#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button>
+      </div>
+    </Section>
+
+    <Section id="terrains" num="03" label="Les terrains" title="10 terrains, un expert par besoin.">
+      <p class="lead sec-intro">Chaque membre est référencé sur son terrain. Votre besoin en touche plusieurs ? Dites-le pendant l'appel : on commence par celui qui débloque le reste.</p>
+      <ul class="plaques" role="list">
+        {TERRAINS.map((t) => <li><CarteTerrain terrain={t} /></li>)}
+      </ul>
+    </Section>
+
+    <Section id="formules" num="04" label="Les formules" title="Vous savez ce que vous payez avant l'appel." variant="panel">
+      <div class="grid-2">
+        <article class="fiche formule">
+          <p class="fiche__code">Formule 1</p>
+          <h3 class="h3">Pilotée</h3>
+          <p>Vous signez avec Growth Consult, qui vous facture. Le freelance intervient en sous-traitance acceptée, sous mon pilotage, et touche 80 % du prix HT. Growth Consult se porte garant de la mission.</p>
+        </article>
+        <article class="fiche formule">
+          <p class="fiche__code">Formule 2</p>
+          <h3 class="h3">Placée</h3>
+          <p>Vous signez en direct avec le freelance et versez à Growth Consult 10 % HT de ses factures pendant 12 mois (50 € HT par jour si vous êtes une ESN). Son tarif reste intact.</p>
+        </article>
+      </div>
+      <div class="tableau-wrap"><TableauFormules mode="tjm" id="ex-tjm-e" /></div>
+      <p class="foot-note">Au TJM ou au forfait. Zéro frais d'entrée, commission écrite dans le contrat, non-contournement de 12 mois.</p>
+      <div class="cta-row">
+        <Button href="#reserver" variant="red" event="book_call_click">En parler en 20 minutes</Button>
+        <a class="link-arrow" href="/formules">Le détail des formules, forfait compris</a>
+      </div>
+    </Section>
+
+    <Section id="faq" num="05" label="Questions fréquentes" title="Ce qu'on me demande avant l'appel.">
+      <div class="narrow-col">
+        <FAQ items={faq} piste="entreprises" />
+      </div>
+    </Section>
+    <StickyCta mode="entreprises" />
+  </div>
+
+  <Section id="cta-final" num="06" label="On s'y met ?" title="20 minutes pour cadrer votre besoin." piste="entreprises">
+    <div class="final-e">
+      <p class="lead">Terrain, périmètre, budget, rythme. Je vous réponds sous deux jours ouvrés : avec un membre dont la fiche colle, ou avec un non franc.</p>
+      <div class="cta-row">
+        <Button href="#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button>
+      </div>
+      <p class="renvoi" data-piste="freelances">Vous connaissez un freelance growth senior ? <a href="/rejoindre">Envoyez-lui la page pour rejoindre la Horde</a></p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .hero-e { position: relative; overflow: hidden; padding-block: clamp(24px, 4vw, 56px) clamp(40px, 5vw, 72px); border-bottom: var(--bw) solid var(--ink); }
+  .hero-e__grid { position: relative; z-index: 1; display: grid; gap: clamp(24px, 4vw, 48px); align-items: start; }
+  @media (min-width: 960px) { .hero-e__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+  .hero-e__text { display: grid; gap: 18px; justify-items: start; }
+  .hero-e__text h1 { max-width: 14ch; }
+  .hero-e__garant { width: 100%; max-width: 460px; }
+  .hero-e__brief { font-size: var(--fs-small); }
+  .encadre { margin-top: clamp(20px, 3vw, 32px); }
+  .atouts { margin-bottom: clamp(28px, 4vw, 44px); }
+  .atouts .fiche { display: grid; gap: 10px; align-content: start; }
+  .formule { display: grid; gap: 12px; align-content: start; }
+  .final-e { display: grid; gap: 20px; justify-items: start; }
+</style>

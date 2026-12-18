@@ -1,0 +1,252 @@
+---
+// Accueil : aiguiller les deux publics en 5 secondes, puis convaincre (garant, terrains, parcours, formules, règles).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import CarteTerrain from '../components/CarteTerrain.astro';
+import Garant from '../components/Garant.astro';
+import Avis from '../components/Avis.astro';
+import FAQ from '../components/FAQ.astro';
+import StickyCta from '../components/StickyCta.astro';
+import { TERRAINS } from '../data/terrains';
+import { REGLES } from '../data/regles';
+import { faqs } from '../lib/faq';
+import { faqPage, service } from '../lib/schema';
+
+const faqE = await faqs('entreprises', ['prix', 'delai', 'aucunProfil', 'distance']);
+const faqF = await faqs('freelances', ['prix', 'exclusivite', 'debutant', 'origine']);
+const jsonLd = [
+  service({
+    name: 'Growth Horde : freelances growth seniors sélectionnés',
+    description: 'Mehdi Naceri sélectionne pour vous un freelance growth senior sur 10 terrains (paid ads, SEO et GEO, outbound, automatisation et IA, data et CRO…), parmi des profils déjà vus en visio.',
+    path: '/',
+    audience: 'Startups, PME et scale-ups',
+  }),
+  faqPage('/', [...faqE, ...faqF]),
+];
+---
+<BaseLayout
+  title="Growth Horde : freelances growth seniors, choisis un par un"
+  description="Des freelances growth seniors sélectionnés par Mehdi Naceri, sur fiche puis en visio. Entreprises : un profil fiable, vite. Freelances : des missions qui collent."
+  path="/"
+  og="accueil"
+  jsonLd={jsonLd}
+>
+  <section class="hero" aria-labelledby="hero-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <p class="guidon">La Growth Horde · Pas une plateforme. Un collectif.</p>
+      <h1 id="hero-titre" class="hero__title">Des freelances growth seniors, <span class="t-red">sélectionnés un par un.</span></h1>
+      <p class="lead hero__lead">Je les choisis sur fiche, puis en visio, sur 10 terrains. Entreprises : un profil fiable, vite. Freelances : des missions qui collent.</p>
+      <div class="portes">
+        <a class="porte porte--entreprises" href="/entreprises" data-event="porte_entreprises_click">
+          <span class="porte__label">Entreprises</span>
+          <span class="porte__title">Je cherche un freelance growth</span>
+          <span class="porte__sub">20 min en visio, zéro engagement</span>
+          <span class="porte__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="porte porte--freelances" href="/rejoindre" data-event="porte_freelances_click">
+          <span class="porte__label">Freelances</span>
+          <span class="porte__title">Je suis freelance growth senior</span>
+          <span class="porte__sub">Une fiche de deux minutes, entrée gratuite</span>
+          <span class="porte__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="hero__garant">
+        <img src="/images/mehdi-160.webp" width="56" height="56" alt="" decoding="async" />
+        <span><strong>Sélection : Mehdi Naceri</strong>, freelance growth depuis 2012</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="sticky-zone">
+    <Section id="pourquoi" num="01" label="Pourquoi la Horde" title="Je fais le tri des deux côtés.">
+      <div class="grid-2 tri">
+        <div class="fiche fiche--piste" data-piste="entreprises">
+          <p class="label t-red">Côté entreprises</p>
+          <p>Trouver un bon freelance growth, c'est des semaines de sourcing et des dizaines de profils à trier. Vous avez mieux à faire.</p>
+        </div>
+        <div class="fiche fiche--piste" data-piste="freelances">
+          <p class="label t-navy">Côté freelances</p>
+          <p>Trouver la mission suivante, c'est du temps passé à chercher au lieu de faire. Vous aussi, vous avez mieux à faire.</p>
+        </div>
+      </div>
+      <p class="lead tri__line">Je ne mets en relation que ce qui colle : le terrain, le TJM, la disponibilité, le rythme.</p>
+      <p class="tri__reseau">Une centaine de freelances seniors dans mon réseau. Chaque année, des milliers de missions growth passent sur LinkedIn, Collective, Codeur.com et Malt. Je les trie chaque jour.</p>
+      <div class="garant-wrap"><Garant /></div>
+      <h3 class="avis-title">Ce que disent les clients de Growth Consult</h3>
+      <Avis ids={['sghaier', 'paoli', 'dolat']} />
+      <div class="cta-row">
+        <Button href="/entreprises" variant="red" event="cta_entreprises_click">Trouver mon freelance growth</Button>
+        <Button href="/rejoindre" variant="navy" event="cta_freelances_click">Rejoindre la Horde</Button>
+      </div>
+    </Section>
+
+    <Section id="terrains" num="02" label="Les terrains" title="10 terrains de chasse." variant="panel">
+      <p class="lead sec-intro">Chaque membre est référencé sur son terrain. Une mission ne part que vers les membres dont la fiche correspond. Les 10 terrains sont couverts.</p>
+      <ul class="plaques" role="list">
+        {TERRAINS.map((t) => <li><CarteTerrain terrain={t} /></li>)}
+      </ul>
+      <div class="cta-row"><a class="link-arrow" href="/terrains">Voir les 10 terrains en détail</a></div>
+    </Section>
+
+    <Section id="comment" num="03" label="Comment ça marche" title="Du besoin à la mission, sans semaines de sourcing.">
+      <div class="grid-2 parcours">
+        <div class="parcours__col" data-piste="entreprises">
+          <p class="guidon guidon--red">Entreprises</p>
+          <h3 class="h3 parcours__title t-red">Un profil fiable, vite.</h3>
+          <ol class="etapes" role="list">
+            <li><h4>Vous décrivez le besoin</h4><p>20 min en visio : terrain, périmètre, budget, rythme.</p></li>
+            <li><h4>Je sélectionne le bon membre</h4><p>Parmi des profils déjà vus en visio. Pas une liste de 40 CV à trier.</p></li>
+            <li><h4>Vous le rencontrez</h4><p>30 minutes à trois, avant toute signature.</p></li>
+            <li><h4>On signe, vous démarrez</h4><p>Le cadre est écrit avant le premier jour.</p></li>
+          </ol>
+          <p class="encadre"><strong>Zéro engagement.</strong> Si aucun profil ne colle, je vous le dis franchement, ou je vous oriente vers un autre format.</p>
+        </div>
+        <div class="parcours__col" data-piste="freelances">
+          <p class="guidon guidon--navy">Freelances</p>
+          <h3 class="h3 parcours__title t-navy">Des missions qui collent.</h3>
+          <ol class="etapes" role="list">
+            <li><h4>La fiche</h4><p>Terrain, TJM, rythme, statut. Deux minutes.</p></li>
+            <li><h4>La visio</h4><p>Si votre fiche colle, je vous invite sous deux jours ouvrés (sinon, un non avec la raison). On se découvre, je vous explique tout, mini-audit de positionnement offert.</p></li>
+            <li><h4>La validation</h4><p>Réponse sous deux jours ouvrés, oui ou non, avec la raison.</p></li>
+            <li><h4>La mission</h4><p>Une mission colle à votre fiche : je vous la propose, vous dites oui ou non. Je choisis ensuite qui je présente au client.</p></li>
+          </ol>
+          <p class="encadre"><strong>Zéro exclusivité.</strong> Vous gardez votre statut, vos autres clients et votre TJM. Entrée gratuite.</p>
+        </div>
+      </div>
+      <div class="cta-row">
+        <Button href="/entreprises#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button>
+        <Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button>
+      </div>
+    </Section>
+
+    <Section id="formules" num="04" label="Les formules" title="Deux formules, zéro frais d'entrée." variant="panel">
+      <div class="grid-2">
+        <article class="fiche formule">
+          <p class="fiche__code">Formule 1</p>
+          <h3 class="h3">Pilotée</h3>
+          <p>Vous signez avec Growth Consult, qui vous facture. Le freelance intervient en sous-traitance acceptée, sous mon pilotage, et touche 80 % du prix HT. Growth Consult se porte garant de la mission.</p>
+          <p class="formule__ex"><span class="label">Exemple</span> Freelance à 500 € HT par jour : vous payez 625 € HT par jour.</p>
+        </article>
+        <article class="fiche formule">
+          <p class="fiche__code">Formule 2</p>
+          <h3 class="h3">Placée</h3>
+          <p>Vous signez en direct avec le freelance et versez à Growth Consult 10 % HT de ses factures pendant 12 mois (50 € HT par jour si vous êtes une ESN). 0 € à sa charge, son tarif reste intact.</p>
+          <p class="formule__ex"><span class="label">Exemple</span> Freelance à 500 € HT par jour : 500 € HT au freelance et 50 € HT à Growth Consult.</p>
+        </article>
+      </div>
+      <p class="formules__foot">Au TJM ou au forfait, les deux formules s'appliquent. La commission est écrite dans le contrat. Non-contournement de 12 mois côté client.</p>
+      <div class="cta-row">
+        <Button href="/entreprises#reserver" variant="red" event="book_call_click">En parler en 20 minutes</Button>
+        <Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button>
+        <a class="link-arrow" href="/formules">Comparer les formules</a>
+      </div>
+    </Section>
+
+    <Section id="regles" num="05" label="Les règles du jeu" title="Les mêmes règles des deux côtés.">
+      <ol class="regles" role="list">
+        {REGLES.map((r, i) => (
+          <li class="regle">
+            <span class="regle__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="regle__nom">{r.nom}</h3>
+            <p>{r.def}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="cta-row"><a class="link-arrow" href="/manifeste">Lire le manifeste</a></div>
+    </Section>
+
+    <Section id="faq" num="06" label="Questions fréquentes" title="Vos questions, mes réponses." variant="panel">
+      <div class="grid-2 faq-cols">
+        <div>
+          <h3 class="faq-cols__title t-red">Entreprises</h3>
+          <FAQ items={faqE} piste="entreprises" />
+          <div class="cta-row"><Button href="/entreprises#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button></div>
+        </div>
+        <div>
+          <h3 class="faq-cols__title t-navy">Freelances</h3>
+          <FAQ items={faqF} piste="freelances" />
+          <div class="cta-row"><Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button></div>
+        </div>
+      </div>
+    </Section>
+    <StickyCta mode="les-deux" />
+  </div>
+
+  <Section id="cta-final" num="07" label="On s'y met ?" title="La croissance ne se hacke pas. Elle se construit.">
+    <div class="grid-2 final">
+      <div class="final__panel" data-piste="entreprises">
+        <p class="label t-red">Entreprises</p>
+        <p class="final__title">20 minutes pour cadrer votre besoin.</p>
+        <p class="muted">20 min · en visio · zéro engagement</p>
+        <Button href="/entreprises#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button>
+      </div>
+      <div class="final__panel" data-piste="freelances">
+        <p class="label t-navy">Freelances</p>
+        <p class="final__title">Une fiche, deux minutes.</p>
+        <p class="muted">entrée gratuite · zéro exclusivité</p>
+        <Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding-block: clamp(28px, 5vw, 72px) clamp(40px, 6vw, 88px); border-bottom: var(--bw) solid var(--ink); }
+  .hero__inner { position: relative; z-index: 1; display: grid; gap: clamp(16px, 2.4vw, 26px); justify-items: start; }
+  .hero__title { max-width: 15ch; }
+  .hero__lead { max-width: 54ch; }
+  .portes { display: grid; gap: 16px; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 6px; max-width: 980px; }
+  .porte {
+    position: relative; display: grid; gap: 4px; padding: 18px 56px 18px 20px; text-decoration: none;
+    border: var(--bw) solid var(--ink); box-shadow: 6px 6px 0 var(--shadow-c);
+    transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
+  }
+  .porte:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--shadow-c); }
+  .porte:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--shadow-c); }
+  .porte--entreprises { background: var(--red); color: var(--on-red); }
+  .porte--freelances { background: var(--navy); color: var(--on-navy); }
+  .porte__label { font-family: var(--font-mono); font-weight: 700; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; }
+  .porte__title { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1; }
+  .porte__sub { font-size: .9375rem; font-weight: 500; }
+  .porte__arrow { position: absolute; right: 18px; top: 50%; translate: 0 -50%; font-family: var(--font-mono); font-weight: 700; font-size: 1.6rem; }
+  .hero__garant { display: flex; align-items: center; gap: 12px; font-size: .9375rem; margin-top: 4px; }
+  .hero__garant img { width: 56px; height: 56px; border: var(--bw) solid var(--ink); object-fit: cover; }
+  @media (max-width: 480px) {
+    .porte { padding: 14px 48px 14px 16px; }
+    .porte__sub { font-size: .875rem; }
+    .hero__garant img { width: 44px; height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .porte:hover, .porte:active { transform: none; } }
+
+  .tri { margin-bottom: clamp(20px, 3vw, 32px); }
+  .tri .label { margin-bottom: 8px; }
+  .tri__line { margin-top: 8px; }
+  .tri__reseau { margin-top: 12px; color: var(--ink-muted); }
+  .garant-wrap { margin-top: clamp(28px, 4vw, 44px); }
+  .avis-title { margin: clamp(32px, 4vw, 48px) 0 16px; font-size: 1.125rem; }
+
+  .plaques { display: grid; gap: clamp(14px, 2vw, 22px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+  @media (min-width: 1100px) { .plaques { grid-template-columns: repeat(5, 1fr); } }
+
+  .parcours__col { display: grid; gap: 18px; align-content: start; }
+  .parcours__title { margin-bottom: 4px; }
+
+  .formule { display: grid; gap: 12px; align-content: start; }
+  .formule__ex { border-top: var(--bw-thin) solid var(--ink); padding-top: 12px; font-weight: 500; }
+  .formule__ex .label { display: block; color: var(--ink-muted); margin-bottom: 4px; }
+  .formules__foot { margin-top: clamp(20px, 3vw, 28px); font-weight: 700; max-width: none; }
+
+  .regles { display: grid; gap: 0; border-top: var(--bw) solid var(--ink); }
+  .regle { display: grid; grid-template-columns: 64px minmax(0, 220px) 1fr; gap: 8px 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  .regle__num { font-family: var(--font-mono); font-weight: 700; color: var(--red); }
+  .regle__nom { font-size: 1.125rem; }
+  @media (max-width: 720px) { .regle { grid-template-columns: 48px 1fr; } .regle p { grid-column: 2; } }
+
+  .faq-cols { align-items: start; }
+  .faq-cols__title { font-family: var(--font-display); text-transform: uppercase; font-weight: 400; font-size: var(--fs-h3); margin-bottom: 16px; }
+
+  .final__panel { display: grid; gap: 12px; justify-items: start; align-content: start; background: var(--panel); border: var(--bw) solid var(--ink); border-top: 10px solid var(--piste); padding: clamp(20px, 3vw, 32px); }
+  .final__title { font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-h3); line-height: 1; }
+</style>

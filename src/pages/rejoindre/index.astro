@@ -1,0 +1,201 @@
+---
+// Page freelances : qui je recherche, la fiche (formulaire), le parcours, les apports, l'argent, la FAQ.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import FormulaireCandidature from '../../components/FormulaireCandidature.astro';
+import Garant from '../../components/Garant.astro';
+import FAQ from '../../components/FAQ.astro';
+import StickyCta from '../../components/StickyCta.astro';
+import { REGLES } from '../../data/regles';
+import { LIENS } from '../../config';
+import { faqs } from '../../lib/faq';
+import { faqPage, service } from '../../lib/schema';
+
+const faq = await faqs('freelances', ['prix', 'exclusivite', 'selection', 'debutant', 'origine', 'forfait', 'parrainage', 'apports']);
+const jsonLd = [
+  service({
+    name: 'Rejoindre la Growth Horde',
+    description: "Collectif de freelances growth seniors sélectionnés par Mehdi Naceri. Une fiche de deux minutes, une visio, une réponse sous deux jours ouvrés. Entrée gratuite, zéro exclusivité.",
+    path: '/rejoindre',
+    audience: 'Freelances growth seniors',
+    serviceType: 'Collectif de freelances growth seniors',
+  }),
+  faqPage('/rejoindre', faq),
+];
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Rejoindre la Horde', href: '/rejoindre' }];
+---
+<BaseLayout
+  title="Rejoindre la Growth Horde : freelances growth seniors"
+  description="Freelance growth senior ? Une fiche de deux minutes, une visio, une réponse sous deux jours ouvrés. Entrée gratuite, zéro exclusivité, votre TJM intact."
+  path="/rejoindre"
+  og="rejoindre"
+  jsonLd={jsonLd}
+  crumbs={crumbs}
+>
+  <section class="page-hero" data-piste="freelances" aria-labelledby="hero-f-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner">
+      <p class="guidon guidon--navy">Freelances</p>
+      <h1 id="hero-f-titre">Freelance growth senior ? <span class="t-navy">Des missions qui collent.</span></h1>
+      <p class="lead">Je sélectionne des seniors, experts d'un terrain. Votre fiche prend deux minutes. Je la lis moi-même et je vous réponds sous deux jours ouvrés, oui ou non, avec la raison.</p>
+      <ul class="checks" role="list">
+        <li>Entrée gratuite, zéro exclusivité.</li>
+        <li>Vous gardez votre statut, vos autres clients et votre TJM.</li>
+        <li>Seules les missions qui collent à votre terrain, votre TJM et votre rythme vous arrivent.</li>
+      </ul>
+      <div class="cta-row">
+        <Button href="#fiche" variant="navy" event="cta_freelances_click">Remplir ma fiche</Button>
+      </div>
+      <p class="renvoi" data-piste="entreprises">Vous cherchez un freelance growth ? <a href="/entreprises#reserver">Réserver 20 minutes</a></p>
+    </div>
+  </section>
+
+  <div class="sticky-zone">
+    <Section id="profil" num="01" label="Qui je recherche" title="Des seniors, experts d'un terrain." piste="freelances">
+      <div class="cards">
+        <article class="fiche">
+          <p class="fiche__code">01</p>
+          <h3 class="h3">Expert d'un terrain</h3>
+          <p>Un terrain où vous êtes le plus solide, parmi les 10. Pas un profil qui fait un peu de tout.</p>
+        </article>
+        <article class="fiche">
+          <p class="fiche__code">02</p>
+          <h3 class="h3">Un vrai track record</h3>
+          <p>Des résultats que vous pouvez montrer, chiffres et contexte compris. Des missions menées ailleurs, pour de vrais clients.</p>
+        </article>
+        <article class="fiche">
+          <p class="fiche__code">03</p>
+          <h3 class="h3">Autonome</h3>
+          <p>Vous cadrez, vous livrez, vous rendez compte. Le client n'a pas à vous tenir la main.</p>
+        </article>
+        <article class="fiche">
+          <p class="fiche__code">04</p>
+          <h3 class="h3">Un raisonnement système</h3>
+          <p>Vous construisez ce qui tient dans la durée. Le coup d'éclat sans lendemain ne m'intéresse pas.</p>
+        </article>
+      </div>
+      <p class="encadre"><strong>Vous débutez ?</strong> La Horde n'est pas faite pour vous, pas encore. Commencez par <a href={LIENS.blog}>le blog</a>, la newsletter <a href={LIENS.ledGrowth}>Led Growth</a> et les <a href={LIENS.formations}>formations Growth Loupe</a>. Revenez avec des résultats à montrer.</p>
+    </Section>
+
+    <Section id="fiche" num="02" label="Votre fiche" title="Deux minutes, et je la lis moi-même." variant="panel" piste="freelances">
+      <div class="fiche-grid">
+        <div class="fiche-grid__form">
+          <FormulaireCandidature />
+        </div>
+        <aside class="fiche-grid__aside" aria-labelledby="ensuite-titre">
+          <h3 id="ensuite-titre" class="h3">Ce qui se passe ensuite</h3>
+          <ol class="etapes" role="list">
+            <li><h4>Je lis votre fiche</h4><p>Sous deux jours ouvrés : une invitation à la visio, ou un non avec la raison.</p></li>
+            <li><h4>On se découvre en visio</h4><p>Je vous explique tout et je vous offre un mini-audit de positionnement.</p></li>
+            <li><h4>Je vous réponds</h4><p>Sous deux jours ouvrés après la visio, oui ou non, avec la raison.</p></li>
+          </ol>
+          <p class="small muted">Vos informations servent à étudier votre candidature et à vous proposer des missions. Rien d'autre. <a href="/confidentialite#candidature">Le détail</a>.</p>
+        </aside>
+      </div>
+    </Section>
+
+    <Section id="parcours" num="03" label="Le parcours" title="De la fiche à la mission." piste="freelances">
+      <ol class="etapes etapes--row" role="list">
+        <li><h3>La fiche</h3><p>Terrain, TJM, rythme, statut. Deux minutes.</p></li>
+        <li><h3>La visio</h3><p>Si votre fiche colle, je vous invite sous deux jours ouvrés. On se découvre, je vous explique tout, mini-audit de positionnement offert.</p></li>
+        <li><h3>La validation</h3><p>Réponse sous deux jours ouvrés, oui ou non, avec la raison.</p></li>
+        <li><h3>La mission</h3><p>Une mission colle à votre fiche : je vous la propose, vous dites oui ou non. Je choisis ensuite qui je présente au client.</p></li>
+      </ol>
+    </Section>
+
+    <Section id="apports" num="04" label="Ce que la Horde vous apporte" title="Plus que des missions." variant="panel" piste="freelances">
+      <div class="cards">
+        <article class="fiche">
+          <h3 class="h3">Des missions filtrées</h3>
+          <p>Je trie chaque jour les missions qui passent sur LinkedIn, Collective, Codeur.com et Malt, plus celles du réseau Growth Consult et des entreprises qui m'écrivent. Vous ne recevez que celles qui collent à votre terrain, votre TJM et votre rythme.</p>
+        </article>
+        <article class="fiche">
+          <h3 class="h3">Un contrat clair</h3>
+          <p>Un contrat tripartite : le client, vous, Growth Consult. Qui paie quoi, quand, et la commission : tout est écrit avant le premier jour.</p>
+        </article>
+        <article class="fiche">
+          <h3 class="h3">Des ressources</h3>
+          <p>La communauté Skool Growth Loupe, les playbooks et templates, la newsletter <a href={LIENS.ledGrowth}>Led Growth</a>, les <a href={LIENS.formations}>formations Growth Loupe</a>.</p>
+        </article>
+        <article class="fiche">
+          <h3 class="h3">Un parrainage payé</h3>
+          <p>Vous apportez une mission et un membre la signe : vous touchez 5 % de son TJM pendant 12 mois. C'est Growth Consult qui paie.</p>
+        </article>
+      </div>
+    </Section>
+
+    <Section id="argent" num="05" label="L'argent sur la table" title="Votre tarif reste votre tarif." piste="freelances">
+      <div class="grid-2">
+        <article class="fiche formule">
+          <p class="fiche__code">Formule pilotée</p>
+          <h3 class="h3">Growth Consult facture le client</h3>
+          <p>Vous intervenez en sous-traitance acceptée, sous mon pilotage, et vous touchez 80 % du prix HT de la mission.</p>
+          <p class="formule__ex"><span class="label">Exemple</span> À 500 € HT par jour, vous touchez 500 € HT par jour. Le client paie 625 € HT.</p>
+        </article>
+        <article class="fiche formule">
+          <p class="fiche__code">Formule placée</p>
+          <h3 class="h3">Vous facturez le client en direct</h3>
+          <p>À votre tarif, sans rien reverser. Le client verse lui-même 10 % HT de vos factures à Growth Consult, pendant 12 mois. 0 € à votre charge.</p>
+          <p class="formule__ex"><span class="label">Exemple</span> À 500 € HT par jour, vous facturez 500 € HT par jour, et vous les gardez.</p>
+        </article>
+      </div>
+      <div class="parrainage">
+        <h3 class="h3">Le parrainage, en chiffres</h3>
+        <p>Vous apportez une mission, un membre de la Horde la signe à 500 € HT par jour. Vous touchez 5 % de son TJM : 25 € HT par jour facturé, soit 500 € HT par mois sur une mission de 20 jours par mois, pendant 12 mois. Ni le client ni le freelance ne paient plus : c'est Growth Consult qui vous rémunère.</p>
+      </div>
+      <p class="foot-note">Au TJM ou au forfait. Entrée gratuite, commission écrite dans le contrat. <a href="/formules">Le détail des deux formules</a></p>
+    </Section>
+
+    <Section id="regles" num="06" label="La culture" title="Cinq règles, les mêmes pour tous." variant="panel">
+      <ol class="regles" role="list">
+        {REGLES.map((r, i) => (
+          <li class="regle">
+            <span class="regle__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="regle__nom">{r.nom}</h3>
+            <p>{r.def}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="cta-row"><a class="link-arrow" href="/manifeste">Lire le manifeste</a></div>
+    </Section>
+
+    <Section id="faq" num="07" label="Questions fréquentes" title="Ce qu'on me demande avant de candidater.">
+      <div class="narrow-col">
+        <FAQ items={faq} piste="freelances" />
+      </div>
+    </Section>
+    <StickyCta mode="freelances" />
+  </div>
+
+  <Section id="cta-final" num="08" label="On s'y met ?" title="Une fiche, deux minutes." piste="freelances">
+    <div class="final-f">
+      <div class="garant-mini"><Garant compact /></div>
+      <p class="lead">Je la lis moi-même. Réponse sous deux jours ouvrés : le lien de la visio, ou un non avec la raison.</p>
+      <div class="cta-row">
+        <Button href="#fiche" variant="navy" event="cta_freelances_click">Remplir ma fiche</Button>
+      </div>
+      <p class="renvoi" data-piste="entreprises">Vous connaissez une entreprise qui cherche un freelance growth ? <a href="/entreprises">Envoyez-lui cette page</a>, et parlez-moi du parrainage.</p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .encadre { margin-top: clamp(20px, 3vw, 32px); }
+  .fiche-grid { display: grid; gap: clamp(28px, 4vw, 48px); align-items: start; }
+  @media (min-width: 1024px) { .fiche-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+  .fiche-grid__form { background: var(--paper); border: var(--bw) solid var(--ink); padding: clamp(18px, 3vw, 32px); }
+  .fiche-grid__aside { display: grid; gap: 20px; }
+  @media (min-width: 1024px) { .fiche-grid__aside { position: sticky; top: 96px; } }
+  .formule { display: grid; gap: 12px; align-content: start; }
+  .formule__ex { border-top: var(--bw-thin) solid var(--ink); padding-top: 12px; font-weight: 500; }
+  .formule__ex .label { display: block; color: var(--ink-muted); margin-bottom: 4px; }
+  .parrainage { margin-top: clamp(24px, 3vw, 36px); display: grid; gap: 10px; border-left: 10px solid var(--piste); padding: 4px 0 4px 20px; }
+  .regles { display: grid; border-top: var(--bw) solid var(--ink); }
+  .regle { display: grid; grid-template-columns: 64px minmax(0, 220px) 1fr; gap: 8px 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  .regle__num { font-family: var(--font-mono); font-weight: 700; color: var(--red); }
+  .regle__nom { font-size: 1.125rem; }
+  @media (max-width: 720px) { .regle { grid-template-columns: 48px 1fr; } .regle p { grid-column: 2; } }
+  .final-f { display: grid; gap: 20px; justify-items: start; }
+  .garant-mini { width: 100%; max-width: 460px; }
+</style>

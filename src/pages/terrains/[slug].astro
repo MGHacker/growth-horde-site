@@ -1,0 +1,190 @@
+---
+// Page terrain (×10) : définition, missions typiques anonymisées, attentes d'un senior, tarifs observés et sourcés, FAQ.
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import TerrainIcon from '../../components/TerrainIcon.astro';
+import Garant from '../../components/Garant.astro';
+import FAQ from '../../components/FAQ.astro';
+import StickyCta from '../../components/StickyCta.astro';
+import { TERRAINS, terrainBySlug } from '../../data/terrains';
+import { faqPage, service } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('terrains');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const t = terrainBySlug(entry.id);
+if (!t) throw new Error(`Terrain inconnu : ${entry.id}`);
+const d = entry.data;
+const { Content } = await render(entry);
+const fmt = (n: number) => n.toLocaleString('fr-FR');
+const path = `/terrains/${t.slug}`;
+const num = t.code.slice(1);
+const autres = TERRAINS.filter((x) => x.slug !== t.slug);
+const jsonLd = [
+  service({
+    name: `Freelance ${t.terme} senior`,
+    description: d.descriptionSeo,
+    path,
+    audience: 'Startups, PME et scale-ups',
+    serviceType: `Freelance ${t.terme}`,
+  }),
+  faqPage(path, d.faq),
+];
+const crumbs = [
+  { name: 'Accueil', href: '/' },
+  { name: 'Terrains', href: '/terrains' },
+  { name: t.nom, href: path },
+];
+---
+<BaseLayout
+  title={d.titreSeo}
+  description={d.descriptionSeo}
+  path={path}
+  og={`terrain-${t.slug}`}
+  ogAlt={`Freelance ${t.terme} senior : Growth Horde`}
+  jsonLd={jsonLd}
+  crumbs={crumbs}
+  current="/terrains"
+>
+  <Breadcrumb items={crumbs} />
+  <section class="page-hero hero-t" aria-labelledby="hero-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner">
+      <p class="hero-t__kicker">
+        <span class="hero-t__code">{t.code}</span>
+        <span class="label">Terrain {num} / 10</span>
+        <TerrainIcon code={t.code} size={34} />
+      </p>
+      <h1 id="hero-titre">Freelance {t.terme} <span class="t-red">senior.</span></h1>
+      <p class="lead">{d.accroche}</p>
+      <p class="hero-t__outils"><span class="label">Outils et canaux</span> {t.outils}</p>
+      <div class="cta-row">
+        <Button href={`/entreprises?terrain=${t.slug}#reserver`} variant="red" event="book_call_click">Trouver mon freelance {t.terme}</Button>
+      </div>
+      <p class="renvoi" data-piste="freelances">Vous êtes freelance {t.terme} senior ? <a href={`/rejoindre?terrain=${t.slug}#fiche`}>Rejoindre la Horde</a></p>
+    </div>
+  </section>
+
+  <div class="sticky-zone">
+    <Section id="terrain" num="01" label="Le terrain" title={`Ce que fait un freelance ${t.terme} senior.`}>
+      <div class="prose narrow-col"><Content /></div>
+    </Section>
+
+    <Section id="missions" num="02" label="Missions typiques" title="Le genre de missions qui passent." variant="panel">
+      <p class="lead sec-intro">Des exemples anonymisés, tirés des missions que je trie chaque jour. Aucun nom d'entreprise.</p>
+      <ul class="missions" role="list">
+        {d.missions.map((m, i) => (
+          <li class="fiche mission">
+            <p class="fiche__code">Mission {String(i + 1).padStart(2, '0')} · {m.format}</p>
+            <h3 class="h3">{m.titre}</h3>
+            <p>{m.contexte}</p>
+            <p class="mission__liv"><span class="label">Livrables</span> {m.livrables}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section id="attentes" num="03" label="Ce que j'attends d'un senior" title="Mes critères sur ce terrain.">
+      <ul class="attentes" role="list">
+        {d.attentes.map((a) => (
+          <li><h3>{a.titre}</h3><p>{a.texte}</p></li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section id="tarifs" num="04" label="Tarifs observés" title="Combien coûte un senior sur ce terrain ?" variant="panel">
+      <div class="tarifs">
+        <div class="tarifs__tjm">
+          <p class="label">TJM senior observé</p>
+          <p class="fig tarifs__fig">{fmt(d.tarifs.tjmMin)} à {fmt(d.tarifs.tjmMax)} €</p>
+          <p class="small">HT par jour. {d.tarifs.tjmNote}</p>
+        </div>
+        {d.tarifs.forfaits.length > 0 && (
+          <div class="table-scroll" role="region" aria-labelledby="forfaits-cap" tabindex="0">
+            <table class="tableau">
+              <caption id="forfaits-cap">Exemples de forfaits observés</caption>
+              <thead><tr><th scope="col">Livrable</th><th scope="col">Prix observé</th></tr></thead>
+              <tbody>
+                {d.tarifs.forfaits.map((f) => (<tr><th scope="row">{f.livrable}</th><td>{f.prix}</td></tr>))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+      <p class="tarifs__sources small muted">
+        Fourchettes observées sur le marché, pas un barème : le prix de votre mission dépend du périmètre, de l'urgence et du niveau attendu.
+        Sources : {d.tarifs.sources.map((s, i) => (
+          <>{i > 0 && ', '}{s.url ? <a href={s.url}>{s.nom}</a> : s.nom}</>
+        ))}. Relevé le {d.tarifs.maj}.
+      </p>
+      <p class="tarifs__formules">En formule pilotée, le freelance touche 80 % du prix HT : pour un TJM de 500 € HT, vous payez 625 € HT par jour. En placée, vous le payez à son tarif et versez 10 % HT à Growth Consult. <a href="/formules">Le détail des formules</a></p>
+    </Section>
+
+    <Section id="selection" num="05" label="Comment je sélectionne" title="Vus en visio, un par un.">
+      <div class="grid-2 selection">
+        <ol class="etapes" role="list" data-piste="entreprises">
+          <li><h3>Une fiche</h3><p>Terrain, TJM, rythme, disponibilité, preuves. Je la lis moi-même.</p></li>
+          <li><h3>Une visio</h3><p>Je vérifie le terrain, le track record et la façon de raisonner.</p></li>
+          <li><h3>Un tri sur votre besoin</h3><p>Terrain, TJM, disponibilité, rythme. Puis je vous présente le bon membre, et vous le rencontrez avant de signer.</p></li>
+        </ol>
+        <Garant compact />
+      </div>
+    </Section>
+
+    <Section id="faq" num="06" label="Questions fréquentes" title={`Recruter un freelance ${t.terme} : vos questions.`} variant="panel">
+      <div class="narrow-col"><FAQ items={d.faq} piste="entreprises" /></div>
+    </Section>
+
+    <Section id="freelances" num="07" label="Pour les freelances" title={`Freelance ${t.terme} senior ?`} piste="freelances">
+      <div class="pour-f">
+        <p class="lead">Des missions sur votre terrain, filtrées sur votre TJM et votre rythme. Entrée gratuite, zéro exclusivité. Une fiche de deux minutes, et je vous réponds sous deux jours ouvrés.</p>
+        <Button href={`/rejoindre?terrain=${t.slug}#fiche`} variant="navy" event="cta_freelances_click">Rejoindre la Horde</Button>
+      </div>
+    </Section>
+    <StickyCta mode="les-deux" />
+  </div>
+
+  <Section id="autres" num="08" label="Les autres terrains" title="Les 9 autres terrains.">
+    <ul class="autres" role="list">
+      {autres.map((x) => (
+        <li><a href={`/terrains/${x.slug}`}><span class="autres__code">{x.code}</span> Freelance {x.terme}</a></li>
+      ))}
+    </ul>
+    <div class="cta-row">
+      <Button href={`/entreprises?terrain=${t.slug}#reserver`} variant="red" event="book_call_click">Réserver mes 20 minutes</Button>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .hero-t { border-bottom: var(--bw) solid var(--ink); }
+  .hero-t__kicker { display: flex; align-items: center; gap: 12px; }
+  .hero-t__code { font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-label); letter-spacing: .12em; padding: 6px 20px 6px 10px; background: var(--ink); color: var(--paper); clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%); }
+  .hero-t__outils { font-weight: 500; }
+  .hero-t__outils .label { display: block; color: var(--ink-muted); margin-bottom: 2px; }
+  .missions { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .mission { display: grid; gap: 10px; align-content: start; }
+  .mission__liv { border-top: var(--bw-thin) solid var(--ink); padding-top: 10px; font-size: var(--fs-small); }
+  .mission__liv .label { display: block; color: var(--ink-muted); margin-bottom: 2px; }
+  .attentes { display: grid; gap: 0; border-top: var(--bw) solid var(--ink); max-width: 900px; }
+  .attentes li { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  @media (max-width: 720px) { .attentes li { grid-template-columns: 1fr; } }
+  .tarifs { display: grid; gap: clamp(20px, 3vw, 36px); align-items: start; }
+  @media (min-width: 900px) { .tarifs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
+  .tarifs__tjm { display: grid; gap: 8px; background: var(--paper); border: var(--bw) solid var(--ink); padding: clamp(18px, 3vw, 28px); }
+  .tarifs__fig { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
+  .tarifs__sources { margin-top: 20px; max-width: 90ch; }
+  .tarifs__sources a { color: inherit; }
+  .tarifs__formules { margin-top: 16px; font-weight: 500; max-width: 90ch; }
+  .selection { align-items: start; }
+  .pour-f { display: grid; gap: 20px; justify-items: start; }
+  .autres { display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-bottom: 8px; }
+  .autres a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; text-decoration-color: var(--red); }
+  .autres__code { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .1em; color: var(--ink-muted); }
+</style>

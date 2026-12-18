@@ -1,0 +1,130 @@
+---
+// Formules : pilotée ou placée, au TJM ou au forfait. L'argent sur la table, exemples chiffrés.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import TableauFormules from '../components/TableauFormules.astro';
+import FAQ from '../components/FAQ.astro';
+import StickyCta from '../components/StickyCta.astro';
+import { faqs } from '../lib/faq';
+import { faqPage } from '../lib/schema';
+
+const faqE = await faqs('entreprises', ['forfait', 'contournement', 'remplacement', 'garantie']);
+const faqF = await faqs('freelances', ['prix', 'forfait', 'parrainage']);
+const jsonLd = [faqPage('/formules', [...faqE, ...faqF])];
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Formules', href: '/formules' }];
+---
+<BaseLayout
+  title="Formules et tarifs : pilotée ou placée | Growth Horde"
+  description="Pilotée ou placée, au TJM ou au forfait : qui paie quoi, exemples chiffrés à l'appui. Zéro frais d'entrée, commission écrite dans le contrat."
+  path="/formules"
+  og="formules"
+  jsonLd={jsonLd}
+  crumbs={crumbs}
+>
+  <section class="page-hero" aria-labelledby="hero-fo-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner">
+      <p class="guidon">Les formules</p>
+      <h1 id="hero-fo-titre">Deux formules, <span class="t-red">zéro frais d'entrée.</span></h1>
+      <p class="lead">L'argent sur la table avant le premier appel. Au TJM ou au forfait, vous savez qui paie quoi, et combien touche chacun.</p>
+      <div class="cta-row">
+        <Button href="/entreprises#reserver" variant="red" event="book_call_click">En parler en 20 minutes</Button>
+        <Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button>
+      </div>
+    </div>
+  </section>
+
+  <div class="sticky-zone">
+    <Section id="deux-formules" num="01" label="Pilotée ou placée" title="Qui signe, qui facture, qui touche quoi.">
+      <div class="grid-2">
+        <article class="fiche formule">
+          <p class="fiche__code">Formule 1</p>
+          <h2 class="h3">Pilotée</h2>
+          <dl class="formule__dl">
+            <div><dt>Le client signe avec</dt><dd>Growth Consult, qui lui facture la mission.</dd></div>
+            <div><dt>Le freelance</dt><dd>Intervient en sous-traitance acceptée, sous mon pilotage. Il touche 80 % du prix HT.</dd></div>
+            <div><dt>Growth Consult</dt><dd>Se porte garant de la mission : je la suis du cadrage à la fin.</dd></div>
+            <div><dt>Pour qui</dt><dd>Vous voulez un seul contrat, et que je pilote la mission avec vous.</dd></div>
+          </dl>
+        </article>
+        <article class="fiche formule">
+          <p class="fiche__code">Formule 2</p>
+          <h2 class="h3">Placée</h2>
+          <dl class="formule__dl">
+            <div><dt>Le client signe avec</dt><dd>Le freelance, en direct. Il le paie à son tarif.</dd></div>
+            <div><dt>Le freelance</dt><dd>Facture le client lui-même. Son tarif reste intact : 0 € à sa charge.</dd></div>
+            <div><dt>Growth Consult</dt><dd>Perçoit du client 10 % HT des factures du freelance pendant 12 mois. Si le client est une ESN : 50 € HT par jour.</dd></div>
+            <div><dt>Pour qui</dt><dd>Vous savez piloter un freelance et préférez une relation directe.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </Section>
+
+    <Section id="tjm" num="02" label="Mission au TJM" title="Un freelance à 500 € HT par jour, 20 jours." variant="panel">
+      <p class="lead sec-intro">Exemple illustratif, pas un barème : chaque mission a son prix, écrit dans le contrat.</p>
+      <TableauFormules mode="tjm" id="ex-tjm" />
+    </Section>
+
+    <Section id="forfait" num="03" label="Mission au forfait" title="Un livrable, un prix fixe.">
+      <p class="lead sec-intro">Une mission peut aussi se payer au forfait, pour un livrable défini. Les deux formules s'appliquent de la même façon. Exemple : 8 jours de travail à 500 € HT, soit un forfait freelance de 4 000 € HT.</p>
+      <TableauFormules mode="forfait" id="ex-forfait" />
+    </Section>
+
+    <Section id="regles-communes" num="04" label="Dans les deux cas" title="Ce qui ne change jamais." variant="panel">
+      <ul class="checks regles-communes" role="list">
+        <li><strong>Zéro frais d'entrée.</strong> Ni pour l'entreprise, ni pour le freelance.</li>
+        <li><strong>La commission est écrite dans le contrat.</strong> Pas de frais découverts en fin de mission.</li>
+        <li><strong>Non-contournement de 12 mois côté client.</strong> Un membre présenté par la Horde ne travaille pas avec vous en dehors des formules pendant 12 mois. Le détail est dans le contrat.</li>
+        <li><strong>Le tarif du freelance reste le sien.</strong> En placée, il ne reverse rien. En pilotée, il touche 80 % du prix HT.</li>
+        <li><strong>Obligation de moyens.</strong> Des seniors qui ont déjà fait leurs preuves ailleurs, un cadre écrit, un suivi. Personne ne peut honnêtement vous garantir un résultat.</li>
+      </ul>
+    </Section>
+
+    <Section id="remplacement" num="05" label="Si ça ne colle pas" title="Un remplaçant, sans frais de remplacement." piste="entreprises">
+      <div class="narrow-col prose">
+        <p>Vous me le dites. Je fais le point avec vous et le freelance sous deux jours ouvrés. Si le problème tient, je vous propose un autre membre du même terrain, sans frais de remplacement. Les jours déjà faits restent dus.</p>
+        <p>En formule pilotée, je gère le remplacement de bout en bout. En formule placée, je vous présente un nouveau profil ; la fin du premier contrat suit ses propres conditions.</p>
+      </div>
+    </Section>
+
+    <Section id="parrainage" num="06" label="Parrainage" title="Apporter une mission, ça paie." variant="panel" piste="freelances">
+      <div class="narrow-col prose">
+        <p>Vous apportez une mission et un membre de la Horde la signe : vous touchez 5 % de son TJM pendant 12 mois.</p>
+        <p>Exemple : TJM de 500 € HT, soit 25 € HT par jour facturé. Sur une mission de 20 jours par mois, 500 € HT par mois, pendant 12 mois. C'est Growth Consult qui paie : ni le client ni le freelance ne déboursent un euro de plus.</p>
+      </div>
+    </Section>
+
+    <Section id="faq" num="07" label="Questions fréquentes" title="L'argent, sans détour.">
+      <div class="grid-2 faq-cols">
+        <div>
+          <h3 class="faq-cols__title t-red">Entreprises</h3>
+          <FAQ items={faqE} piste="entreprises" />
+        </div>
+        <div>
+          <h3 class="faq-cols__title t-navy">Freelances</h3>
+          <FAQ items={faqF} piste="freelances" />
+        </div>
+      </div>
+    </Section>
+    <StickyCta mode="les-deux" />
+  </div>
+
+  <Section id="cta-final" num="08" label="On s'y met ?" title="La croissance ne se hacke pas. Elle se construit.">
+    <div class="cta-row">
+      <Button href="/entreprises#reserver" variant="red" event="book_call_click">Réserver mes 20 minutes</Button>
+      <Button href="/rejoindre#fiche" variant="navy" event="cta_freelances_click">Candidater en 2 minutes</Button>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .formule { display: grid; gap: 14px; align-content: start; }
+  .formule__dl { display: grid; gap: 14px; }
+  .formule__dl div { border-top: var(--bw-thin) solid var(--ink); padding-top: 12px; }
+  .formule__dl dt { font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
+  .formule__dl dd { margin-top: 4px; }
+  .regles-communes { gap: 1rem; }
+  .faq-cols { align-items: start; }
+  .faq-cols__title { font-family: var(--font-display); text-transform: uppercase; font-weight: 400; font-size: var(--fs-h3); margin-bottom: 16px; }
+</style>

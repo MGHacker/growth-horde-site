@@ -1,0 +1,35 @@
+---
+// 404 « Piste perdue » : les deux parcours et les 10 terrains.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import CarteTerrain from '../components/CarteTerrain.astro';
+import { TERRAINS } from '../data/terrains';
+---
+<BaseLayout
+  title="Piste perdue | Growth Horde"
+  description="Cette page n'existe pas, ou plus. Reprenez la piste : trouver un freelance growth senior, ou rejoindre la Horde."
+  path="/404"
+  noindex
+>
+  <section class="page-hero" aria-labelledby="titre-404">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner">
+      <p class="guidon">Erreur 404</p>
+      <h1 id="titre-404">Piste <span class="t-red">perdue.</span></h1>
+      <p class="lead">Cette page n'existe pas, ou plus. Reprenez la piste par ici.</p>
+      <div class="portes-404">
+        <a class="btn btn--red" href="/entreprises" data-event="404_entreprises_click"><span>Je cherche un freelance growth</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--navy" href="/rejoindre" data-event="404_freelances_click"><span>Je suis freelance growth senior</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <Section id="terrains" num="01" label="Les terrains" title="Ou partez d'un terrain.">
+    <ul class="plaques" role="list">
+      {TERRAINS.map((t) => <li><CarteTerrain terrain={t} /></li>)}
+    </ul>
+  </Section>
+</BaseLayout>
+
+<style>
+  .portes-404 { display: flex; flex-wrap: wrap; gap: 14px; }
+</style>
