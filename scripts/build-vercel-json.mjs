@@ -4,25 +4,28 @@ import { writeFileSync } from 'node:fs';
 
 const csp = {
   'default-src': ["'self'"],
-  // Pas de 'unsafe-inline' pour les scripts : Astro sort tout en fichiers, le consentement charge les outils
+  // Pas de 'unsafe-inline' pour les scripts : Astro sort tout en fichiers, le consentement charge les outils.
+  // Conséquence pour GTM : ses balises « HTML personnalisé » ne s'exécutent pas, les modèles Google (GA4) oui.
   'script-src': [
     "'self'",
     'https://www.googletagmanager.com',
-    'https://static.hotjar.com', 'https://script.hotjar.com',
-    'https://www.clarity.ms', 'https://scripts.clarity.ms',
+    // Hotjar classique (static/script.hotjar.com) et compte migré chez Contentsquare (t.cs.hotjar.io)
+    'https://static.hotjar.com', 'https://script.hotjar.com', 'https://*.hotjar.io',
+    // Clarity : www.clarity.ms (balise), scripts.clarity.ms et [a-z].clarity.ms (doc Microsoft Learn)
+    'https://*.clarity.ms',
   ],
   // Styles inline : CSS critique d'Astro (inlineStylesheets) et feuilles injectées par Hotjar
-  'style-src': ["'self'", "'unsafe-inline'"],
+  'style-src': ["'self'", "'unsafe-inline'", 'https://*.hotjar.com'],
   'img-src': [
     "'self'", 'data:',
     'https://www.googletagmanager.com', 'https://*.google-analytics.com',
-    'https://*.hotjar.com', 'https://*.clarity.ms', 'https://c.bing.com',
+    'https://*.hotjar.com', 'https://*.hotjar.io', 'https://*.clarity.ms', 'https://c.bing.com',
   ],
   'font-src': ["'self'", 'https://script.hotjar.com'],
   'connect-src': [
     "'self'",
     'https://mdn.app.n8n.cloud',
-    'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com',
+    'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com', 'https://www.google.com',
     'https://*.hotjar.com', 'https://*.hotjar.io', 'wss://*.hotjar.com',
     'https://*.clarity.ms', 'https://c.bing.com',
   ],
