@@ -16,7 +16,7 @@ const FONTS = [
 ];
 const contours = readFileSync(join(root, 'public/images/contours.svg'), 'utf8').replace(/currentColor/g, '#15120B');
 const contoursUri = `data:image/svg+xml;base64,${Buffer.from(contours).toString('base64')}`;
-const fanionUri = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="2" width="3" height="20" fill="#15120B"/><path d="M6 3h15l-4.5 5.5L21 14H6z" fill="#E12C22"/></svg>').toString('base64')}`;
+const fanionUri = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 100"><path d="M19.4 0H95L73 27.5L95 55H19.4z" fill="#C21A12"/><rect width="20" height="100" fill="#15120B"/></svg>').toString('base64')}`;
 
 const INK = '#15120B', PAPER = '#F1ECDF', RED = '#C21A12', NAVY = '#1E3A5F', MUTED = '#5B5648';
 
@@ -40,8 +40,9 @@ const card = (p: PageInfo): Node =>
   h('div', { width: 1200, height: 630, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden', backgroundColor: PAPER, padding: '52px 64px 44px', fontFamily: 'Space Grotesk', color: INK }, [
     h('img', { position: 'absolute', right: 0, top: 0, width: 1200, height: 750, opacity: 0.13 }, undefined, { src: contoursUri, width: 1200, height: 750 }),
     h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center' }, [
-      h('div', { display: 'flex', alignItems: 'center', gap: 14 }, [
-        h('img', { width: 46, height: 46 }, undefined, { src: fanionUri, width: 46, height: 46 }),
+      h('div', { display: 'flex', alignItems: 'center', gap: 13 }, [
+        // fanion à la hauteur de capitale d'Anton 44 px (0,859 em)
+        h('img', { width: 36, height: 38 }, undefined, { src: fanionUri, width: 36, height: 38 }),
         h('div', { display: 'flex', fontFamily: 'Anton', fontSize: 44, textTransform: 'uppercase', letterSpacing: 0.5 }, [
           h('span', {}, 'Growth\u00a0'), h('span', { color: RED }, 'Horde'),
         ]),

@@ -1,31 +1,28 @@
 ---
-// Logotype provisoire : fanion à queue d'aronde + GROWTH HORDE (HORDE en rouge).
+// Logo Growth Horde (piste 01 « Fanion à queue d'aronde ») : fanion, GROWTH en encre, HORDE en rouge.
+// Lettres vectorisées depuis Anton, en unités « hauteur de capitale = 100 » : le logo ne dépend pas
+// du chargement de la police et ne bouge pas. Couleurs par variables CSS, donc mode sombre automatique.
+// Toujours placé dans un lien qui porte aria-label="Growth Horde, accueil" : le SVG est décoratif.
 interface Props { size?: 'header' | 'footer' }
 const { size = 'header' } = Astro.props;
 ---
 <span class:list={['logo', `logo--${size}`]}>
-  <svg class="logo__fanion" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
-    <rect x="3" y="2" width="3" height="20" fill="var(--fanion-pole)"></rect>
-    <path d="M6 3h15l-4.5 5.5L21 14H6z" fill="var(--fanion-flag)"></path>
+  <svg class="logo__svg" viewBox="0 -100.91 794.07 101.82" aria-hidden="true" focusable="false">
+    <path class="logo__rouge" d="M19.4 -100L95 -100L73 -72.5L95 -45L19.4 -45Z"/>
+    <rect class="logo__encre" x="0" y="-100" width="20" height="100"/>
+    <path class="logo__encre" d="M150.42 0.91Q129 0.91 129 -29.77V-72.9Q129 -100.91 153.55 -100.91Q163.66 -100.91 169.06 -96.85Q174.45 -92.78 176.5 -85Q178.55 -77.22 178.55 -66.02H159V-74.89Q159 -78.12 158.12 -80.31Q157.24 -82.5 154.45 -82.5Q150.99 -82.5 149.88 -80.17Q148.77 -77.84 148.77 -75.06V-26.59Q148.77 -22.56 149.82 -20.03Q150.88 -17.5 153.94 -17.5Q157.12 -17.5 158.18 -20.03Q159.23 -22.56 159.23 -26.7V-40.97H153.89V-58.24H178.32V0H170.31L166.9 -8.41Q161.67 0.91 150.42 0.91Z M187.38 0V-100H218.06Q225.73 -100 229.65 -96.51Q233.57 -93.01 234.91 -86.73Q236.24 -80.45 236.24 -71.99Q236.24 -63.81 234.17 -58.92Q232.1 -54.03 226.36 -52.16Q231.07 -51.19 232.98 -47.47Q234.88 -43.75 234.88 -37.84V0H215.16V-39.15Q215.16 -43.52 213.37 -44.57Q211.58 -45.62 207.61 -45.62V0ZM207.72 -62.95H212.55Q216.7 -62.95 216.7 -71.99Q216.7 -77.84 215.79 -79.66Q214.88 -81.48 212.38 -81.48H207.72Z M267.86 0.91Q255.87 0.91 249.54 -6.34Q243.2 -13.58 243.2 -27.27V-74.77Q243.2 -87.61 249.48 -94.26Q255.76 -100.91 267.86 -100.91Q279.96 -100.91 286.24 -94.26Q292.52 -87.61 292.52 -74.77V-27.27Q292.52 -13.58 286.19 -6.34Q279.85 0.91 267.86 0.91ZM268.03 -17.5Q272.58 -17.5 272.58 -26.31V-75.11Q272.58 -82.5 268.15 -82.5Q263.15 -82.5 263.15 -74.94V-26.19Q263.15 -21.53 264.28 -19.52Q265.42 -17.5 268.03 -17.5Z M309.59 0 298.85 -100H318.4L323.91 -36.88L329.54 -100H348.17L353.51 -36.88L358.85 -100H378.63L367.72 0H343.74L338.74 -48.12L333.97 0Z M394.34 0V-80.8H382.46V-100H426.21V-80.8H414.34V0Z M432.94 0V-100H452.83V-64.26H462.26V-100H482.15V0H462.26V-45.34H452.83V0Z"/>
+    <path class="logo__rouge" d="M520.61 0V-100H540.5V-64.26H549.93V-100H569.82V0H549.93V-45.34H540.5V0Z M603.71 0.91Q591.72 0.91 585.38 -6.34Q579.05 -13.58 579.05 -27.27V-74.77Q579.05 -87.61 585.33 -94.26Q591.6 -100.91 603.71 -100.91Q615.81 -100.91 622.09 -94.26Q628.37 -87.61 628.37 -74.77V-27.27Q628.37 -13.58 622.03 -6.34Q615.7 0.91 603.71 0.91ZM603.88 -17.5Q608.42 -17.5 608.42 -26.31V-75.11Q608.42 -82.5 603.99 -82.5Q598.99 -82.5 598.99 -74.94V-26.19Q598.99 -21.53 600.13 -19.52Q601.26 -17.5 603.88 -17.5Z M637.6 0V-100H668.28Q675.95 -100 679.87 -96.51Q683.79 -93.01 685.13 -86.73Q686.46 -80.45 686.46 -71.99Q686.46 -63.81 684.39 -58.92Q682.31 -54.03 676.57 -52.16Q681.29 -51.19 683.19 -47.47Q685.1 -43.75 685.1 -37.84V0H665.38V-39.15Q665.38 -43.52 663.59 -44.57Q661.8 -45.62 657.82 -45.62V0ZM657.94 -62.95H662.77Q666.92 -62.95 666.92 -71.99Q666.92 -77.84 666.01 -79.66Q665.1 -81.48 662.6 -81.48H657.94Z M694.22 0V-100H721.72Q732.51 -100 737.97 -94.01Q743.42 -88.01 743.42 -76.48V-29.66Q743.42 -15.45 738.45 -7.73Q733.48 0 721.03 0ZM714.33 -17.67H717.8Q723.31 -17.67 723.31 -23.01V-74.6Q723.31 -79.6 721.97 -81.05Q720.64 -82.5 716.55 -82.5H714.33Z M752.77 0V-100H792.77V-80.68H773.11V-61.19H791.97V-42.39H773.11V-19.49H794.07V0Z"/>
   </svg>
-  <span class="logo__text">Growth <span class="logo__horde">Horde</span></span>
 </span>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
-  .logo__text {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    font-size: 1.75rem;
-    line-height: 1;
-    letter-spacing: .01em;
-    white-space: nowrap;
-  }
-  .logo__horde { color: var(--red); }
-  .logo--footer .logo__text { font-size: 2.25rem; }
-  .logo--footer .logo__fanion { width: 36px; height: 36px; }
+  .logo { display: inline-flex; align-items: center; color: var(--ink); line-height: 0; }
+  /* Hauteur = hauteur de capitale d'Anton à la taille du texte d'origine (0,859 em), plus les dépassements des O. */
+  .logo__svg { display: block; height: 24.5px; width: auto; aspect-ratio: 794.07 / 101.82; }
+  .logo__encre { fill: var(--fanion-pole); }
+  .logo__rouge { fill: var(--fanion-flag); }
+  .logo--footer .logo__svg { height: 31.5px; }
   @media (max-width: 480px) {
-    .logo--header .logo__text { font-size: 1.4rem; }
-    .logo--header .logo__fanion { width: 24px; height: 24px; }
+    .logo--header .logo__svg { height: 19.5px; }
   }
 </style>
