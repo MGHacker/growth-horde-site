@@ -3,7 +3,8 @@
 import { LIENS } from '../config';
 interface Props { compact?: boolean; headingLevel?: 'h2' | 'h3' }
 const { compact = false, headingLevel = 'h3' } = Astro.props;
-const H = headingLevel;
+// Version compacte (encart de héros ou de colonne) : le nom n'est pas un titre de section, il ne casse pas la hiérarchie.
+const H = compact ? 'p' : headingLevel;
 ---
 <div class:list={['garant', compact && 'garant--compact']}>
   <picture class="garant__photo">

@@ -500,7 +500,7 @@ fieldset.field { border: 0; }
 .form-note { margin-top: 12px; }
 
 /* ---------- Blocs partagés entre pages ---------- */
-.renvoi { font-size: var(--fs-small); border-left: 6px solid var(--piste); padding: 6px 0 6px 12px; }
+.renvoi { font-size: var(--fs-small); border-left: 6px solid var(--piste); padding: 6px 12px 6px 12px; background: var(--paper); width: fit-content; max-width: 100%; }
 .renvoi a { font-weight: 700; color: var(--piste); }
 .plaques { display: grid; gap: clamp(14px, 2vw, 22px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
 @media (min-width: 1100px) { .plaques { grid-template-columns: repeat(5, 1fr); } }
