@@ -1,0 +1,99 @@
+---
+// En-tête : bandeau « Par Growth Consult », logo, menu, deux boutons (entreprises en rouge, freelances en navy).
+// Menu mobile en <details> natif : aucun JavaScript.
+import Logo from './Logo.astro';
+import { NAV, LIENS } from '../config';
+interface Props { current?: string }
+const { current = '' } = Astro.props;
+const isCurrent = (href: string) => current === href || current.startsWith(href + '/');
+---
+<div class="topbar">
+  <div class="wrap topbar__inner">
+    <span class="topbar__claim">Un collectif de freelances growth seniors</span>
+    <a class="topbar__gc" href={LIENS.growthConsult}>Par Growth Consult <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-header__logo" href="/" aria-label="Growth Horde, accueil"><Logo /></a>
+    <nav class="nav-desktop" aria-label="Navigation principale">
+      <ul role="list" class="nav-links">
+        {NAV.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn--red btn--small" href="/entreprises" data-event="nav_entreprises_click"><span class="pfx">Entreprises : </span>trouver un freelance</a>
+      <a class="btn btn--navy btn--small" href="/rejoindre" data-event="nav_freelances_click"><span class="pfx">Freelances : </span>rejoindre la Horde</a>
+    </nav>
+    <details class="nav-mobile">
+      <summary><span class="nav-mobile__label">Menu</span><span class="burger" aria-hidden="true"></span></summary>
+      <nav class="nav-mobile__panel" aria-label="Navigation mobile">
+        <a class="btn btn--red btn--block" href="/entreprises">Entreprises : trouver un freelance</a>
+        <a class="btn btn--navy btn--block" href="/rejoindre">Freelances : rejoindre la Horde</a>
+        <ul role="list">
+          {NAV.map((item) => (
+            <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+          <li><a href={LIENS.growthConsult}>Par Growth Consult <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .topbar { background: var(--ink); color: var(--paper); }
+  .topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 36px; }
+  .topbar__claim, .topbar__gc { font-family: var(--font-mono); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .topbar__gc { color: var(--paper); text-decoration: underline; text-decoration-color: var(--red-bright); text-decoration-thickness: 2px; padding-block: 8px; }
+  .topbar :focus-visible { outline-color: var(--paper); }
+  @media (max-width: 560px) { .topbar__claim { display: none; } .topbar__inner { justify-content: flex-end; } }
+
+  .site-header { border-bottom: var(--bw) solid var(--ink); background: var(--paper); position: relative; z-index: 20; }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
+  .site-header__logo { text-decoration: none; display: inline-flex; padding-block: 8px; }
+
+  .nav-desktop { display: flex; align-items: center; gap: 14px; }
+  .nav-links { display: flex; gap: 4px; margin-right: 8px; }
+  .nav-links a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+    font-family: var(--font-mono); font-weight: 700; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; border-bottom: 3px solid transparent;
+  }
+  .nav-links a:hover { border-bottom-color: var(--ink); }
+  .nav-links a[aria-current='page'] { border-bottom-color: var(--red); }
+  @media (max-width: 1199px) { .pfx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+  .nav-mobile { display: none; }
+  @media (max-width: 959px) {
+    .nav-desktop { display: none; }
+    .nav-mobile { display: block; }
+  }
+  .nav-mobile summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+    min-height: 48px; padding: 8px 14px; border: var(--bw) solid var(--ink); background: var(--panel);
+    font-family: var(--font-mono); font-weight: 700; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .nav-mobile summary::-webkit-details-marker { display: none; }
+  .burger, .burger::before, .burger::after { display: block; width: 18px; height: 3px; background: var(--ink); position: relative; }
+  .burger::before, .burger::after { content: ''; position: absolute; left: 0; }
+  .burger::before { top: -6px; } .burger::after { top: 6px; }
+  .nav-mobile[open] .burger { background: transparent; }
+  .nav-mobile[open] .burger::before { top: 0; transform: rotate(45deg); }
+  .nav-mobile[open] .burger::after { top: 0; transform: rotate(-45deg); }
+  .nav-mobile__panel {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--paper); border-bottom: var(--bw) solid var(--ink);
+    padding: 20px var(--gutter) 28px; display: grid; gap: 14px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-mobile[open] .nav-mobile__panel { animation: menu-in 160ms var(--ease); }
+    @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  }
+  .nav-mobile__panel ul { display: grid; margin-top: 6px; }
+  .nav-mobile__panel li a {
+    display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+    font-family: var(--font-mono); font-weight: 700; font-size: .875rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+  }
+  .nav-mobile__panel li a[aria-current='page'] { color: var(--red); }
+</style>

@@ -1,0 +1,37 @@
+---
+// Tableau comparatif chiffré d'une mission (TJM ou forfait), défilable sur mobile.
+import { EXEMPLE_TJM, EXEMPLE_FORFAIT } from '../data/formules';
+interface Props { mode: 'tjm' | 'forfait'; id: string }
+const { mode, id } = Astro.props;
+const ex = mode === 'tjm' ? EXEMPLE_TJM : EXEMPLE_FORFAIT;
+const caption = mode === 'tjm'
+  ? 'Exemple illustratif : mission au TJM, freelance à 500 € HT par jour, 20 jours'
+  : 'Exemple illustratif : mission au forfait, 8 jours à 500 € HT, soit un forfait freelance de 4 000 € HT';
+---
+<div class="table-scroll" role="region" aria-labelledby={`${id}-cap`} tabindex="0">
+  <table class="tableau">
+    <caption id={`${id}-cap`}>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Formule</th>
+        <th scope="col">Le client paie</th>
+        <th scope="col">Le freelance touche</th>
+        <th scope="col">Growth Consult perçoit</th>
+      </tr>
+    </thead>
+    <tbody>
+      {ex.lignes.map((l) => (
+        <tr>
+          <th scope="row">{l.formule}<span class="tableau__detail">{l.detail}</span></th>
+          <td>{l.client}</td>
+          <td>{l.freelance}</td>
+          <td>{l.gc}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .tableau__detail { display: block; font-weight: 400; font-size: .875rem; color: var(--ink-muted); margin-top: 2px; }
+</style>

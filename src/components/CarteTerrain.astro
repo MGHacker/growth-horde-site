@@ -1,0 +1,50 @@
+---
+// Plaque terrain numérotée (T01 à T10) : icône, nom, outils, lien vers la page du terrain.
+import TerrainIcon from './TerrainIcon.astro';
+import type { TerrainBase } from '../data/terrains';
+interface Props { terrain: TerrainBase; headingLevel?: 'h2' | 'h3' | 'h4'; tjm?: string }
+const { terrain, headingLevel = 'h3', tjm } = Astro.props;
+const Heading = headingLevel;
+---
+<a class="plaque" href={`/terrains/${terrain.slug}`}>
+  <span class="plaque__top">
+    <span class="plaque__code">{terrain.code}</span>
+    <TerrainIcon code={terrain.code} size={30} />
+  </span>
+  <Heading class="plaque__nom">{terrain.nom}</Heading>
+  <span class="plaque__outils">{terrain.outils}</span>
+  {tjm && <span class="plaque__tjm"><span class="visually-hidden">TJM senior observé : </span>{tjm}</span>}
+</a>
+
+<style>
+  .plaque {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: 18px 18px 20px;
+    background: var(--panel);
+    border: var(--bw) solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 6px 6px 0 var(--shadow-c);
+    transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
+  }
+  .plaque:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--shadow-c); }
+  .plaque:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--shadow-c); }
+  .plaque__top { display: flex; justify-content: space-between; align-items: center; }
+  .plaque__code {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: var(--fs-label);
+    letter-spacing: .12em;
+    padding: 5px 18px 5px 8px;
+    background: var(--ink);
+    color: var(--paper);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+  }
+  .plaque__nom { font-size: 1.125rem; line-height: 1.2; font-weight: 700; font-family: var(--font-text); text-transform: none; }
+  .plaque__outils { font-size: .9375rem; color: var(--ink-muted); line-height: 1.45; }
+  .plaque__tjm { margin-top: auto; padding-top: 10px; border-top: var(--bw-thin) solid var(--ink); font-family: var(--font-mono); font-weight: 700; font-size: .875rem; }
+  @media (prefers-reduced-motion: reduce) { .plaque:hover, .plaque:active { transform: none; } }
+</style>

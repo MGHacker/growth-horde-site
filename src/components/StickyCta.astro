@@ -1,0 +1,24 @@
+---
+// Barre d'action collante (mobile, CSS pur) : à placer après le hero et avant le formulaire ou l'agenda.
+// Elle reste cachée tant que la bannière cookies est ouverte.
+interface Props { mode?: 'les-deux' | 'entreprises' | 'freelances' }
+const { mode = 'les-deux' } = Astro.props;
+---
+<div class="sticky-cta" data-mode={mode}>
+  {mode !== 'freelances' && <a class="btn btn--red btn--small" href="/entreprises#reserver" data-event="book_call_click">{mode === 'les-deux' ? 'Trouver un freelance' : 'Réserver mes 20 minutes'}</a>}
+  {mode !== 'entreprises' && <a class="btn btn--navy btn--small" href="/rejoindre#fiche" data-event="sticky_freelance_click">{mode === 'les-deux' ? 'Rejoindre la Horde' : 'Envoyer ma fiche'}</a>}
+</div>
+
+<style>
+  .sticky-cta { display: none; }
+  @media (max-width: 959px) {
+    .sticky-cta {
+      position: sticky; bottom: 0; z-index: 30;
+      display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px;
+      padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+      background: var(--paper); border-top: var(--bw) solid var(--ink);
+    }
+    .sticky-cta .btn { box-shadow: 3px 3px 0 var(--shadow-c); font-size: .9375rem; padding-inline: 10px; }
+    :global(body:has(.consent[open])) .sticky-cta { display: none; }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+// Avis clients de Growth Consult, cités mot pour mot avec leur source.
+import { avisById } from '../data/avis';
+import { LIENS } from '../config';
+interface Props { ids: string[] }
+const { ids } = Astro.props;
+const items = avisById(ids);
+---
+<div class="avis">
+  <ul class="avis__list" role="list">
+    {items.map((a) => (
+      <li class="avis__item">
+        <figure>
+          <blockquote><p>« {a.texte} »</p></blockquote>
+          <figcaption><strong>{a.nom}</strong><span>{a.role}</span></figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+  <p class="small muted avis__source">Avis de clients de Growth Consult sur Mehdi, publiés sur <a href={LIENS.avisClients}>growthconsult.net</a>. La Horde est trop jeune pour avoir les siens : je ne les invente pas.</p>
+</div>
+
+<style>
+  .avis__list { display: grid; gap: clamp(16px, 2.5vw, 24px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .avis__item figure { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; background: var(--panel); border: var(--bw) solid var(--ink); padding: 22px; }
+  .avis__item blockquote p { font-size: 1.0625rem; line-height: 1.5; font-weight: 500; }
+  .avis__item figcaption { display: grid; gap: 2px; font-size: .9375rem; border-top: var(--bw-thin) solid var(--ink); padding-top: 12px; }
+  .avis__item figcaption span { color: var(--ink-muted); }
+  .avis__source { margin-top: 16px; }
+  .avis__source a { color: var(--red); }
+</style>

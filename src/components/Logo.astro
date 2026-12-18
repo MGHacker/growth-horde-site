@@ -1,0 +1,31 @@
+---
+// Logotype provisoire : fanion à queue d'aronde + GROWTH HORDE (HORDE en rouge).
+interface Props { size?: 'header' | 'footer' }
+const { size = 'header' } = Astro.props;
+---
+<span class:list={['logo', `logo--${size}`]}>
+  <svg class="logo__fanion" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+    <rect x="3" y="2" width="3" height="20" fill="var(--fanion-pole)"></rect>
+    <path d="M6 3h15l-4.5 5.5L21 14H6z" fill="var(--fanion-flag)"></path>
+  </svg>
+  <span class="logo__text">Growth <span class="logo__horde">Horde</span></span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+  .logo__text {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 1.75rem;
+    line-height: 1;
+    letter-spacing: .01em;
+    white-space: nowrap;
+  }
+  .logo__horde { color: var(--red); }
+  .logo--footer .logo__text { font-size: 2.25rem; }
+  .logo--footer .logo__fanion { width: 36px; height: 36px; }
+  @media (max-width: 480px) {
+    .logo--header .logo__text { font-size: 1.4rem; }
+    .logo--header .logo__fanion { width: 24px; height: 24px; }
+  }
+</style>

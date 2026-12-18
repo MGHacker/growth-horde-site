@@ -1,0 +1,29 @@
+---
+// Section numérotée : filet 3px, guidon « 01 » et nom de section, puis titre.
+interface Props {
+  id: string;
+  num?: string;
+  label?: string;
+  title?: string;
+  piste?: 'entreprises' | 'freelances' | 'encre';
+  variant?: 'default' | 'panel';
+  narrow?: boolean;
+  class?: string;
+}
+const { id, num, label, title, piste = 'encre', variant = 'default', narrow = false, class: extra } = Astro.props;
+const headingId = `${id}-titre`;
+const dataPiste = piste === 'encre' ? undefined : piste;
+const guidonCls = piste === 'entreprises' ? 'guidon guidon--red' : piste === 'freelances' ? 'guidon guidon--navy' : 'guidon';
+---
+<section id={id} class:list={['section', variant === 'panel' && 'section--panel', extra]} data-piste={dataPiste} aria-labelledby={title ? headingId : undefined}>
+  <div class:list={['wrap', narrow && 'wrap--narrow']}>
+    {(num || label) && (
+      <div class="sec-head">
+        {num && <span class={guidonCls}>{num}</span>}
+        {label && <span class="label">{label}</span>}
+      </div>
+    )}
+    {title && <h2 id={headingId} class="sec-title" set:html={title} />}
+    <slot />
+  </div>
+</section>

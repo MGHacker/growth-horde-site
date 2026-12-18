@@ -1,0 +1,27 @@
+---
+// Gabarit des pages légales : titre, date de mise à jour, texte en Markdown.
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { title: string; titleSeo: string; description: string; path: string; maj: string }
+const { title, titleSeo, description, path, maj } = Astro.props;
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: title, href: path }];
+---
+<BaseLayout title={titleSeo} description={description} path={path} crumbs={crumbs}>
+  <section class="page-hero" aria-labelledby="legal-titre">
+    <div class="wrap page-hero__inner">
+      <p class="guidon">Informations</p>
+      <h1 id="legal-titre">{title}</h1>
+      <p class="small muted">Mise à jour le {maj}</p>
+    </div>
+  </section>
+  <div class="section">
+    <div class="wrap">
+      <div class="prose narrow-col legal"><slot /></div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal :global(h2) { margin-top: 2.2rem; }
+  .legal :global(table) { border-collapse: collapse; width: 100%; font-size: var(--fs-small); }
+  .legal :global(th), .legal :global(td) { border: var(--bw-thin) solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; }
+</style>

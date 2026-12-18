@@ -1,0 +1,14 @@
+---
+// FAQ en accordéons natifs (details/summary), sans JavaScript. Réponses en HTML simple.
+export interface QA { q: string; a: string }
+interface Props { items: QA[]; piste?: 'entreprises' | 'freelances' | 'encre' }
+const { items, piste = 'encre' } = Astro.props;
+---
+<div class="faq" data-piste={piste === 'encre' ? undefined : piste}>
+  {items.map((it) => (
+    <details>
+      <summary>{it.q}</summary>
+      <div class="faq__body" set:html={it.a} />
+    </details>
+  ))}
+</div>
