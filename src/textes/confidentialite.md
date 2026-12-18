@@ -59,7 +59,7 @@ Le site est hébergé par Vercel Inc., aux États-Unis. Pour afficher les pages 
 
 <h2 id="cookies">Cookies et mesure d'audience</h2>
 
-**La bannière.** Elle n'apparaît que si des outils de mesure sont installés sur le site. Elle propose deux catégories. « Mesure d'audience » couvre Google Analytics 4 et Google Tag Manager, fournis par Google Ireland Limited. « Analyse des sessions » couvre Hotjar, de Hotjar Ltd (Malte), et Microsoft Clarity. Tout est refusé par défaut. « Tout refuser » est aussi simple que « Tout accepter », et « Personnaliser » permet de choisir catégorie par catégorie.
+**La bannière.** Elle n'apparaît que si des outils de mesure sont installés sur le site. Elle propose deux catégories. « Mesure d'audience » couvre Google Analytics 4 et Google Tag Manager, fournis par Google Ireland Limited. « Analyse des sessions » couvre Hotjar, fourni par Content Square SAS depuis la reprise de Hotjar par Contentsquare, et Microsoft Clarity. Tout est refusé par défaut. « Tout refuser » est aussi simple que « Tout accepter », et « Personnaliser » permet de choisir catégorie par catégorie.
 
 **Votre choix.** Il est gardé 6 mois dans votre navigateur (stockage local, sous le nom `gh_consent_v1`), puis je vous le redemande. Vous pouvez le changer à tout moment avec le bouton « Gérer les cookies », en bas de chaque page. Si vous retirez votre accord, le site efface les cookies que ces outils ont déposés sur growth-horde.com et recharge la page. Les cookies déposés sur les domaines de Microsoft (clarity.ms, bing.com) ne s'effacent que depuis les réglages de votre navigateur.
 
@@ -71,9 +71,9 @@ Les cookies de Google Analytics expirent 13 mois après votre dernière visite. 
 
 **Analyse des sessions.** Si vous l'acceptez, Hotjar et Microsoft Clarity enregistrent vos clics, vos défilements et vos déplacements sur les pages, avec un identifiant aléatoire et sans votre nom. J'en tire des cartes de clics et je revois des sessions pour repérer ce qui bloque. Les champs de formulaire sont masqués : ce que vous tapez n'est pas enregistré.
 
-Hotjar agit comme sous-traitant. Ses données sont stockées en Irlande, chez Amazon Web Services, et gardées 365 jours.
+Hotjar agit comme sous-traitant. Ses données sont stockées en Irlande, chez Amazon Web Services, et gardées 365 jours. Le support de Contentsquare peut y accéder depuis l'extérieur de l'Union européenne, avec des clauses contractuelles types.
 
-Pour Clarity, je transmets votre accord pour l'analyse et votre refus du stockage publicitaire. Microsoft traite aussi ces données pour son propre compte, y compris, selon ses conditions, pour Microsoft Advertising. Le détail figure dans la [déclaration de confidentialité de Microsoft](https://privacy.microsoft.com/fr-fr/privacystatement). Les données de Clarity sont stockées aux États-Unis. Microsoft garde les enregistrements de sessions 30 jours. Il en garde un échantillon, ainsi que ceux que je marque, jusqu'à 9 mois. Les cartes de clics sont gardées 9 mois.
+Pour Clarity, je transmets votre accord pour l'analyse et votre refus du stockage publicitaire. Microsoft traite aussi ces données pour son propre compte, y compris, selon ses conditions, pour Microsoft Advertising. Le détail figure dans la [déclaration de confidentialité de Microsoft](https://privacy.microsoft.com/fr-fr/privacystatement). Les données de Clarity sont hébergées sur Microsoft Azure et peuvent être traitées aux États-Unis. Microsoft garde les enregistrements de sessions 30 jours. Il en garde un échantillon, ainsi que ceux que je marque, jusqu'à 9 mois. Les cartes de clics sont gardées 9 mois.
 
 **La source de votre visite.** Si vous acceptez la mesure d'audience, le site garde la source de votre visite jusqu'à la fermeture de l'onglet. Il s'agit des paramètres UTM (`gh_utm`) et du site extérieur d'où vous venez (`gh_ref`), gardés dans le stockage de session du navigateur. Cette source accompagne votre fiche ou votre réservation si vous en envoyez une. Sans votre accord, rien n'est gardé : le formulaire n'utilise que l'adresse de la page et le site d'où vous venez, au moment de l'envoi.
 
@@ -91,10 +91,10 @@ Pour Clarity, je transmets votre accord pour l'analyse et votre refus du stockag
 | `hjViewportId` (stockage de session), `hjActiveViewportIds` (stockage local) | Hotjar | Repérer l'onglet en cours | Jusqu'à la fermeture de la page |
 | `_clck` | Microsoft Clarity | Garder l'identifiant aléatoire du visiteur et ses préférences | 1 an |
 | `_clsk` | Microsoft Clarity | Relier les pages vues d'une même session | 1 jour |
-| `CLID` (domaine clarity.ms) | Microsoft Clarity | Reconnaître le navigateur sur les sites qui utilisent Clarity | 1 an |
-| `ANONCHK` (domaine clarity.ms) | Microsoft Clarity | Vérifier que l'identifiant `MUID` n'est pas transmis à la publicité | 10 minutes |
-| `MR` (domaines clarity.ms et bing.com) | Microsoft Clarity | Indiquer s'il faut renouveler l'identifiant `MUID` | 7 jours |
-| `SM` (domaine clarity.ms) | Microsoft Clarity | Synchroniser l'identifiant `MUID` entre les domaines de Microsoft | Fin de la session |
+| `CLID` (domaine clarity.ms) | Microsoft Clarity | Reconnaître le navigateur sur les sites qui utilisent Clarity | Non publiée par Microsoft (1 an selon les relevés courants) |
+| `ANONCHK` (domaine clarity.ms) | Microsoft Clarity | Vérifier que l'identifiant `MUID` n'est pas transmis à la publicité | Non publiée par Microsoft (10 minutes selon les relevés courants) |
+| `MR` (domaines clarity.ms et bing.com) | Microsoft Clarity | Indiquer s'il faut renouveler l'identifiant `MUID` | Non publiée par Microsoft (7 jours selon les relevés courants) |
+| `SM` (domaine clarity.ms) | Microsoft Clarity | Synchroniser l'identifiant `MUID` entre les domaines de Microsoft | Non publiée par Microsoft (fin de la session selon les relevés courants) |
 | `MUID` (domaines clarity.ms et bing.com) | Microsoft | Identifiant utilisé par Microsoft, notamment pour la publicité. Il n'est pas déposé ici, car le stockage publicitaire est refusé | 1 an s'il était déposé |
 
 ### Les traceurs de Calendly
@@ -120,10 +120,10 @@ En dehors de moi, seuls les prestataires ci-dessous traitent vos données, chacu
 | --- | --- | --- | --- |
 | n8n GmbH, Novalisstr. 10, 10115 Berlin, Allemagne | Réception des fiches, suivi des candidatures et des missions (n8n Cloud) | Union européenne (Francfort) | Données stockées dans l'Union européenne |
 | Google Cloud France SARL, 8 rue de Londres, 75009 Paris (Google Workspace) | Emails (Gmail) | Union européenne et États-Unis | Data Privacy Framework, clauses contractuelles types |
-| Calendly, LLC, 115 E Main St., Ste A1B, Buford, GA 30518, États-Unis | Prise de rendez-vous | États-Unis | Data Privacy Framework, clauses contractuelles types |
+| Calendly, LLC, Attn: Privacy Department, 115 E Main St., Ste A1B, Buford, GA 30518, États-Unis | Prise de rendez-vous | États-Unis | Data Privacy Framework, clauses contractuelles types |
 | Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis | Hébergement du site | États-Unis et réseau mondial de Vercel | Data Privacy Framework, clauses contractuelles types |
 | Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande | Mesure d'audience, si vous l'acceptez | Union européenne et États-Unis | Data Privacy Framework (Google LLC), clauses contractuelles types |
-| Hotjar Ltd, Dragonara Business Centre, 5th Floor, Dragonara Road, Paceville, St Julian's STJ 3141, Malte | Analyse des sessions, si vous l'acceptez | Irlande | Données stockées dans l'Union européenne |
+| Content Square SAS (Hotjar), 7 rue de Madrid, 75008 Paris | Analyse des sessions, si vous l'acceptez | Irlande, accès possible du support hors Union européenne | Données stockées dans l'Union européenne, clauses contractuelles types pour le support |
 | Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irlande | Analyse des sessions (Clarity), si vous l'acceptez | États-Unis | Clauses contractuelles types, Data Privacy Framework (Microsoft Corporation) |
 
 Le Data Privacy Framework est le cadre reconnu par la Commission européenne pour les transferts vers les entreprises américaines certifiées. Les clauses contractuelles types sont des contrats adoptés par la Commission européenne pour encadrer les transferts.
