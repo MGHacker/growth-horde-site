@@ -1,0 +1,6 @@
+---
+// Politique de confidentialité et cookies (texte : src/textes/confidentialite.md).
+import PageLegale from '../components/PageLegale.astro';
+import { Content, frontmatter as fm } from '../textes/confidentialite.md';
+---
+<PageLegale title={fm.title} titleSeo={fm.titleSeo} description={fm.description} path="/confidentialite" maj={fm.maj}><Content /></PageLegale>
