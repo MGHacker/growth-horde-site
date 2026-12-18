@@ -187,11 +187,14 @@ const crumbs = [
   .attentes { display: grid; gap: 0; border-top: var(--bw) solid var(--ink); max-width: 900px; }
   .attentes li { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
   @media (max-width: 720px) { .attentes li { grid-template-columns: 1fr; } }
-  .tarifs { display: grid; gap: clamp(20px, 3vw, 36px); align-items: start; }
+  /* minmax(0, 1fr) : sans colonne explicite, la piste « auto » s'élargit au tableau et la page déborde à 375 px. */
+  .tarifs { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
   @media (min-width: 900px) { .tarifs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
   .tarifs__tjm { display: grid; gap: 8px; background: var(--paper); border: var(--bw) solid var(--ink); padding: clamp(18px, 3vw, 28px); }
   .tarifs__fig { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
   .tarifs__fnote { margin-top: 10px; }
+  /* Deux colonnes seulement : le tableau se replie au lieu de défiler (le min-width global vise /formules). */
+  .tarifs .tableau { min-width: 0; }
   .tarifs__sources { margin-top: 20px; max-width: 90ch; }
   .tarifs__sources a { color: inherit; }
   .tarifs__formules { margin-top: 16px; font-weight: 500; max-width: 90ch; }

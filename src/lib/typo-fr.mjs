@@ -1,6 +1,7 @@
 // Typographie française du HTML construit : une espace insécable (U+00A0) remplace l'espace
 // ordinaire devant ? ! ; et : et à l'intérieur des guillemets « », pour que la ponctuation ne parte
-// jamais seule en début de ligne (« senior » / « ? Des missions » dans un grand titre).
+// jamais seule en début de ligne (« senior » / « ? Des missions » dans un grand titre). Même chose
+// dans les nombres (« 1 400 € », « 80 % ») pour qu'un montant ne se coupe pas en fin de ligne.
 // U+00A0 plutôt que l'espace fine U+202F : nos polices n'ont pas le glyphe de l'espace fine, et la
 // police de secours peut décaler la hauteur de ligne. Rendu identique à l'espace ordinaire.
 // Les balises, leurs attributs, les blocs <script>, <style>, <pre>, <code> et <textarea> restent
@@ -12,10 +13,13 @@ import { fileURLToPath } from 'node:url';
 const NBSP = '\u00A0';
 const SKIP = /(<(script|style|pre|code|textarea)\b[\s\S]*?<\/\2>|<!--[\s\S]*?-->|<[^>]*>)/gi;
 
-/** Remplace l'espace devant ? ! ; : dans le texte d'un fragment (hors balises). */
+/** Remplace l'espace devant ? ! ; : dans le texte d'un fragment (hors balises), et lie les chiffres :
+ * séparateur de milliers (« 1 400 ») et unité qui suit (« 650 € », « 80 % »). */
 export function bindPunctuation(text) {
   return text
     .replace(/(\S)[ \u00A0]([?!;:])(?=[\s<"'»)\]]|$)/g, `$1${NBSP}$2`)
+    .replace(/(?<=\d) (?=\d{3}(?!\d))/g, NBSP)
+    .replace(/(?<=\d) (?=[€%])/g, NBSP)
     .replace(/«[ \u00A0]/g, `«${NBSP}`)
     .replace(/[ \u00A0]»/g, `${NBSP}»`);
 }
