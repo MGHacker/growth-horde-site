@@ -1,5 +1,5 @@
 ---
-// Agenda Calendly 20 min : façade sans JS tiers au chargement, iframe au clic ou à l'approche (desktop).
+// Agenda Calendly 20 min : façade sans JS tiers au chargement, iframe au clic seulement (le clic vaut accord pour les cookies de Calendly).
 import { CALENDLY } from '../config';
 interface Props { id?: string; merci?: string }
 const { id = 'reserver', merci = '/entreprises/merci' } = Astro.props;
@@ -16,7 +16,7 @@ const direct = `${CALENDLY.url}?utm_source=growth-horde.com&utm_medium=site&utm_
       <li>Réponse sous deux jours ouvrés après l'appel.</li>
     </ul>
     <button type="button" class="btn btn--red" data-calendly-load data-event="book_call_click">Voir les créneaux disponibles <span class="arrow" aria-hidden="true">→</span></button>
-    <p class="small muted">L'agenda est géré par Calendly. <a href={direct} data-event="book_call_click" rel="noopener">Ouvrir l'agenda dans un nouvel onglet</a></p>
+    <p class="small muted">L'agenda est géré par Calendly : en l'ouvrant, vous acceptez ses cookies, dont certains servent à sa mesure d'audience et à son marketing (<a href="/confidentialite#cookies">le détail</a>). Sans l'agenda, écrivez-moi à <a href="mailto:contact@growthconsult.net">contact@growthconsult.net</a>, je vous propose un créneau. <a href={direct} data-event="book_call_click" target="_blank" rel="noopener">Ouvrir l'agenda dans un nouvel onglet</a></p>
   </div>
   <div class="calendly__frame" data-calendly-frame></div>
 </div>

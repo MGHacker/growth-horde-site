@@ -9,7 +9,7 @@ Dans ces pages, « je » désigne Mehdi Naceri, qui représente Growth Consult.
 
 ## Éditeur du site
 
-Le site growth-horde.com est édité par Growth Consult, entreprise individuelle représentée par Mehdi Naceri.
+Le site growth-horde.com est édité par Mehdi Naceri EI (entrepreneur individuel), qui exerce sous le nom Growth Consult.
 
 - SIREN : 803 160 712
 - Code APE : 7022Z

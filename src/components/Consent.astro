@@ -20,7 +20,7 @@ const active = hasAnalytics || hasSessions;
     <div class="consent__inner">
       <h2 id="consent-title" class="consent__title">Cookies : vous choisissez</h2>
       <p class="consent__text">
-        Je mesure l'audience du site{hasSessions ? ' et j\'analyse les sessions de façon anonymisée' : ''} pour l'améliorer. Rien ne se charge sans votre accord.
+        Je mesure l'audience du site{hasSessions ? ' et j\'analyse les sessions, sans votre nom,' : ''} pour l'améliorer. Rien ne se charge sans votre accord.
         <a href="/confidentialite#cookies">En savoir plus</a>
       </p>
       <div class="consent__panel" data-consent-panel hidden>
@@ -33,7 +33,7 @@ const active = hasAnalytics || hasSessions;
         {hasSessions && (
           <label class="consent-check">
             <input type="checkbox" name="consent-sessions" />
-            <span><strong>Analyse des sessions</strong> ({[MESURE.hotjar && 'Hotjar', MESURE.clarity && 'Microsoft Clarity'].filter(Boolean).join(', ')}) : cartes de clics et enregistrements anonymisés, champs de formulaire masqués.</span>
+            <span><strong>Analyse des sessions</strong> ({[MESURE.hotjar && 'Hotjar', MESURE.clarity && 'Microsoft Clarity'].filter(Boolean).join(', ')}) : cartes de clics et enregistrements de sessions sans votre nom, champs de formulaire masqués.</span>
           </label>
         )}
         <button type="button" class="btn btn--small" data-consent-action="save">Enregistrer mes choix</button>

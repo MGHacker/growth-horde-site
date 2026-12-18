@@ -13,7 +13,7 @@ regles:
     texte: |
       Une réponse sous deux jours ouvrés, oui ou non, avec la raison. Pas de silence, pas de « on revient vers vous ».
 
-      Vous êtes freelance : je vous réponds après votre fiche, puis après la visio. Vous êtes une entreprise : je vous réponds après notre appel de 20 minutes. Soit je vous présente un membre dont la fiche colle, soit je vous dis franchement qu'aucun profil ne colle, et je vous oriente vers un autre format chez Growth Consult.
+      Vous êtes freelance : je vous réponds après votre fiche, puis après la visio. Vous êtes une entreprise : je vous réponds après notre appel de 20 minutes. Soit je vous présente un membre dont la fiche colle. Soit je vous dis franchement qu'aucun profil ne colle, et je vous oriente vers un autre format chez Growth Consult.
 
       Un non avec sa raison vaut mieux qu'un peut-être qui traîne.
   - nom: "Preuve avant promesse"
@@ -49,9 +49,9 @@ En 2022, certaines de mes missions réclament plus de bras que je n'en ai. Je mo
 
 Pour trier, il faut connaître le métier de l'intérieur. Je forme depuis 2009, je suis freelance growth depuis 2012. Je suis passé par le journalisme, je suis devenu entrepreneur à 24 ans, puis CMO ou Head of Growth par intérim dans plusieurs startups. Aujourd'hui, je dirige Growth Consult (plus de 280 clients accompagnés, plus de 2 750 personnes formées) et j'explique le growth sur la chaîne YouTube Growth Loupe. Je sais faire la différence entre un senior qui livre et un senior qui parle bien.
 
-Au départ, la Horde servait mes propres missions. Si elle a maintenant son site, c'est que j'ouvre la même sélection à deux publics : [les entreprises](/entreprises) qui veulent un profil fiable, vite, et [les freelances seniors](/rejoindre) qui veulent des missions qui collent.
+Au départ, la Horde servait mes propres missions. Si elle a maintenant son site, c'est que j'ouvre la même sélection à deux publics. [Les entreprises](/entreprises) veulent un profil fiable, vite. [Les freelances seniors](/rejoindre) veulent des missions qui collent.
 
-La sélection, elle, ne bouge pas. La Horde couvre [10 terrains](/terrains), des paid ads au développement web, et je n'y fais entrer que des seniors, experts d'un terrain. Chaque candidat remplit une fiche : terrain, TJM, rythme, statut. Je la lis moi-même. Si elle colle, je l'invite en visio.
+La sélection, elle, ne bouge pas. La Horde couvre [10 terrains](/terrains), des paid ads au développement web, et je n'y fais entrer que des seniors, experts d'un terrain. Chaque candidat remplit une fiche : terrain, TJM, rythme, statut. Je la lis moi-même. Si elle colle, j'invite le candidat en visio.
 
 Côté missions, même exigence. Chaque année, des milliers de missions growth passent sur LinkedIn, Collective, Codeur.com et Malt. Je les trie chaque jour. Une mission ne part que vers les membres dont la fiche correspond : terrain, TJM, disponibilité, rythme.
 

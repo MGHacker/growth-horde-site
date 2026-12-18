@@ -1,5 +1,6 @@
-// Calendly : façade légère, iframe chargée au clic (mobile) ou à l'approche (desktop).
-// Événements : book_call_click (ouverture), calendly_booked (créneau réservé), puis page merci.
+// Calendly : façade légère. L'iframe, et donc les traceurs de Calendly, ne se charge qu'au clic
+// sur « Voir les créneaux disponibles ». La façade informe juste avant : ce clic vaut accord (CNIL, contenus tiers).
+// Événements : book_call_click (clic sur le bouton, mesuré via data-event), calendly_booked (créneau réservé), puis page merci.
 import { track } from './track';
 import { getUtm } from './attribution';
 
@@ -25,7 +26,7 @@ document.querySelectorAll<HTMLElement>('[data-calendly]').forEach((box) => {
     return url.toString();
   };
 
-  const load = (reason: string) => {
+  const load = () => {
     if (iframe || !holder) return;
     iframe = document.createElement('iframe');
     iframe.src = buildUrl();
@@ -34,23 +35,13 @@ document.querySelectorAll<HTMLElement>('[data-calendly]').forEach((box) => {
     iframe.setAttribute('allow', 'payment');
     holder.appendChild(iframe);
     box.classList.add('is-loaded');
-    if (reason === 'click') track('book_call_click', { cta: 'calendly_facade' });
+    // La façade disparaît avec le bouton qui avait le focus : on le confie à l'agenda (navigation clavier).
+    iframe.focus({ preventScroll: true });
   };
 
   box.querySelectorAll<HTMLElement>('[data-calendly-load]').forEach((btn) => {
-    btn.addEventListener('click', () => load('click'));
+    btn.addEventListener('click', load);
   });
-
-  // Arrivée avec l'ancre #reserver : intention claire, on charge tout de suite.
-  if (location.hash === `#${box.id}`) load('hash');
-
-  // Desktop : chargement quand l'agenda approche de l'écran.
-  if (window.matchMedia('(min-width: 960px)').matches && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((en) => en.isIntersecting)) { load('view'); io.disconnect(); }
-    }, { rootMargin: '200px 0px' });
-    io.observe(box);
-  }
 
   window.addEventListener('message', (e) => {
     if (e.origin !== ORIGIN || !iframe) return;
@@ -67,9 +58,12 @@ document.querySelectorAll<HTMLElement>('[data-calendly]').forEach((box) => {
   });
 });
 
-// Liens « Réserver » de la même page : ils chargent aussi l'agenda.
+// Liens « Réserver » de la même page : le navigateur défile jusqu'à l'agenda, le focus va au bouton qui l'ouvre.
+// Ils ne chargent pas Calendly eux-mêmes : le visiteur lit d'abord l'information sur ses cookies.
 document.querySelectorAll<HTMLAnchorElement>('a[href="#reserver"]').forEach((a) => {
   a.addEventListener('click', () => {
-    document.querySelector<HTMLElement>('#reserver [data-calendly-load]')?.click();
+    window.setTimeout(() => {
+      document.querySelector<HTMLElement>('#reserver [data-calendly-load]')?.focus({ preventScroll: true });
+    }, 0);
   });
 });
