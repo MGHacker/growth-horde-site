@@ -22,6 +22,8 @@ const t = terrainBySlug(entry.id);
 if (!t) throw new Error(`Terrain inconnu : ${entry.id}`);
 const d = entry.data;
 const aTjm = Boolean(d.tarifs.tjmMin && d.tarifs.tjmMax);
+// Terme court (« paid ads ») : lié par une espace insécable pour ne pas se couper entre ses deux mots dans les titres.
+const termeTitre = t.terme.length <= 8 ? t.terme.replaceAll(' ', '\u00A0') : t.terme;
 const { Content } = await render(entry);
 const fmt = (n: number) => n.toLocaleString('fr-FR');
 const path = `/terrains/${t.slug}`;
@@ -62,18 +64,18 @@ const crumbs = [
         <span class="label">Terrain {num} / 10</span>
         <TerrainIcon code={t.code} size={34} />
       </p>
-      <h1 id="hero-titre">Freelance {t.terme} <span class="t-red">senior.</span></h1>
+      <h1 id="hero-titre">Freelance {termeTitre} <span class="t-red">senior.</span></h1>
       <p class="lead">{d.accroche}</p>
       <p class="hero-t__outils"><span class="label">Sur ce terrain</span> {t.outils}</p>
       <p class="hero-t__promesse">L'appel de 20 minutes est gratuit et sans engagement. Sous deux jours ouvrés, je reviens vers vous avec un membre que j'ai déjà vu en visio, ou avec un non franc et sa raison.</p>
       <div class="cta-row">
-        <Button href={`/entreprises?terrain=${t.slug}#reserver`} variant="red" event="book_call_click">Trouver mon freelance {t.terme}</Button>
+        <Button href={`/entreprises?terrain=${t.slug}#reserver`} variant="red" event="book_call_click">Trouver mon freelance<span class="cta-terme">{` ${t.terme}`}</span></Button>
       </div>
       <p class="renvoi" data-piste="freelances">Vous êtes freelance {t.terme} senior ? <a href={`/rejoindre?terrain=${t.slug}#fiche`}>Rejoindre la Horde</a></p>
     </div>
   </section>
 
-  <Section id="terrain" num="01" label="Le terrain" title={`Ce que fait un freelance ${t.terme} senior.`}>
+  <Section id="terrain" num="01" label="Le terrain" title={`Ce que fait un freelance ${termeTitre} senior.`}>
     <div class="prose narrow-col"><Content /></div>
   </Section>
 
@@ -102,26 +104,26 @@ const crumbs = [
     </Section>
 
     <Section id="tarifs" num="04" label="Tarifs observés" title="Combien coûte un senior sur ce terrain ?" variant="panel">
-      <div class="tarifs">
-        <div class="tarifs__tjm">
-          <p class="label">{aTjm ? 'TJM senior observé' : 'Tarif senior observé'}</p>
-          {aTjm ? (
-            <>
-              <p class="fig tarifs__fig">{fmt(d.tarifs.tjmMin)} à {fmt(d.tarifs.tjmMax)} €</p>
-              <p class="small">HT par jour. {d.tarifs.tjmNote}</p>
-            </>
-          ) : (
-            <>
+      <div class:list={['tarifs', d.tarifs.forfaits.length === 0 && 'tarifs--solo']}>
+        <div class="tarifs__col">
+          <div class="tarifs__tjm">
+            <p class="label">{aTjm ? 'TJM senior observé' : 'Tarif senior observé'}</p>
+            {aTjm ? (
+              <>
+                <p class="fig tarifs__fig">{fmt(d.tarifs.tjmMin)} à {fmt(d.tarifs.tjmMax)} €</p>
+                <p class="tarifs__unite">HT par jour</p>
+              </>
+            ) : (
               <p class="fig tarifs__fig">Surtout au forfait</p>
-              <p class="small">{d.tarifs.tjmNote}</p>
-            </>
-          )}
+            )}
+          </div>
+          <p class="small muted tarifs__methode"><span class="label">{aTjm ? "D'où viennent ces chiffres" : 'Pourquoi pas de TJM'}</span> {d.tarifs.tjmNote}</p>
         </div>
         {d.tarifs.forfaits.length > 0 && (
           <div class="tarifs__forfaits">
           <div class="table-scroll" role="region" aria-labelledby="forfaits-cap" tabindex="0">
             <table class="tableau">
-              <caption id="forfaits-cap">Exemples de forfaits observés</caption>
+              <caption id="forfaits-cap">{d.tarifs.forfaits.length > 1 ? 'Exemples de forfaits observés' : 'Exemple de forfait observé'}</caption>
               <thead><tr><th scope="col">Livrable</th><th scope="col">Prix observé</th></tr></thead>
               <tbody>
                 {d.tarifs.forfaits.map((f) => (<tr><th scope="row">{f.livrable}</th><td>{f.prix}</td></tr>))}
@@ -132,12 +134,11 @@ const crumbs = [
           </div>
         )}
       </div>
-      <p class="tarifs__sources small muted">
-        {aTjm ? 'Fourchettes observées' : 'Repères observés'} sur le marché, pas un barème : le prix de votre mission dépend du périmètre, de l'urgence et du niveau attendu.
-        Sources : {d.tarifs.sources.map((s, i) => (
-          <>{i > 0 && ', '}{s.url ? <a href={s.url}>{s.nom}</a> : s.nom}</>
-        ))}. Relevé le {d.tarifs.maj}.
-      </p>
+      <p class="tarifs__sources small muted">{aTjm ? 'Fourchettes observées' : 'Repères observés'} sur le marché, pas un barème : le prix de votre mission dépend du périmètre, de l'urgence et du niveau attendu. Relevé le {d.tarifs.maj}.</p>
+      <p class="label tarifs__sources-titre">Sources</p>
+      <ul class="tarifs__sources-liste small muted" role="list">
+        {d.tarifs.sources.map((s) => (<li>{s.url ? <a href={s.url}>{s.nom}</a> : s.nom}</li>))}
+      </ul>
       <p class="tarifs__formules">En formule pilotée, le freelance touche 80 % du prix HT : pour un TJM de 500 € HT, vous payez 625 € HT par jour. En placée, vous le payez à son tarif et versez à Growth Consult 10 % HT de ses factures pendant 12 mois. <a href="/formules">Le détail des formules</a></p>
     </Section>
 
@@ -152,11 +153,11 @@ const crumbs = [
       </div>
     </Section>
 
-    <Section id="faq" num="06" label="Questions fréquentes" title={`Recruter un freelance ${t.terme} : vos questions.`} variant="panel">
+    <Section id="faq" num="06" label="Questions fréquentes" title={`Recruter un freelance ${termeTitre} : vos questions.`} variant="panel">
       <div class="narrow-col"><FAQ items={d.faq} piste="entreprises" /></div>
     </Section>
 
-    <Section id="freelances" num="07" label="Pour les freelances" title={`Freelance ${t.terme} senior ?`} piste="freelances">
+    <Section id="freelances" num="07" label="Pour les freelances" title={`Freelance ${termeTitre} senior ?`} piste="freelances">
       <div class="pour-f">
         <p class="lead">Des missions sur votre terrain, filtrées sur votre TJM et votre rythme. Entrée gratuite, zéro exclusivité. Une fiche de deux minutes, et je vous réponds sous deux jours ouvrés.</p>
         <Button href={`/rejoindre?terrain=${t.slug}#fiche`} variant="navy" event="cta_freelances_click">Rejoindre la Horde</Button>
@@ -184,27 +185,46 @@ const crumbs = [
   .hero-t__outils { font-weight: 500; }
   .hero-t__promesse { font-weight: 500; max-width: 60ch; }
   .hero-t__outils .label { display: block; color: var(--ink-muted); margin-bottom: 2px; }
+  /* 20ch : « senior. » ne finit plus seul sur sa ligne quand le terme est long. */
+  .hero-t h1 { max-width: 20ch; }
+  @media (max-width: 479px) { .cta-terme { display: none; } }
   .missions { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
   .mission { display: grid; gap: 10px; align-content: start; }
+  /* 5 missions sur 3 colonnes : la dernière s'étend, la grille ne paraît plus inachevée. */
+  @media (min-width: 1088px) {
+    .mission:nth-child(n+4):last-child:nth-child(3n+2) { grid-column: span 2; max-width: none; }
+    .missions:has(> .mission:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   .mission__liv { border-top: var(--bw-thin) solid var(--ink); padding-top: 10px; font-size: var(--fs-small); }
   .mission__liv .label { display: block; color: var(--ink-muted); margin-bottom: 2px; }
   .attentes { display: grid; gap: 0; border-top: var(--bw) solid var(--ink); max-width: 900px; }
-  .attentes li { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  .attentes li { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); max-width: none; }
   @media (max-width: 720px) { .attentes li { grid-template-columns: 1fr; } }
   /* minmax(0, 1fr) : sans colonne explicite, la piste « auto » s'élargit au tableau et la page déborde à 375 px. */
   .tarifs { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
   @media (min-width: 900px) { .tarifs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
+  .tarifs__col { display: grid; gap: 14px; align-content: start; }
   .tarifs__tjm { display: grid; gap: 8px; background: var(--paper); border: var(--bw) solid var(--ink); padding: clamp(18px, 3vw, 28px); }
+  .tarifs__unite { font-weight: 700; }
+  .tarifs__methode .label { display: block; margin-bottom: 4px; }
+  /* Sans tableau de forfaits (data et CRO) : l'encadré et sa méthode côte à côte, pas de colonne vide. */
+  @media (min-width: 900px) {
+    .tarifs--solo { grid-template-columns: minmax(0, 1fr); }
+    .tarifs--solo .tarifs__col { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
+  }
   .tarifs__fig { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
   .tarifs__fnote { margin-top: 10px; }
   /* Deux colonnes seulement : le tableau se replie au lieu de défiler (le min-width global vise /formules). */
   .tarifs .tableau { min-width: 0; }
   .tarifs__sources { margin-top: 20px; max-width: 90ch; }
-  .tarifs__sources a { color: inherit; }
+  .tarifs__sources-titre { margin-top: 14px; color: var(--ink-muted); }
+  .tarifs__sources-liste { display: grid; gap: 4px; margin-top: 6px; padding-left: 1.1em; list-style: square; }
+  .tarifs__sources-liste a { color: inherit; }
   .tarifs__formules { margin-top: 16px; font-weight: 500; max-width: 90ch; }
+  .tarifs__formules a { white-space: nowrap; }
   .selection { align-items: start; }
   .pour-f { display: grid; gap: 20px; justify-items: start; }
-  .autres { display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-bottom: 8px; }
-  .autres a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; text-decoration-color: var(--red); }
+  .autres { display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); margin-bottom: 8px; }
+  .autres a { display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; font-weight: 700; text-decoration-color: var(--red); }
   .autres__code { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .1em; color: var(--ink-muted); }
 </style>
