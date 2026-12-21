@@ -7,14 +7,14 @@ const { compact = false, headingLevel = 'h3' } = Astro.props;
 const H = compact ? 'p' : headingLevel;
 ---
 <div class:list={['garant', compact && 'garant--compact']}>
-  <picture class="garant__photo">
-    <source type="image/webp" srcset="/images/mehdi-320.webp 320w, /images/mehdi-600.webp 600w" sizes={compact ? '96px' : '(max-width: 640px) 160px, 240px'} />
-    <img src="/images/mehdi-320.jpg" srcset="/images/mehdi-320.jpg 320w, /images/mehdi-600.jpg 600w" sizes={compact ? '96px' : '(max-width: 640px) 160px, 240px'} width="240" height="240" alt="Mehdi Naceri, fondateur de Growth Consult" loading="lazy" decoding="async" />
-  </picture>
+  <!-- Même portrait détouré que le hero de l'accueil, sur fond papier : plus d'avatar rond sur dégradé hors palette. -->
+  <div class="garant__photo">
+    <img src="/images/mehdi-cutout-240.webp" srcset="/images/mehdi-cutout-240.webp 240w, /images/mehdi-cutout-460.webp 460w" sizes={compact ? '96px' : '(max-width: 640px) 160px, 240px'} width="240" height="240" alt="Mehdi Naceri, fondateur de Growth Consult" loading="lazy" decoding="async" />
+  </div>
   <div class="garant__body">
     <p class="label garant__kicker">Le garant</p>
     <H class="garant__name">Mehdi Naceri</H>
-    <p class="garant__role">Freelance growth depuis 2012, CEO de Growth Consult.</p>
+    <p class="garant__role">Freelance growth depuis 2012, CEO de Growth&nbsp;Consult.</p>
     {!compact && (
       <>
         <p class="garant__text">Je sélectionne chaque membre, sur fiche puis en visio. En formule pilotée, Growth Consult se porte garant de la mission : un senior qui a déjà fait ses preuves ailleurs, un cadre écrit, un suivi par moi.</p>
@@ -33,7 +33,7 @@ const H = compact ? 'p' : headingLevel;
 <style>
   .garant { position: relative; display: grid; gap: clamp(20px, 3vw, 36px); grid-template-columns: minmax(0, 1fr); align-items: start; background: var(--panel); border: var(--bw) solid var(--ink); padding: clamp(20px, 3vw, 36px); }
   @media (min-width: 720px) { .garant { grid-template-columns: 240px 1fr; } }
-  .garant__photo img { width: 100%; max-width: 240px; aspect-ratio: 1; object-fit: cover; border: var(--bw) solid var(--ink); filter: grayscale(.15) contrast(1.05); }
+  .garant__photo img { width: 100%; max-width: 240px; aspect-ratio: 1; object-fit: cover; border: var(--bw) solid var(--ink); background: #E7E1D1; }
   @media (max-width: 719px) { .garant__photo img { max-width: 160px; } }
   .garant__kicker { color: var(--red); }
   .garant__name { font-family: var(--font-display); text-transform: uppercase; font-weight: 400; font-size: var(--fs-h3); line-height: 1; margin-top: 6px; }

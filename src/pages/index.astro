@@ -205,7 +205,7 @@ const jsonLd = [
     position: relative; overflow: hidden;
     /* taille du titre : pilote aussi la taille du portrait, pour qu'il tienne toujours à côté de « un par un. » */
     --h1fs: clamp(2.5rem, 11.4vw, 3.6rem);
-    --h1lh: 1.08;
+    --h1lh: 1.12; /* accents d'Anton : en dessous de 1.1, « SÉLECTIONNÉS » mord sur la ligne du dessus */
     /* couleurs fixes des bandes : identiques en clair et en sombre (contrastes AA vérifiés) */
     --b-red: #C21A12; --b-navy: #1E3A5F; --b-paper: #F1ECDF; --b-ink: #15120B;
   }
@@ -289,7 +289,7 @@ const jsonLd = [
 
   @media (min-width: 960px) {
     /* B : titre géant sur trois lignes ; « un par un. » est court, le portrait se loge à sa droite */
-    .hero { --h1fs: clamp(4rem, 7.6vw, 6.75rem); --h1lh: 1.04; }
+    .hero { --h1fs: clamp(4rem, 7.6vw, 6.75rem); --h1lh: 1.12; }
     .hero__grid {
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas: 'kicker kicker' 'title title' 'rule garant' 'lead garant';
