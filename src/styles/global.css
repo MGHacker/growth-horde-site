@@ -140,7 +140,7 @@ body {
 img, svg, video { display: block; max-width: 100%; height: auto; }
 input, button, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-p, li, dd { max-width: 68ch; }
+p, li, dd { max-width: 68ch; text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 a:hover { text-decoration-color: var(--red); }
 strong { font-weight: 700; }
@@ -195,7 +195,9 @@ ul[role='list'], ol[role='list'] { list-style: none; }
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: .01em;
-  line-height: .95;
+  /* 1.12 et non .95 : en Anton, l'accent des capitales monte à 1,08 em au-dessus de la ligne de base.
+     En dessous de 1.1, « SÉLECTIONNÉS » mordait sur la ligne du dessus. */
+  line-height: 1.12;
   text-wrap: balance;
 }
 .h1, h1 { font-size: var(--fs-h1); }
@@ -204,6 +206,7 @@ ul[role='list'], ol[role='list'] { list-style: none; }
 .h3 { font-size: var(--fs-h3); line-height: 1.15; }
 h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
 h4 { font-size: 1.0625rem; line-height: 1.3; font-weight: 700; }
+h3, h4 { text-wrap: balance; }
 .lead { font-size: var(--fs-lead); font-weight: 500; line-height: 1.45; max-width: 56ch; }
 .muted { color: var(--ink-muted); }
 .t-red { color: var(--red); }
@@ -291,6 +294,7 @@ h4 { font-size: 1.0625rem; line-height: 1.3; font-weight: 700; }
   align-items: center;
   justify-content: center;
   gap: 10px;
+  text-wrap: balance;
   min-height: 48px;
   padding: 12px 22px;
   font-family: var(--font-text);
