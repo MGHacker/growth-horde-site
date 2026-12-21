@@ -34,8 +34,8 @@ const isCurrent = (href: string) => current === href || current.startsWith(href 
           <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
-      <a class="btn btn--red btn--small" href="/entreprises" data-event="nav_entreprises_click"><span class="pfx">Entreprises : </span>trouver un freelance</a>
-      <a class="btn btn--navy btn--small" href="/rejoindre" data-event="nav_freelances_click"><span class="pfx">Freelances : </span>rejoindre la Horde</a>
+      <a class="btn btn--red btn--small" href="/entreprises" data-event="nav_entreprises_click"><span class="pfx">Entreprises&nbsp;:&nbsp;</span>trouver un freelance</a>
+      <a class="btn btn--navy btn--small" href="/rejoindre" data-event="nav_freelances_click"><span class="pfx">Freelances&nbsp;:&nbsp;</span>rejoindre la Horde</a>
     </nav>
     <details class="nav-mobile">
       <summary><span class="nav-mobile__label">Menu</span><span class="burger" aria-hidden="true"></span></summary>
@@ -96,7 +96,8 @@ const isCurrent = (href: string) => current === href || current.startsWith(href 
   .nav-links a:hover { border-bottom-color: var(--ink); }
   .nav-links a[aria-current='page'] { border-bottom-color: var(--red); }
   @media (max-width: 1199px) { .pfx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
-  .nav-desktop .btn { white-space: nowrap; }
+  /* gap 0 : l'espace après le deux-points est une insécable, le gap du bouton la doublait. */
+  .nav-desktop .btn { white-space: nowrap; gap: 0; }
   /* 960 à 1023 px : on resserre pour garder les deux boutons sur une ligne */
   @media (min-width: 960px) and (max-width: 1023px) {
     .nav-desktop { gap: 10px; }

@@ -18,7 +18,8 @@ const { mode = 'les-deux' } = Astro.props;
       padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
       background: var(--paper); border-top: var(--bw) solid var(--ink);
     }
-    .sticky-cta .btn { box-shadow: 3px 3px 0 var(--shadow-c); font-size: .9375rem; padding-inline: 10px; }
+    /* .875rem : « Trouver un freelance » tient sur une ligne à 375 px, comme son voisin. */
+    .sticky-cta .btn { box-shadow: 3px 3px 0 var(--shadow-c); font-size: .875rem; padding-inline: 6px; letter-spacing: 0; }
     :global(body:has(.consent[open])) .sticky-cta { display: none; }
   }
 </style>
