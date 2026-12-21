@@ -13,13 +13,20 @@ import { fileURLToPath } from 'node:url';
 const NBSP = '\u00A0';
 const SKIP = /(<(script|style|pre|code|textarea)\b[\s\S]*?<\/\2>|<!--[\s\S]*?-->|<[^>]*>)/gi;
 
-/** Remplace l'espace devant ? ! ; : dans le texte d'un fragment (hors balises), et lie les chiffres :
- * séparateur de milliers (« 1 400 ») et unité qui suit (« 650 € », « 80 % »). */
+/** Remplace l'espace devant ? ! ; : dans le texte d'un fragment (hors balises), lie les chiffres
+ * (« 1 400 », « 650 € », « 80 % », « 500 à 650 », « 12 mois ») et pose l'apostrophe typographique. */
 export function bindPunctuation(text) {
   return text
     .replace(/(\S)[ \u00A0]([?!;:])(?=[\s<"'»)\]]|$)/g, `$1${NBSP}$2`)
     .replace(/(?<=\d) (?=\d{3}(?!\d))/g, NBSP)
     .replace(/(?<=\d) (?=[€%])/g, NBSP)
+    // Fourchettes et unités : « 650 à 1 400 € », « 12 mois », « 450 € HT », « (un projet) » restent d'un bloc.
+    .replace(/(?<=\d) à (?=\d)/g, `${NBSP}à${NBSP}`)
+    .replace(/(?<=\d) (?=(?:ans?|mois|jours?|semaines?|heures?|minutes?)(?![\p{L}\d]))/gu, NBSP)
+    .replace(/€ (?=(?:HT|TTC)(?![\p{L}\d]))/gu, `€${NBSP}`)
+    .replace(/\(un projet\)/g, `(un${NBSP}projet)`)
+    // Apostrophe typographique entre deux lettres (les chaînes du frontmatter arrivent en ' ou &#39;).
+    .replace(/(?<=\p{L})(?:'|&#39;)(?=\p{L})/gu, '\u2019')
     .replace(/«[ \u00A0]/g, `«${NBSP}`)
     .replace(/[ \u00A0]»/g, `${NBSP}»`);
 }
