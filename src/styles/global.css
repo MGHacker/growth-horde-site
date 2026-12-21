@@ -2,6 +2,18 @@
    Base de palette reprise de growthconsult.net. Tous les contrastes de texte passent l'AA. */
 
 /* ---------- Polices auto-hébergées ---------- */
+/* Polices de secours recalées sur la largeur des vraies (médianes mesurées sur les titres et paragraphes du site : Anton = 0,693 × Arial, Space Grotesk = 1,081 × Arial).
+   Avant l'arrivée des woff2, le texte se coupe déjà aux mêmes endroits : pas de saut de mise en page (CLS). */
+@font-face {
+  font-family: 'Anton Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 69.3%;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 108.1%;
+}
 @font-face {
   font-family: 'Anton';
   src: url('/fonts/anton-400.woff2') format('woff2');
@@ -54,8 +66,8 @@
   --fanion-flag: #C21A12;
   --bw: 3px;
   --bw-thin: 2px;
-  --font-display: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
-  --font-text: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Anton', 'Anton Fallback', 'Impact', sans-serif;
+  --font-text: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --fs-h1: clamp(2.6rem, 1.5rem + 4.9vw, 6rem);
   --fs-h2: clamp(2rem, 1.38rem + 2.63vw, 3.75rem);
@@ -140,7 +152,9 @@ body {
 img, svg, video { display: block; max-width: 100%; height: auto; }
 input, button, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-p, li, dd { max-width: 68ch; text-wrap: pretty; }
+/* Largeurs en em et non en ch : le ch suit la police affichée, et la police de secours (avant l'arrivée des woff2)
+   rétrécissait les colonnes, d'où des sauts de mise en page. 1ch = 0,641em en Space Grotesk, 0,494em en Anton. */
+p, li, dd { max-width: 43.6em; text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 a:hover { text-decoration-color: var(--red); }
 strong { font-weight: 700; }
@@ -207,7 +221,7 @@ ul[role='list'], ol[role='list'] { list-style: none; }
 h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
 h4 { font-size: 1.0625rem; line-height: 1.3; font-weight: 700; }
 h3, h4 { text-wrap: balance; }
-.lead { font-size: var(--fs-lead); font-weight: 500; line-height: 1.45; max-width: 56ch; }
+.lead { font-size: var(--fs-lead); font-weight: 500; line-height: 1.45; max-width: 35.9em; }
 .muted { color: var(--ink-muted); }
 .t-red { color: var(--red); }
 .t-navy { color: var(--navy); }
@@ -228,7 +242,7 @@ h3, h4 { text-wrap: balance; }
   line-height: 1;
   letter-spacing: -.02em;
 }
-.prose { max-width: 70ch; }
+.prose { max-width: 44.9em; }
 .prose > * + * { margin-top: 1em; }
 .prose h2 { font-size: var(--fs-h3); margin-top: 2em; }
 .prose h3 { margin-top: 1.6em; }
@@ -267,7 +281,7 @@ h3, h4 { text-wrap: balance; }
   margin-bottom: clamp(24px, 3vw, 40px);
 }
 .sec-head .label { color: var(--ink-muted); }
-.sec-title { margin-bottom: clamp(16px, 2vw, 24px); max-width: 18ch; }
+.sec-title { margin-bottom: clamp(16px, 2vw, 24px); max-width: 8.9em; }
 .sec-intro { margin-bottom: clamp(28px, 4vw, 48px); }
 
 /* Tampon : un par page */
@@ -546,4 +560,4 @@ fieldset.field { border: 0; }
 .cards > .fiche { display: grid; gap: 10px; align-content: start; }
 .page-hero { position: relative; overflow: hidden; padding-block: clamp(24px, 4vw, 56px) clamp(36px, 5vw, 64px); border-bottom: var(--bw) solid var(--ink); }
 .page-hero__inner { position: relative; z-index: 1; display: grid; gap: 18px; justify-items: start; }
-.page-hero h1 { max-width: 16ch; }
+.page-hero h1 { max-width: 7.9em; }

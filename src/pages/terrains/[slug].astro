@@ -183,10 +183,10 @@ const crumbs = [
   .hero-t__kicker { display: flex; align-items: center; gap: 12px; }
   .hero-t__code { font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-label); letter-spacing: .12em; padding: 6px 20px 6px 10px; background: var(--ink); color: var(--paper); clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%); }
   .hero-t__outils { font-weight: 500; }
-  .hero-t__promesse { font-weight: 500; max-width: 60ch; }
+  .hero-t__promesse { font-weight: 500; max-width: 38.5em; }
   .hero-t__outils .label { display: block; color: var(--ink-muted); margin-bottom: 2px; }
-  /* 20ch : « senior. » ne finit plus seul sur sa ligne quand le terme est long. */
-  .hero-t h1 { max-width: 20ch; }
+  /* 20ch d'Anton (9,9em) : « senior. » ne finit plus seul sur sa ligne quand le terme est long. */
+  .hero-t h1 { max-width: 9.9em; }
   @media (max-width: 479px) { .cta-terme { display: none; } }
   .missions { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
   .mission { display: grid; gap: 10px; align-content: start; }
@@ -216,11 +216,11 @@ const crumbs = [
   .tarifs__fnote { margin-top: 10px; }
   /* Deux colonnes seulement : le tableau se replie au lieu de défiler (le min-width global vise /formules). */
   .tarifs .tableau { min-width: 0; }
-  .tarifs__sources { margin-top: 20px; max-width: 90ch; }
+  .tarifs__sources { margin-top: 20px; max-width: 57.7em; }
   .tarifs__sources-titre { margin-top: 14px; color: var(--ink-muted); }
   .tarifs__sources-liste { display: grid; gap: 4px; margin-top: 6px; padding-left: 1.1em; list-style: square; }
   .tarifs__sources-liste a { color: inherit; }
-  .tarifs__formules { margin-top: 16px; font-weight: 500; max-width: 90ch; }
+  .tarifs__formules { margin-top: 16px; font-weight: 500; max-width: 57.7em; }
   .tarifs__formules a { white-space: nowrap; }
   .selection { align-items: start; }
   .pour-f { display: grid; gap: 20px; justify-items: start; }
