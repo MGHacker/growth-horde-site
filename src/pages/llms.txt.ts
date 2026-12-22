@@ -1,6 +1,6 @@
 // llms.txt : résumé du site pour les moteurs de réponse IA (format https://llmstxt.org).
 import type { APIRoute } from 'astro';
-import { TERRAINS } from '../data/terrains';
+import { TERRAINS, cap } from '../data/terrains';
 import { SITE, LIENS } from '../config';
 
 export const GET: APIRoute = () => {
@@ -15,6 +15,7 @@ Zone : à distance par défaut, France, Belgique, Suisse, Luxembourg ou full rem
 
 ## Entreprises
 - [Trouver un freelance growth senior](${u}/entreprises) : 20 minutes en visio pour décrire le besoin (terrain, périmètre, budget, rythme), sélection parmi des profils déjà vus en visio, rencontre à trois avant signature, cadre écrit avant le premier jour. Zéro engagement, réponse sous deux jours ouvrés.
+- [Décrire son besoin par écrit](${u}/entreprises/besoin) : trois minutes, sans appel, lu par Mehdi, réponse sous deux jours ouvrés.
 - [Formules et tarifs](${u}/formules) : formule pilotée (Growth Consult facture le client, le freelance touche 80 % du prix HT) ou placée (contrat direct, 10 % HT des factures versés à Growth Consult pendant 12 mois, 50 € HT par jour pour une ESN). Au TJM ou au forfait. Zéro frais d'entrée, non-contournement de 12 mois.
 
 ## Freelances
@@ -22,7 +23,7 @@ Zone : à distance par défaut, France, Belgique, Suisse, Luxembourg ou full rem
 - [Le manifeste](${u}/manifeste) : cinq règles (franchise, preuve avant promesse, l'argent sur la table, système plutôt que hack, loyauté).
 
 ## Les 10 terrains
-${TERRAINS.map((t) => `- [Freelance ${t.terme} senior](${u}/terrains/${t.slug}) : ${t.outils}.`).join('\n')}
+${TERRAINS.map((t) => `- [${cap(t.metier)} senior](${u}/terrains/${t.slug}) : ${t.outils}.`).join('\n')}
 
 ## Contact
 - Email : ${SITE.email}

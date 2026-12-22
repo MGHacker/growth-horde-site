@@ -1,6 +1,6 @@
 ---
 code: "T09"
-titreSeo: "Freelance social media manager senior | Growth Horde"
+titreSeo: "Social media et community manager freelance | Growth Horde"
 descriptionSeo: "Un social media manager freelance senior pour LinkedIn, Instagram ou TikTok, jugé sur ce que vos comptes rapportent. TJM observé : 400 à 500 € HT."
 accroche: "Vos réseaux sociaux tenus dans la durée, sur une ligne claire, et jugés chaque mois sur un chiffre fixé avec vous dès le départ."
 missions:

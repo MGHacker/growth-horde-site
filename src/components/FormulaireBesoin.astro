@@ -1,0 +1,120 @@
+---
+// Le besoin d'une entreprise, par écrit (trois minutes) : mêmes champs que le formulaire n8n « Déposer une mission ».
+// Sans JavaScript, le formulaire part quand même vers n8n, qui redirige vers la page merci.
+// Pas de case « j'accepte » : la base légale est l'intérêt légitime à répondre (voir la page Confidentialité), l'information suffit.
+import { FORMULAIRES, SITE } from '../config';
+import { TERRAINS } from '../data/terrains';
+
+const DUREES = ["Ponctuelle (moins d'un mois)", '1 à 3 mois', '3 à 6 mois', 'Plus de 6 mois', 'Je ne sais pas encore'];
+---
+<form
+  class="form"
+  data-form="besoin"
+  data-merci="/entreprises/merci-brief"
+  data-evenement="brief_envoye"
+  data-mail-sujet="Mon besoin en freelance growth"
+  data-mail-intro="Le formulaire de growth-horde.com n'a pas pu envoyer mon besoin. Le voici."
+  action={FORMULAIRES.besoin}
+  method="post"
+  enctype="multipart/form-data"
+  aria-describedby="besoin-aide"
+>
+  <p id="besoin-aide" class="small muted">Les champs facultatifs sont signalés. Comptez trois minutes.</p>
+
+  <input type="hidden" name="lead_magnet" value="besoin-horde" />
+  <input type="hidden" name="formulaire" value="besoin-site" />
+
+  <div class="row">
+    <div class="field">
+      <label for="contact_nom">Prénom et nom</label>
+      <input id="contact_nom" name="contact_nom" type="text" autocomplete="name" required maxlength="80" aria-describedby="contact_nom-err" data-mail="Nom" data-msg="Indiquez votre prénom et votre nom." />
+      <p id="contact_nom-err" class="err" hidden></p>
+    </div>
+    <div class="field">
+      <label for="contact_email">Email professionnel</label>
+      <input id="contact_email" name="contact_email" type="email" autocomplete="email" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" aria-describedby="contact_email-err" data-mail="Email" data-msg="Indiquez un email valide, par exemple jean.dupont@exemple.fr." />
+      <p id="contact_email-err" class="err" hidden></p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="entreprise">Entreprise</label>
+      <input id="entreprise" name="entreprise" type="text" autocomplete="organization" required maxlength="100" aria-describedby="entreprise-err" data-mail="Entreprise" data-msg="Indiquez le nom de votre entreprise." />
+      <p id="entreprise-err" class="err" hidden></p>
+    </div>
+    <div class="field">
+      <label for="site_web">Site web (facultatif)</label>
+      <input id="site_web" name="site_web" type="url" inputmode="url" autocomplete="url" maxlength="300" placeholder="https://" aria-describedby="site_web-err" data-mail="Site web" data-msg="Collez l'adresse complète, qui commence par https://." />
+      <p id="site_web-err" class="err" hidden></p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="terrain">Terrain recherché</label>
+    <select id="terrain" name="terrain" required aria-describedby="terrain-hint terrain-err" data-mail="Terrain" data-msg="Choisissez un terrain, ou « Je ne sais pas ».">
+      <option value="">Choisir…</option>
+      {TERRAINS.map((t) => <option value={t.nom} data-slug={t.slug}>{t.nom}</option>)}
+      <option value="Je ne sais pas, conseillez-moi">Je ne sais pas, conseillez-moi</option>
+    </select>
+    <p id="terrain-hint" class="hint">Plusieurs ? Choisissez celui qui vous bloque le plus.</p>
+    <p id="terrain-err" class="err" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="besoin">Votre besoin</label>
+    <textarea id="besoin" name="besoin" required minlength="20" maxlength="3000" aria-describedby="besoin-hint besoin-err" data-mail="Besoin" data-msg="Décrivez votre besoin en quelques phrases."></textarea>
+    <p id="besoin-hint" class="hint">Le contexte, l'objectif, ce que vous attendez à la fin. Trois phrases suffisent.</p>
+    <p id="besoin-err" class="err" hidden></p>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="budget">Budget (facultatif)</label>
+      <input id="budget" name="budget" type="text" maxlength="120" aria-describedby="budget-hint" data-mail="Budget" />
+      <p id="budget-hint" class="hint">Au jour ou au forfait, même approximatif. Exemple : 500 € par jour.</p>
+    </div>
+    <div class="field">
+      <label for="demarrage">Démarrage souhaité (facultatif)</label>
+      <input id="demarrage" name="demarrage" type="date" data-mail="Démarrage" />
+    </div>
+  </div>
+
+  <fieldset class="field">
+    <legend>Durée (facultatif)</legend>
+    <div class="choices">
+      {DUREES.map((d, i) => (
+        <label class="choice"><input type="radio" name="duree" value={d} data-mail={i === 0 ? 'Durée' : undefined} /><span>{d}</span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="apporteur">Quelqu'un vous envoie ? (facultatif)</label>
+    <input id="apporteur" name="apporteur" type="text" maxlength="80" aria-describedby="apporteur-hint" data-mail="Envoyé par" />
+    <p id="apporteur-hint" class="hint">Son nom. Si c'est un membre de la Horde, son parrainage est pris en compte.</p>
+  </div>
+
+  <div class="hp" aria-hidden="true">
+    <label for="website">Ne pas remplir ce champ</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <p class="small muted">Ces informations servent à étudier votre besoin et à vous répondre. Je peux décrire la mission aux membres dont la fiche correspond, sans votre nom ni celui de votre entreprise. <a href="/confidentialite#entreprises">Le détail et vos droits</a>.</p>
+
+  <p class="form-status" data-form-status role="alert" tabindex="-1" hidden></p>
+  <div class="form-secours" data-form-secours hidden>
+    <a class="btn btn--small" data-form-mail href={`mailto:${SITE.email}`} data-event="besoin_par_email_click">Envoyer mon besoin par email</a>
+    <button type="button" class="btn btn--small" data-form-copier data-event="besoin_copie_click">Copier le texte</button>
+    <span class="small" data-form-copie role="status"></span>
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn--red" data-event="besoin_submit_click"><span data-label>Envoyer mon besoin</span> <span class="arrow" aria-hidden="true">→</span></button>
+    <p class="small muted form-note">Réponse sous deux jours ouvrés : un ou deux profils qui collent, ou un non franc.</p>
+  </div>
+</form>
+
+<script>
+  import '../scripts/form';
+</script>

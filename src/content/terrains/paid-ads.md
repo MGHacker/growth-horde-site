@@ -1,6 +1,6 @@
 ---
 code: "T01"
-titreSeo: "Freelance paid ads senior (Google, Meta Ads) | Growth Horde"
+titreSeo: "Freelance Google Ads et Meta Ads senior | Growth Horde"
 descriptionSeo: "Vos campagnes Google, Meta, LinkedIn ou TikTok Ads pilotées sur la marge par un freelance paid ads senior, vu en visio. TJM observé : 500 à 650 € HT."
 accroche: "Des campagnes payantes jugées sur la marge et le coût par client, pas sur les clics. Je cherche pour vous le senior qui connaît vos canaux et votre niveau de budget."
 missions:
@@ -61,7 +61,7 @@ faq:
   - q: "Faut-il donner accès à nos comptes publicitaires au freelance ?"
     a: "Oui, au démarrage de la mission, donc après la signature. Pour l'appel de 20 minutes, aucun accès n'est nécessaire. Il me suffit de connaître vos plateformes actives, votre budget publicitaire mensuel et ce qui compte comme une conversion chez vous : achat, demande de devis ou appel. Si une agence gère le compte aujourd'hui, dites-le. Ouvrez ensuite au freelance un accès sur des comptes qui restent à votre nom : si la mission s'arrête, vous gardez l'historique."
 ---
-Le terrain paid ads, c'est l'acquisition payante : Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads. Le freelance choisit les canaux, structure les comptes, met en place le suivi des conversions, lance les campagnes et répartit le budget là où il rapporte.
+Le terrain paid ads, c'est l'acquisition payante : Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads. Le freelance (media buyer ou traffic manager, selon les entreprises) choisit les canaux, structure les comptes, met en place le suivi des conversions, lance les campagnes et répartit le budget là où il rapporte.
 
 Un senior ne monte pas un budget tant que les conversions remontent mal. Il écrit son plan de test, renouvelle les créas avant qu'elles s'usent et juge chaque campagne sur le coût par client et la marge, pas sur le taux de clic. Il coupe une campagne qui coûte sans rapporter, même quand c'est lui qui l'a lancée. Et un canal où vos clients ne sont pas, il vous le déconseille.
 

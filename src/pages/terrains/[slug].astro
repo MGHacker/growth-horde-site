@@ -9,7 +9,7 @@ import TerrainIcon from '../../components/TerrainIcon.astro';
 import Garant from '../../components/Garant.astro';
 import FAQ from '../../components/FAQ.astro';
 import StickyCta from '../../components/StickyCta.astro';
-import { TERRAINS, terrainBySlug } from '../../data/terrains';
+import { TERRAINS, cap, terrainBySlug } from '../../data/terrains';
 import { faqPage, service } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -22,8 +22,8 @@ const t = terrainBySlug(entry.id);
 if (!t) throw new Error(`Terrain inconnu : ${entry.id}`);
 const d = entry.data;
 const aTjm = Boolean(d.tarifs.tjmMin && d.tarifs.tjmMax);
-// Terme court (« paid ads ») : lié par une espace insécable pour ne pas se couper entre ses deux mots dans les titres.
-const termeTitre = t.terme.length <= 8 ? t.terme.replaceAll(' ', '\u00A0') : t.terme;
+// Nom du métier dans les titres. « paid ads » est lié par une espace insécable pour ne pas se couper entre ses deux mots.
+const metier = t.metier.replace('paid ads', 'paid\u00A0ads');
 const { Content } = await render(entry);
 const fmt = (n: number) => n.toLocaleString('fr-FR');
 const path = `/terrains/${t.slug}`;
@@ -31,11 +31,11 @@ const num = t.code.slice(1);
 const autres = TERRAINS.filter((x) => x.slug !== t.slug);
 const jsonLd = [
   service({
-    name: `Freelance ${t.terme} senior`,
+    name: `${cap(t.metier)} senior`,
     description: d.descriptionSeo,
     path,
     audience: 'Startups, PME et scale-ups',
-    serviceType: `Freelance ${t.terme}`,
+    serviceType: cap(t.metier),
   }),
   faqPage(path, d.faq),
 ];
@@ -64,18 +64,18 @@ const crumbs = [
         <span class="label">Terrain {num} / 10</span>
         <TerrainIcon code={t.code} size={34} />
       </p>
-      <h1 id="hero-titre">Freelance {termeTitre} <span class="t-red">senior.</span></h1>
+      <h1 id="hero-titre">{t.h1 ?? cap(metier)} <span class="t-red">senior.</span></h1>
       <p class="lead">{d.accroche}</p>
       <p class="hero-t__outils"><span class="label">Sur ce terrain</span> {t.outils}</p>
       <p class="hero-t__promesse">L'appel de 20 minutes est gratuit et sans engagement. Sous deux jours ouvrés, je reviens vers vous avec un membre que j'ai déjà vu en visio, ou avec un non franc et sa raison.</p>
       <div class="cta-row">
         <Button href={`/entreprises?terrain=${t.slug}#reserver`} variant="red" event="book_call_click">Trouver mon freelance<span class="cta-terme">{` ${t.terme}`}</span></Button>
       </div>
-      <p class="renvoi" data-piste="freelances">Vous êtes freelance {t.terme} senior ? <a href={`/rejoindre?terrain=${t.slug}#fiche`}>Rejoindre la Horde</a></p>
+      <p class="renvoi" data-piste="freelances">Vous êtes {t.metier} senior ? <a href={`/rejoindre?terrain=${t.slug}#fiche`}>Rejoindre la Horde</a></p>
     </div>
   </section>
 
-  <Section id="terrain" num="01" label="Le terrain" title={`Ce que fait un freelance ${termeTitre} senior.`}>
+  <Section id="terrain" num="01" label="Le terrain" title={`Ce que fait un ${metier} senior.`}>
     <div class="prose narrow-col"><Content /></div>
   </Section>
 
@@ -103,7 +103,7 @@ const crumbs = [
       </ul>
     </Section>
 
-    <Section id="tarifs" num="04" label="Tarifs observés" title="Combien coûte un senior sur ce terrain ?" variant="panel">
+    <Section id="tarifs" num="04" label="Tarifs observés" title={`Tarif d'un ${metier} senior : ${aTjm ? 'le TJM observé' : 'surtout au forfait'}.`} variant="panel">
       <div class:list={['tarifs', d.tarifs.forfaits.length === 0 && 'tarifs--solo']}>
         <div class="tarifs__col">
           <div class="tarifs__tjm">
@@ -153,11 +153,11 @@ const crumbs = [
       </div>
     </Section>
 
-    <Section id="faq" num="06" label="Questions fréquentes" title={`Recruter un freelance ${termeTitre} : vos questions.`} variant="panel">
+    <Section id="faq" num="06" label="Questions fréquentes" title={`Recruter un ${metier} : vos questions.`} variant="panel">
       <div class="narrow-col"><FAQ items={d.faq} piste="entreprises" /></div>
     </Section>
 
-    <Section id="freelances" num="07" label="Pour les freelances" title={`Freelance ${termeTitre} senior ?`} piste="freelances">
+    <Section id="freelances" num="07" label="Pour les freelances" title={`${cap(metier)} senior ?`} piste="freelances">
       <div class="pour-f">
         <p class="lead">Des missions sur votre terrain, filtrées sur votre TJM et votre rythme. Entrée gratuite, zéro exclusivité. Une fiche de deux minutes, et je vous réponds sous deux jours ouvrés.</p>
         <Button href={`/rejoindre?terrain=${t.slug}#fiche`} variant="navy" event="cta_freelances_click">Rejoindre la Horde</Button>
@@ -169,7 +169,7 @@ const crumbs = [
   <Section id="autres" num="08" label="Les autres terrains" title="Les 9 autres terrains.">
     <ul class="autres" role="list">
       {autres.map((x) => (
-        <li><a href={`/terrains/${x.slug}`}><span class="autres__code">{x.code}</span> Freelance {x.terme}</a></li>
+        <li><a href={`/terrains/${x.slug}`}><span class="autres__code">{x.code}</span> {cap(x.metier)}</a></li>
       ))}
     </ul>
     <div class="cta-row">

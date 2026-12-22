@@ -6,7 +6,7 @@ interface Props { texte: string }
 const { texte } = Astro.props;
 const visible = Date.now() < Date.parse(FERMETURE.reprise);
 ---
-{visible && <p class="avis-date" data-jusqu-au={FERMETURE.reprise}>{texte}</p>}
+{visible && <p class="avis-date" data-jusqu-au={FERMETURE.reprise}>{texte}<slot /></p>}
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-jusqu-au]').forEach((el) => {

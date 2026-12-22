@@ -1,6 +1,6 @@
 ---
 code: "T08"
-titreSeo: "Freelance data et CRO senior (GA4, A/B tests) | Growth Horde"
+titreSeo: "Consultant data et CRO freelance senior (GA4) | Growth Horde"
 descriptionSeo: "Vos chiffres ne collent pas ? Un freelance data et CRO senior remet GA4 et vos tags d'aplomb avant le premier test A/B. TJM observé : 500 à 650 € HT."
 accroche: "Pas de test A/B sur des chiffres faux. Le bon senior fiabilise d'abord votre mesure, puis s'en sert pour trancher, du tableau de bord à l'attribution."
 missions:

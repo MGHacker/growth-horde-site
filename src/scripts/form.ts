@@ -1,24 +1,28 @@
-// Formulaire de candidature : POST FormData vers le webhook n8n, honeypot, état d'envoi,
+// Formulaires du site (fiche freelance, besoin d'entreprise) : POST FormData vers le webhook n8n, champ piège, état d'envoi,
 // vraie erreur si le réseau ou le serveur échoue (jamais de faux succès), puis page merci.
+// Ce qui change d'un formulaire à l'autre est écrit dans ses attributs data-* : page merci, événement, texte de l'email de secours.
 import { track } from './track';
 import { getCanal, getReferrer, getUtm } from './attribution';
 
 const TIMEOUT_MS = 20000;
 
-document.querySelectorAll<HTMLFormElement>('form[data-form="candidature"]').forEach((form) => {
+document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const status = form.querySelector<HTMLElement>('[data-form-status]');
   const label = submit?.querySelector('[data-label]');
   const idleText = label?.textContent ?? '';
-  const merci = form.dataset.merci || '/rejoindre/merci';
+  const merci = form.dataset.merci || '/';
   form.noValidate = true;
 
-  // Terrain présélectionné quand on arrive d'une page terrain (?terrain=slug)
-  const slug = new URLSearchParams(location.search).get('terrain');
+  // Terrain présélectionné quand on arrive d'une page terrain (?terrain=slug), nom de la personne qui a partagé le lien (?apporteur=nom)
+  const params = new URLSearchParams(location.search);
+  const slug = params.get('terrain');
   if (slug && /^[a-z-]+$/.test(slug)) {
     const opt = form.querySelector<HTMLOptionElement>(`select[name="terrain"] option[data-slug="${slug}"]`);
     if (opt) opt.selected = true;
   }
+  const apporteur = form.querySelector<HTMLInputElement>('input[name="apporteur"]');
+  if (apporteur && !apporteur.value) apporteur.value = (params.get('apporteur') || '').slice(0, 80);
 
   const setStatus = (msg: string) => {
     if (!status) return;
@@ -27,27 +31,35 @@ document.querySelectorAll<HTMLFormElement>('form[data-form="candidature"]').forE
     if (msg) status.focus();
   };
 
-  // Envoi impossible (n8n ou réseau en panne) : la fiche déjà remplie part par email, sans rien retaper.
+  // Envoi impossible (n8n ou réseau en panne) : ce qui est déjà rempli part par email ou se copie, sans rien retaper.
+  // Les champs repris portent data-mail (leur libellé dans l'email).
   const secours = form.querySelector<HTMLElement>('[data-form-secours]');
+  const lienMail = secours?.querySelector<HTMLAnchorElement>('[data-form-mail]');
+  const copie = secours?.querySelector<HTMLElement>('[data-form-copie]');
+  const texteEmail = (max: number) => {
+    const d = new FormData(form);
+    const lignes = [...form.querySelectorAll<HTMLInputElement>('[data-mail]')].flatMap((el) => {
+      const brut = String(d.get(el.name) || '').trim();
+      const v = el.type === 'date' ? brut.split('-').reverse().join('/') : brut;
+      return v ? [`${el.dataset.mail} : ${v.length > max ? `${v.slice(0, max)}… (à compléter)` : v}`] : [];
+    });
+    const fin = form.dataset.mailFin;
+    return ['Bonjour Mehdi,', '', form.dataset.mailIntro || '', '', ...lignes, ...(fin ? ['', fin] : [])].join('\r\n');
+  };
   const proposerEmail = (on: boolean) => {
-    const lienMail = secours?.querySelector<HTMLAnchorElement>('[data-form-mail]');
     if (!secours || !lienMail) return;
-    if (on) {
-      const d = new FormData(form);
-      const v = (nom: string) => String(d.get(nom) || '').trim();
-      const lignes = [
-        'Bonjour Mehdi,', '', "Le formulaire de growth-horde.com n'a pas pu envoyer ma fiche. La voici.", '',
-        `Prénom : ${v('prenom')}`, `Email : ${v('email')}`, `Terrain : ${v('terrain')}`, `TJM minimum : ${v('tjm_min')} € HT par jour`,
-        `Forfait : ${v('forfait')}`, `Rythme : ${v('rythme')}`, `Disponibilité : ${v('disponibilite')}`, `Statut : ${v('statut')}`,
-        `Ville : ${v('ville')}`, `Préférence de travail : ${v('remote_pref')}`, `Lien : ${v('site_web')}`,
-        // Certaines messageries coupent les liens trop longs : la preuve est limitée, la personne complète dans son email.
-        ...(v('preuve') ? [`Preuve : ${v('preuve').slice(0, 500)}`] : []), '',
-        "J'ai coché la case d'accord du formulaire.",
-      ];
-      lienMail.href = `${lienMail.href.split('?')[0]}?subject=${encodeURIComponent('Ma fiche pour la Growth Horde')}&body=${encodeURIComponent(lignes.join('\r\n'))}`;
-    }
+    if (copie) copie.textContent = '';
+    // Certaines messageries coupent les liens trop longs : un texte long est limité ici, le bouton « Copier » donne tout.
+    if (on) lienMail.href = `${lienMail.href.split('?')[0]}?subject=${encodeURIComponent(form.dataset.mailSujet || '')}&body=${encodeURIComponent(texteEmail(500))}`;
     secours.hidden = !on;
   };
+  secours?.querySelector('[data-form-copier]')?.addEventListener('click', async () => {
+    if (!copie) return;
+    try {
+      await navigator.clipboard.writeText(texteEmail(Infinity));
+      copie.textContent = 'Copié. Collez-le dans un email à contact@growthconsult.net.';
+    } catch { copie.textContent = 'La copie a échoué : utilisez le bouton email.'; }
+  });
 
   const setSending = (on: boolean) => {
     if (!submit) return;
@@ -115,16 +127,16 @@ document.querySelectorAll<HTMLFormElement>('form[data-form="candidature"]').forE
     const timer = window.setTimeout(() => ctrl.abort(), TIMEOUT_MS);
     try {
       const res = await fetch(form.action, { method: 'POST', body: data, signal: ctrl.signal });
-      if (res.status === 400) { setStatus("Il manque une information : vérifiez votre prénom, votre email, votre terrain et la case d'accord, puis renvoyez."); setSending(false); return; }
+      if (res.status === 400) { setStatus('Il manque une information : vérifiez les champs obligatoires, puis renvoyez.'); setSending(false); return; }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      track('generate_lead', { form: form.dataset.form, lead_magnet: data.get('lead_magnet'), terrain: data.get('terrain'), canal: data.get('canal') });
+      track(form.dataset.evenement || 'generate_lead', { form: form.dataset.form, lead_magnet: data.get('lead_magnet'), terrain: data.get('terrain'), canal: data.get('canal') });
       location.assign(merci);
     } catch (err) {
       const aborted = err instanceof DOMException && err.name === 'AbortError';
       setStatus(
         aborted
-          ? "L'envoi prend trop de temps. Vos réponses sont toujours là : réessayez dans un instant. Si ça bloque encore, envoyez-moi la même fiche par email à contact@growthconsult.net, avec le bouton ci-dessous."
-          : "L'envoi n'a pas abouti (connexion ou serveur). Vos réponses sont toujours là : réessayez dans un instant. Si ça bloque encore, envoyez-moi la même fiche par email à contact@growthconsult.net, avec le bouton ci-dessous."
+          ? "L'envoi prend trop de temps. Vos réponses sont toujours là : réessayez dans un instant. Si ça bloque encore, envoyez-moi le même texte par email à contact@growthconsult.net, avec les boutons ci-dessous."
+          : "L'envoi n'a pas abouti (connexion ou serveur). Vos réponses sont toujours là : réessayez dans un instant. Si ça bloque encore, envoyez-moi le même texte par email à contact@growthconsult.net, avec les boutons ci-dessous."
       );
       proposerEmail(true);
       track('form_error', { form: form.dataset.form, reason: aborted ? 'timeout' : String(err).slice(0, 60) });
