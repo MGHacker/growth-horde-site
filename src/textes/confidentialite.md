@@ -2,7 +2,7 @@
 title: "Confidentialité et cookies"
 titleSeo: "Confidentialité et cookies | Growth Horde"
 description: "Les données que growth-horde.com collecte, pourquoi, combien de temps, chez quels prestataires et comment exercer vos droits. Cookies compris."
-maj: "18/12/2026"
+maj: "22/12/2026"
 ---
 
 ## L'essentiel
@@ -21,7 +21,7 @@ Dans cette page, « je » désigne Mehdi Naceri. Vos demandes arrivent directeme
 
 <h2 id="candidature">Votre fiche de freelance</h2>
 
-**Ce que vous envoyez.** Le formulaire de la page [Rejoindre](/rejoindre) demande votre prénom, votre email professionnel, votre terrain principal, votre TJM minimum, si vous travaillez aussi au forfait, votre rythme possible, votre disponibilité, votre statut, votre ville, votre préférence de travail et un lien LinkedIn ou portfolio. La preuve est facultative. La case à cocher recueille votre accord. Sans les champs obligatoires, je ne peux pas étudier votre candidature.
+**Ce que vous envoyez.** Le formulaire de la page [Rejoindre](/rejoindre) demande votre prénom, votre email professionnel, votre terrain principal, votre TJM minimum, si vous travaillez aussi au forfait, votre rythme possible, votre disponibilité, votre statut, votre ville, votre préférence de travail et un lien LinkedIn ou portfolio. La preuve est facultative. La case à cocher recueille votre accord. Sans les champs obligatoires, je ne peux pas étudier votre candidature. Si le formulaire ne répond pas, la page vous propose d'envoyer la même fiche par email.
 
 Le formulaire ajoute des repères techniques : son nom, l'adresse de la page, le canal d'arrivée (déduit des paramètres UTM ou du site d'où vous venez), les paramètres UTM eux-mêmes, le site extérieur d'où vous venez et l'heure d'envoi. Un champ invisible piège les robots : s'il est rempli, rien n'est envoyé. Il n'y a pas de CAPTCHA.
 
@@ -39,7 +39,7 @@ Le formulaire ajoute des repères techniques : son nom, l'adresse de la page, le
 
 ## Prise de rendez-vous
 
-La page [Entreprises](/entreprises) affiche mon agenda Calendly pour réserver 20 minutes en visio. Calendly est un service de Calendly, LLC, société américaine. La page peut aussi vous proposer de décrire votre besoin par écrit, dans un formulaire hébergé sur n8n Cloud. Je traite vos réponses comme une réservation, selon les mêmes règles.
+La page [Entreprises](/entreprises) affiche mon agenda Calendly pour réserver 20 minutes en visio. Calendly est un service de Calendly, LLC, société américaine. Vous pouvez aussi me décrire votre besoin par email. Je traite votre message comme une réservation, selon les mêmes règles.
 
 **Quand l'agenda se charge.** Il ne se charge que si vous appuyez sur « Voir les créneaux disponibles », sur mobile comme sur ordinateur. Les boutons « Réserver » du site mènent à ce bouton, sans ouvrir l'agenda. Avant ce clic, rien ne vient de Calendly.
 
@@ -59,23 +59,21 @@ Le site est hébergé par Vercel Inc., aux États-Unis. Pour afficher les pages 
 
 <h2 id="cookies">Cookies et mesure d'audience</h2>
 
-**La bannière.** Elle n'apparaît que si des outils de mesure sont installés sur le site. Elle propose deux catégories. « Mesure d'audience » couvre Google Analytics 4 et Google Tag Manager, fournis par Google Ireland Limited. « Analyse des sessions » couvre Hotjar, fourni par Content Square SAS depuis la reprise de Hotjar par Contentsquare, et Microsoft Clarity. Tout est refusé par défaut. « Tout refuser » est aussi simple que « Tout accepter », et « Personnaliser » permet de choisir catégorie par catégorie.
+**La bannière.** Elle n'apparaît que si des outils de mesure sont installés sur le site. Elle propose deux catégories. « Mesure d'audience » couvre Google Analytics 4, fourni par Google Ireland Limited. « Analyse des sessions » couvre Microsoft Clarity, fourni par Microsoft Ireland Operations Limited. Tout est refusé par défaut. « Tout refuser » est aussi simple que « Tout accepter », et « Personnaliser » permet de choisir catégorie par catégorie.
 
-**Votre choix.** Il est gardé 6 mois dans votre navigateur (stockage local, sous le nom `gh_consent_v1`), puis je vous le redemande. Vous pouvez le changer à tout moment avec le bouton « Gérer les cookies », en bas de chaque page. Si vous retirez votre accord, le site efface les cookies que ces outils ont déposés sur growth-horde.com et recharge la page. Les cookies déposés sur les domaines de Microsoft (clarity.ms, bing.com) ne s'effacent que depuis les réglages de votre navigateur.
+**Votre choix.** Il est gardé 6 mois dans votre navigateur (stockage local, sous le nom `gh_consent_v1`), puis je vous le redemande. Vous pouvez le changer à tout moment avec le bouton « Gérer les cookies », en bas de chaque page. Votre accord ne vaut que pour les outils présentés ce jour-là : si j'en ajoute un, la bannière vous le redemande. Si vous refusez ou retirez votre accord, le site efface les cookies et les repères que ces outils ont déposés sur growth-horde.com et, au besoin, recharge la page. Les cookies déposés sur les domaines de Microsoft (clarity.ms, bing.com) ne s'effacent que depuis les réglages de votre navigateur.
 
 **Rien avant votre accord.** Ces outils ne se chargent qu'après votre accord, qui est leur base légale. Le site utilise le mode de consentement de Google (Consent Mode v2) dans sa version de base : sans accord, aucune donnée n'est envoyée à Google.
 
-**Mesure d'audience.** Si vous l'acceptez, Google Analytics 4 compte les pages vues et les clics sur les boutons (adresse du lien et texte du bouton). Il enregistre aussi l'envoi d'une fiche de freelance (`generate_lead`), le clic vers la prise de rendez-vous (`book_call_click`), la réservation confirmée dans Calendly (`calendly_booked`), les erreurs d'envoi du formulaire et la mise à jour de votre choix de cookies. L'envoi d'une fiche ne transmet que le nom du formulaire et le terrain choisi, jamais vos coordonnées. Google Tag Manager sert à charger ces mesures.
+**Mesure d'audience.** Si vous l'acceptez, Google Analytics 4 compte les pages vues et les clics sur les boutons (adresse du lien et texte du bouton). Il enregistre aussi l'envoi d'une fiche de freelance (`generate_lead`), le clic vers la prise de rendez-vous (`book_call_click`), l'ouverture de l'agenda (`agenda_ouvert`), la réservation confirmée dans Calendly (`calendly_booked`), l'envoi d'un brief écrit (`brief_envoye`), les erreurs du formulaire et la mise à jour de votre choix de cookies. Il note aussi le défilement jusqu'en bas de page, les clics vers d'autres sites et le début de remplissage d'un formulaire. Avec chaque mesure partent la page vue, le site d'où vous venez, votre ville approximative, votre type d'appareil, votre navigateur et votre langue. L'envoi d'une fiche ne transmet que le nom du formulaire, le terrain choisi et le canal d'arrivée, jamais vos coordonnées.
 
 Les cookies de Google Analytics expirent 13 mois après votre dernière visite. Je règle la conservation des données dans Google Analytics sur 14 mois. Les signaux publicitaires de Google restent refusés, même après votre accord : vos données de mesure ne servent pas à la publicité. Google agit comme sous-traitant, selon ses conditions de traitement des données. Les données peuvent être traitées aux États-Unis par Google LLC, certifiée au Data Privacy Framework.
 
-**Analyse des sessions.** Si vous l'acceptez, Hotjar et Microsoft Clarity enregistrent vos clics, vos défilements et vos déplacements sur les pages, avec un identifiant aléatoire et sans votre nom. J'en tire des cartes de clics et je revois des sessions pour repérer ce qui bloque. Les champs de formulaire sont masqués : ce que vous tapez n'est pas enregistré.
+**Analyse des sessions.** Si vous l'acceptez, Microsoft Clarity enregistre vos clics, vos défilements et vos déplacements sur les pages, avec un identifiant aléatoire et sans votre nom. J'en tire des cartes de clics et je revois des sessions pour repérer ce qui bloque. Ce que vous tapez ou choisissez dans une liste est masqué avant l'envoi. Les boutons et les cases sur lesquels vous cliquez restent visibles dans l'enregistrement.
 
-Hotjar agit comme sous-traitant. Ses données sont stockées en Irlande, chez Amazon Web Services, et gardées 365 jours. Le support de Contentsquare peut y accéder depuis l'extérieur de l'Union européenne, avec des clauses contractuelles types.
+Je transmets à Clarity votre accord pour l'analyse et votre refus du stockage publicitaire : dans ce cas, Microsoft indique ne pas partager ces données avec Microsoft Ads. Microsoft peut aussi traiter ces données pour son propre compte. Le détail figure dans la [déclaration de confidentialité de Microsoft](https://privacy.microsoft.com/fr-fr/privacystatement). Les données de Clarity sont hébergées sur Microsoft Azure et peuvent être traitées aux États-Unis. Microsoft garde les enregistrements de sessions 30 jours. Il en garde un échantillon, ainsi que ceux que je marque, jusqu'à 9 mois. Les cartes de clics sont gardées 9 mois.
 
-Pour Clarity, je transmets votre accord pour l'analyse et votre refus du stockage publicitaire. Microsoft traite aussi ces données pour son propre compte, y compris, selon ses conditions, pour Microsoft Advertising. Le détail figure dans la [déclaration de confidentialité de Microsoft](https://privacy.microsoft.com/fr-fr/privacystatement). Les données de Clarity sont hébergées sur Microsoft Azure et peuvent être traitées aux États-Unis. Microsoft garde les enregistrements de sessions 30 jours. Il en garde un échantillon, ainsi que ceux que je marque, jusqu'à 9 mois. Les cartes de clics sont gardées 9 mois.
-
-**La source de votre visite.** Si vous acceptez la mesure d'audience, le site garde la source de votre visite jusqu'à la fermeture de l'onglet. Il s'agit des paramètres UTM (`gh_utm`) et du site extérieur d'où vous venez (`gh_ref`), gardés dans le stockage de session du navigateur. Cette source accompagne votre fiche ou votre réservation si vous en envoyez une. Sans votre accord, rien n'est gardé : le formulaire n'utilise que l'adresse de la page et le site d'où vous venez, au moment de l'envoi.
+**La source de votre visite.** Si vous acceptez la mesure d'audience, le site garde la source de votre visite jusqu'à la fermeture de l'onglet. Il s'agit des paramètres UTM (`gh_utm`) et du site extérieur d'où vous venez (`gh_ref`), gardés dans le stockage de session du navigateur. Cette source accompagne votre fiche ou votre réservation si vous en envoyez une. Sans votre accord, rien n'est gardé dans votre navigateur : la source passe seulement dans l'adresse des pages du site quand vous cliquez d'une page à l'autre, et le formulaire la lit au moment de l'envoi.
 
 ### Les cookies et le stockage du site
 
@@ -88,19 +86,14 @@ Pour Clarity, je transmets votre accord pour l'analyse et votre refus du stockag
 | `gh_utm`, `gh_ref` (stockage de session) | growth-horde.com | Garder la source de la visite, si la mesure d'audience est acceptée | Jusqu'à la fermeture de l'onglet |
 | `_ga` | Google Analytics 4 | Distinguer les visiteurs | 13 mois après la dernière visite |
 | `_ga_<identifiant>` | Google Analytics 4 | Garder l'état de la session | 13 mois après la dernière visite |
-| `_hjSessionUser_<identifiant>` | Hotjar | Reconnaître un visiteur d'une visite à l'autre | 1 an |
-| `_hjSession_<identifiant>` | Hotjar | Relier les pages vues d'une même session | 30 minutes, prolongées tant que vous naviguez |
-| `_hjTLDTest`, `_hjCookieTest`, `_hjLocalStorageTest`, `_hjSessionStorageTest` | Hotjar | Tests techniques | Effacés aussitôt |
-| `hjViewportId` (stockage de session), `hjActiveViewportIds` (stockage local) | Hotjar | Repérer l'onglet en cours | Jusqu'à la fermeture de la page |
 | `_clck` | Microsoft Clarity | Garder l'identifiant aléatoire du visiteur et ses préférences | 1 an |
 | `_clsk` | Microsoft Clarity | Relier les pages vues d'une même session | 1 jour |
+| `_cltk` (stockage de session) | Microsoft Clarity | Repérer l'onglet en cours | Jusqu'à la fermeture de l'onglet |
 | `CLID` (domaine clarity.ms) | Microsoft Clarity | Reconnaître le navigateur sur les sites qui utilisent Clarity | Non publiée par Microsoft (1 an selon les relevés courants) |
-| `ANONCHK` (domaine clarity.ms) | Microsoft Clarity | Vérifier que l'identifiant `MUID` n'est pas transmis à la publicité | Non publiée par Microsoft (10 minutes selon les relevés courants) |
-| `MR` (domaines clarity.ms et bing.com) | Microsoft Clarity | Indiquer s'il faut renouveler l'identifiant `MUID` | Non publiée par Microsoft (7 jours selon les relevés courants) |
-| `SM` (domaine clarity.ms) | Microsoft Clarity | Synchroniser l'identifiant `MUID` entre les domaines de Microsoft | Non publiée par Microsoft (fin de la session selon les relevés courants) |
-| `MUID` (domaines clarity.ms et bing.com) | Microsoft | Identifiant utilisé par Microsoft, notamment pour la publicité. Il n'est pas déposé ici, car le stockage publicitaire est refusé | 1 an s'il était déposé |
 
 </div>
+
+Les cookies publicitaires de Microsoft (`MUID`, `ANONCHK`, `MR`, `SM`) ne sont pas déposés : l'image qui les pose ne se charge que si le stockage publicitaire est accepté, et le site le refuse toujours.
 
 ### Les traceurs de Calendly
 
@@ -134,7 +127,6 @@ En dehors de moi, seuls les prestataires ci-dessous traitent vos données, chacu
 | Calendly, LLC, Attn: Privacy Department, 115 E Main St., Ste A1B, Buford, GA 30518, États-Unis | Prise de rendez-vous | États-Unis | Data Privacy Framework, clauses contractuelles types |
 | Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis | Hébergement du site | États-Unis et réseau mondial de Vercel | Data Privacy Framework, clauses contractuelles types |
 | Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande | Mesure d'audience, si vous l'acceptez | Union européenne et États-Unis | Data Privacy Framework (Google LLC), clauses contractuelles types |
-| Content Square SAS (Hotjar), 7 rue de Madrid, 75008 Paris | Analyse des sessions, si vous l'acceptez | Irlande, accès possible du support hors Union européenne | Données stockées dans l'Union européenne, clauses contractuelles types pour le support |
 | Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irlande | Analyse des sessions (Clarity), si vous l'acceptez | États-Unis | Clauses contractuelles types, Data Privacy Framework (Microsoft Corporation) |
 
 </div>

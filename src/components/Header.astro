@@ -6,6 +6,9 @@ import { NAV, LIENS } from '../config';
 interface Props { current?: string }
 const { current = '' } = Astro.props;
 const isCurrent = (href: string) => current === href || current.startsWith(href + '/');
+// Sur la page déjà ouverte, le bouton descend à l'agenda ou à la fiche : la recharger viderait une fiche commencée.
+const hrefE = current === '/entreprises' ? '/entreprises#reserver' : '/entreprises';
+const hrefF = current === '/rejoindre' ? '/rejoindre#fiche' : '/rejoindre';
 ---
 <div class="topbar">
   <div class="wrap topbar__inner">
@@ -34,14 +37,14 @@ const isCurrent = (href: string) => current === href || current.startsWith(href 
           <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
-      <a class="btn btn--red btn--small" href="/entreprises" data-event="nav_entreprises_click"><span class="pfx">Entreprises&nbsp;:&nbsp;</span>trouver un freelance</a>
-      <a class="btn btn--navy btn--small" href="/rejoindre" data-event="nav_freelances_click"><span class="pfx">Freelances&nbsp;:&nbsp;</span>rejoindre la Horde</a>
+      <a class="btn btn--red btn--small" href={hrefE} data-event="nav_entreprises_click"><span class="pfx">Entreprises&nbsp;:&nbsp;</span>trouver un freelance</a>
+      <a class="btn btn--navy btn--small" href={hrefF} data-event="nav_freelances_click"><span class="pfx">Freelances&nbsp;:&nbsp;</span>rejoindre la Horde</a>
     </nav>
     <details class="nav-mobile">
       <summary><span class="nav-mobile__label">Menu</span><span class="burger" aria-hidden="true"></span></summary>
       <nav class="nav-mobile__panel" aria-label="Navigation mobile">
-        <a class="btn btn--red btn--block" href="/entreprises">Entreprises : trouver un freelance</a>
-        <a class="btn btn--navy btn--block" href="/rejoindre">Freelances : rejoindre la Horde</a>
+        <a class="btn btn--red btn--block" href={hrefE}>Entreprises : trouver un freelance</a>
+        <a class="btn btn--navy btn--block" href={hrefF}>Freelances : rejoindre la Horde</a>
         <ul role="list">
           {NAV.map((item) => (
             <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>

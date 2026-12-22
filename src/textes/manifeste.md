@@ -51,7 +51,7 @@ Pour trier, il faut connaître le métier de l'intérieur. Je forme depuis 2009,
 
 Au départ, la Horde servait mes propres missions. Si elle a maintenant son site, c'est que j'ouvre la même sélection à deux publics. [Les entreprises](/entreprises) veulent un profil fiable, vite. [Les freelances seniors](/rejoindre) veulent des missions qui collent.
 
-La sélection, elle, ne bouge pas. La Horde couvre [10 terrains](/terrains), des paid ads au développement web, et je n'y fais entrer que des seniors, experts d'un terrain. Chaque candidat remplit une fiche : terrain, TJM, rythme, statut. Je la lis moi-même. Si elle colle, j'invite le candidat en visio.
+La sélection, elle, ne bouge pas. La Horde recrute sur [10 terrains](/terrains), des paid ads au développement web, et je n'y fais entrer que des seniors, experts d'un terrain. Chaque candidat remplit une fiche : terrain, TJM, rythme, statut. Je la lis moi-même. Si elle colle, j'invite le candidat en visio.
 
 Côté missions, même exigence. Chaque année, des milliers de missions growth passent sur LinkedIn, Collective, Codeur.com et Malt. Je les trie chaque jour. Une mission ne part que vers les membres dont la fiche correspond : terrain, TJM, disponibilité, rythme.
 

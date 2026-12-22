@@ -16,6 +16,9 @@ const jsonLd = [{
   author: { '@id': 'https://growthconsult.net/a-propos#mehdi' },
   publisher: { '@id': 'https://growth-horde.com/#organisation' },
   mainEntityOfPage: 'https://growth-horde.com/manifeste',
+  image: 'https://growth-horde.com/og/manifeste.png',
+  datePublished: '2026-12-18',
+  dateModified: fm.maj ?? '2026-12-18',
 }];
 const paras = (t: string) => t.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 ---

@@ -12,10 +12,10 @@ declare global {
 }
 
 export function track(event: string, params: Record<string, unknown> = {}): void {
-  window.dataLayer = window.dataLayer || [];
   const payload = { page_path: location.pathname, ...params };
-  window.dataLayer.push({ event, ...payload });
-  if (typeof window.gtag === 'function') window.gtag('event', event, payload);
+  // Un seul chemin : GTM lit aussi gtag('event') dans dataLayer, les deux ensemble déclenchent chaque balise deux fois.
+  if (document.querySelector<HTMLElement>('[data-consent]')?.dataset.gtm) (window.dataLayer = window.dataLayer || []).push({ event, ...payload });
+  else window.gtag?.('event', event, payload);
 }
 
 export {};

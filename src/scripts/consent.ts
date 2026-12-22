@@ -1,9 +1,9 @@
 // Consentement (Consent Mode v2, mode basique) : aucun outil de mesure ne se charge avant un oui.
 // Deux catégories : « mesure d'audience » (GA4, GTM) et « analyse des sessions » (Hotjar, Microsoft Clarity).
 import { track } from './track';
-import { persistAttribution } from './utm';
+import { oublierAttribution, persistAttribution } from './utm';
 
-type Choice = { analytics: boolean; sessions: boolean; ts: number };
+type Choice = { analytics: boolean; sessions: boolean; tools?: string; ts: number };
 type Config = { ga4?: string; gtm?: string; hotjar?: string; clarity?: string };
 
 const KEY = 'gh_consent_v1';
@@ -29,6 +29,10 @@ window.gtag('consent', 'default', {
 const root = document.querySelector<HTMLElement>('[data-consent]');
 const cfg: Config = root ? { ...root.dataset } : {};
 let loaded = { analytics: false, sessions: false };
+// Seuls les outils réellement branchés comptent : un accord ne vaut que pour ce que la bannière a présenté.
+const has = { analytics: Boolean(cfg.ga4 || cfg.gtm), sessions: Boolean(cfg.hotjar || cfg.clarity) };
+const outils = (['ga4', 'gtm', 'hotjar', 'clarity'] as const).filter((t) => cfg[t]);
+let declencheur: HTMLElement | null = null;
 
 function readChoice(): Choice | null {
   try {
@@ -36,6 +40,9 @@ function readChoice(): Choice | null {
     if (!raw) return null;
     const c = JSON.parse(raw) as Choice;
     if (!c.ts || Date.now() - c.ts > MAX_AGE_MS) return null;
+    // Outil ajouté depuis l'accord : on redemande (CNIL : accord requis pour chaque nouvelle finalité).
+    const connus = (c.tools || '').split(',');
+    if ((c.analytics || c.sessions) && outils.some((t) => !connus.includes(t))) return null;
     return c;
   } catch {
     return null;
@@ -43,7 +50,7 @@ function readChoice(): Choice | null {
 }
 
 function saveChoice(analytics: boolean, sessions: boolean): Choice {
-  const c = { analytics, sessions, ts: Date.now() };
+  const c = { analytics, sessions, tools: outils.join(','), ts: Date.now() };
   try { localStorage.setItem(KEY, JSON.stringify(c)); } catch { /* stockage indisponible : choix valable pour la page */ }
   return c;
 }
@@ -89,9 +96,14 @@ function enableSessions(): void {
   }
 }
 
-// Retrait du consentement : on efface les cookies posés par les outils et on recharge la page.
-function clearToolCookies(): void {
-  const prefixes = ['_ga', '_gid', '_gat', '_hj', '_clck', '_clsk', 'CLID', 'ANONCHK', 'MR', 'MUID', 'SM'];
+// Refus ou retrait : on efface ce que les outils de la catégorie refusée ont déposé sur le site.
+const TRACES = {
+  analytics: { cookies: ['_ga', '_gid', '_gat'], session: [] as string[] },
+  sessions: { cookies: ['_hj', '_clck', '_clsk'], session: ['_cltk', 'hjViewportId'] },
+};
+function clearTraces(cat: keyof typeof TRACES): void {
+  const prefixes = TRACES[cat].cookies;
+  try { TRACES[cat].session.forEach((k) => sessionStorage.removeItem(k)); } catch { /* stockage indisponible */ }
   const host = location.hostname;
   const domains = [host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`];
   document.cookie.split(';').forEach((c) => {
@@ -107,8 +119,9 @@ function apply(c: Choice): void {
   if (c.sessions) enableSessions();
 }
 
-function show(customize = false): void {
+function show(customize = false, depuis: HTMLElement | null = null): void {
   if (!root) return;
+  declencheur = depuis;
   const c = readChoice();
   const a = root.querySelector<HTMLInputElement>('[name="consent-analytics"]');
   const s = root.querySelector<HTMLInputElement>('[name="consent-sessions"]');
@@ -118,28 +131,34 @@ function show(customize = false): void {
   root.toggleAttribute('open', true);
   const panel = root.querySelector<HTMLElement>('[data-consent-panel]');
   if (panel) panel.hidden = !customize;
-  root.querySelector<HTMLButtonElement>(customize ? '[name="consent-analytics"]' : '[data-consent-action="refuse"]')?.focus({ preventScroll: true });
+  root.querySelector('[data-consent-action="customize"]')?.setAttribute('aria-expanded', String(customize));
+  // À l'arrivée, on ne prend pas le focus : Espace ou Entrée vaudrait refus. Il n'y entre que si le visiteur ouvre lui-même le panneau.
+  if (depuis) root.querySelector<HTMLElement>('[data-consent-panel] input')?.focus({ preventScroll: true });
 }
 
 function hide(): void {
   if (!root) return;
   root.hidden = true;
   root.removeAttribute('open');
+  declencheur?.focus({ preventScroll: true });
+  declencheur = null;
 }
 
 function decide(analytics: boolean, sessions: boolean): void {
-  const before = readChoice();
-  const c = saveChoice(analytics, sessions);
+  const c = saveChoice(analytics && has.analytics, sessions && has.sessions);
   hide();
-  const revoked = (before?.analytics && !analytics) || (before?.sessions && !sessions) || (loaded.analytics && !analytics) || (loaded.sessions && !sessions);
-  if (revoked) {
+  if (!c.analytics) {
+    // Coupe GA4 avant tout : sans cela, il envoie encore un signal « G100 » au rechargement.
+    [cfg.ga4, ...Object.keys((window as { google_tag_manager?: object }).google_tag_manager || {})]
+      .forEach((id) => { if (id?.startsWith('G-')) (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = true; });
     window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
-    clearToolCookies();
-    location.reload();
-    return;
+    clearTraces('analytics');
+    oublierAttribution();
   }
+  if (!c.sessions) clearTraces('sessions');
+  if ((loaded.analytics && !c.analytics) || (loaded.sessions && !c.sessions)) { location.reload(); return; }
   apply(c);
-  track('consent_update', { analytics, sessions });
+  track('consent_update', { analytics: c.analytics, sessions: c.sessions });
 }
 
 if (root) {
@@ -151,7 +170,7 @@ if (root) {
     else if (action === 'refuse') decide(false, false);
     else if (action === 'customize') {
       const panel = root.querySelector<HTMLElement>('[data-consent-panel]');
-      if (panel) { panel.hidden = false; root.querySelector<HTMLInputElement>('[name="consent-analytics"]')?.focus(); }
+      if (panel) { panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); panel.querySelector<HTMLInputElement>('input')?.focus(); }
     } else if (action === 'save') {
       const a = root.querySelector<HTMLInputElement>('[name="consent-analytics"]')?.checked ?? false;
       const s = root.querySelector<HTMLInputElement>('[name="consent-sessions"]')?.checked ?? false;
@@ -167,7 +186,15 @@ if (root) {
 }
 
 document.querySelectorAll<HTMLElement>('[data-consent-open]').forEach((el) => {
-  el.addEventListener('click', () => show(true));
+  el.addEventListener('click', () => show(true, el));
+});
+
+// Page rendue par le retour arrière du navigateur : on applique le choix fait entre-temps.
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted || !root) return;
+  const c = readChoice();
+  if ((loaded.analytics && !c?.analytics) || (loaded.sessions && !c?.sessions)) location.reload();
+  else if (c) { hide(); apply(c); }
 });
 
 // Clics mesurés : tout lien ou bouton portant data-event.

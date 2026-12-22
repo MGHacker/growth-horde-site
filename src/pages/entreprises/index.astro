@@ -11,7 +11,7 @@ import FAQ from '../../components/FAQ.astro';
 import TableauFormules from '../../components/TableauFormules.astro';
 import StickyCta from '../../components/StickyCta.astro';
 import { TERRAINS } from '../../data/terrains';
-import { FORMULAIRES } from '../../config';
+import { BESOIN_PAR_EMAIL } from '../../config';
 import { faqs } from '../../lib/faq';
 import { faqPage, service } from '../../lib/schema';
 
@@ -45,12 +45,10 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Entreprises', href: '/e
         <ul class="checks" role="list">
           <li>20 minutes en visio, zéro engagement.</li>
           <li>Ma réponse sous deux jours ouvrés après l'appel.</li>
-          <li>10 terrains couverts, des paid ads au développement web.</li>
+          <li>10 terrains, des paid ads au développement web. Si aucun membre ne colle, je vous le dis.</li>
         </ul>
         <div class="hero-e__garant"><Garant compact /></div>
-        {FORMULAIRES.brief && (
-          <p class="hero-e__brief"><a class="link-arrow" href={FORMULAIRES.brief} data-event="brief_click">Pas le temps d'un appel ? Décrivez votre besoin par écrit</a></p>
-        )}
+        <p class="hero-e__brief"><a class="link-arrow" href={BESOIN_PAR_EMAIL} data-event="brief_click">Pas le temps d'un appel ? Décrivez votre besoin par email</a></p>
         <p class="renvoi" data-piste="freelances">Vous êtes freelance growth ? <a href="/rejoindre">Rejoindre la Horde</a></p>
       </div>
       <div class="hero-e__cal">
@@ -101,7 +99,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Entreprises', href: '/e
       </div>
     </Section>
 
-    <Section id="terrains" num="03" label="Les terrains" title="10 terrains, un expert par besoin.">
+    <Section id="terrains" num="03" label="Les terrains" title="10 terrains, une sélection par besoin.">
       <p class="lead sec-intro">Chaque membre est référencé sur son terrain. Votre besoin en touche plusieurs ? Dites-le pendant l'appel : on commence par celui qui débloque le reste.</p>
       <ul class="plaques" role="list">
         {TERRAINS.map((t) => <li><CarteTerrain terrain={t} /></li>)}
@@ -134,7 +132,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Entreprises', href: '/e
         <FAQ items={faq} piste="entreprises" />
       </div>
     </Section>
-    <StickyCta mode="entreprises" />
+    <StickyCta mode="entreprises" ici />
   </div>
 
   <Section id="cta-final" num="06" label="On s'y met ?" title="20 minutes pour cadrer votre besoin." piste="entreprises">

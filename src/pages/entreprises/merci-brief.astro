@@ -26,3 +26,10 @@ import EmbedCalendly from '../../components/EmbedCalendly.astro';
     </div>
   </Section>
 </BaseLayout>
+
+<script>
+  // Brief écrit envoyé : n8n renvoie ici avec ?brief=ok. Compté à l'arrivée, pas à l'actualisation de la page.
+  import { track } from '../../scripts/track';
+  const arrivee = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (new URLSearchParams(location.search).get('brief') === 'ok' && arrivee?.type === 'navigate') track('brief_envoye', { form: 'brief-entreprise' });
+</script>

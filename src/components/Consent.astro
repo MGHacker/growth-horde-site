@@ -5,6 +5,8 @@ import { MESURE } from '../config';
 const hasAnalytics = Boolean(MESURE.ga4 || MESURE.gtm);
 const hasSessions = Boolean(MESURE.hotjar || MESURE.clarity);
 const active = hasAnalytics || hasSessions;
+const session = [MESURE.hotjar && 'Hotjar', MESURE.clarity && 'Microsoft Clarity'].filter(Boolean).join(' et ');
+const phrase = 'Pour améliorer le site, ' + [hasAnalytics && `je mesure l'audience (${MESURE.gtm ? 'Google Tag Manager, Google Analytics' : 'Google Analytics'})`, hasSessions && `j'analyse les sessions sans votre nom (${session})`].filter(Boolean).join(' et ') + '.';
 ---
 {active && (
   <section
@@ -15,15 +17,17 @@ const active = hasAnalytics || hasSessions;
     data-hotjar={MESURE.hotjar || undefined}
     data-clarity={MESURE.clarity || undefined}
     aria-labelledby="consent-title"
+    aria-describedby="consent-text"
+    data-nosnippet
     hidden
   >
     <div class="consent__inner">
       <h2 id="consent-title" class="consent__title">Cookies : vous choisissez</h2>
-      <p class="consent__text">
-        Je mesure l'audience du site{hasSessions ? ' et j\'analyse les sessions, sans votre nom,' : ''} pour l'améliorer. Rien ne se charge sans votre accord.
+      <p id="consent-text" class="consent__text">
+        {phrase} Rien ne se charge sans votre accord, modifiable à tout moment en bas de page.
         <a href="/confidentialite#cookies">En savoir plus</a>
       </p>
-      <div class="consent__panel" data-consent-panel hidden>
+      <div class="consent__panel" id="consent-panel" data-consent-panel hidden>
         {hasAnalytics && (
           <label class="consent-check">
             <input type="checkbox" name="consent-analytics" />
@@ -40,7 +44,7 @@ const active = hasAnalytics || hasSessions;
       </div>
       <div class="consent__actions">
         <button type="button" class="btn btn--small" data-consent-action="refuse">Tout refuser</button>
-        <button type="button" class="btn btn--small" data-consent-action="customize">Personnaliser</button>
+        <button type="button" class="btn btn--small" data-consent-action="customize" aria-expanded="false" aria-controls="consent-panel">Personnaliser</button>
         <button type="button" class="btn btn--small" data-consent-action="accept">Tout accepter</button>
       </div>
     </div>
@@ -55,6 +59,8 @@ const active = hasAnalytics || hasSessions;
   .consent {
     position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
     max-width: 760px; margin-inline: auto;
+    /* Petit écran en paysage ou zoom 400 % : le panneau défile au lieu d'être coupé en haut. */
+    max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
     background: var(--panel); border: var(--bw) solid var(--ink); box-shadow: 8px 8px 0 var(--shadow-c);
   }
   .consent[hidden] { display: none; }
@@ -66,5 +72,7 @@ const active = hasAnalytics || hasSessions;
   .consent__panel[hidden] { display: none; }
   .consent__actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .consent__actions .btn { padding-inline: 8px; box-shadow: 3px 3px 0 var(--shadow-c); }
+  /* Desktop : en bas à droite, la porte « Entreprises » de l'accueil reste entière. */
+  @media (min-width: 960px) { .consent { left: auto; right: 24px; bottom: 24px; max-width: 460px; } }
   @media (max-width: 420px) { .consent__actions .btn { font-size: .875rem; } }
 </style>

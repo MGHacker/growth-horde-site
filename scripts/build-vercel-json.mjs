@@ -1,4 +1,4 @@
-// Génère vercel.json (en-têtes de sécurité, CSP, cache, redirection www → apex).
+// Génère vercel.json (en-têtes de sécurité, CSP, cache, anciennes adresses, redirection www → apex).
 // La CSP est écrite ici en clair, source par source, pour rester relisible : node scripts/build-vercel-json.mjs
 import { writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -44,15 +44,27 @@ const csp = {
 };
 const cspValue = Object.entries(csp).map(([k, v]) => [k, ...v].join(' ')).join('; ');
 
+const SITE = 'https://growth-horde.com';
+const ANCIENNES_ADRESSES = {
+  '/recrutement-freelance': '/rejoindre',
+  '/tarifs': '/formules',
+  '/a-propos': '/manifeste',
+  '/missions-pour-:cible': '/entreprises', // /missions-pour-eti-ge-scaleup et ses variantes
+};
+
 const config = {
   $schema: 'https://openapi.vercel.sh/vercel.json',
   framework: 'astro',
-  buildCommand: 'npm run build',
+  // Un contrôle SEO ou éditorial en échec arrête la mise en ligne : la version précédente reste en place.
+  buildCommand: 'npm run build && npm run check:seo && npm run check:copy',
   outputDirectory: 'dist',
   cleanUrls: true,
   trailingSlash: false,
   redirects: [
-    { source: '/:path*', has: [{ type: 'host', value: 'www.growth-horde.com' }], destination: 'https://growth-horde.com/:path*', permanent: true },
+    // Pages de l'ancien site (Strikingly) encore connues des moteurs. Avant la règle www : une seule redirection, pas deux.
+    ...Object.entries(ANCIENNES_ADRESSES).map(([source, page]) => ({ source, destination: SITE + page, permanent: true })),
+    // Une seule adresse publique : growth-horde.com. Les déploiements d'aperçu gardent la leur.
+    ...['www.growth-horde.com', 'growth-horde.vercel.app'].map((value) => ({ source: '/:path*', has: [{ type: 'host', value }], destination: `${SITE}/:path*`, permanent: true })),
   ],
   headers: [
     {

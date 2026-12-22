@@ -2,7 +2,7 @@
 title: "Mentions légales"
 titleSeo: "Mentions légales | Growth Horde"
 description: "Éditeur, hébergeur, propriété intellectuelle et contact du site growth-horde.com, édité par Growth Consult, entreprise individuelle de Mehdi Naceri."
-maj: "18/12/2026"
+maj: "22/12/2026"
 ---
 
 Dans ces pages, « je » désigne Mehdi Naceri, qui représente Growth Consult.
@@ -13,7 +13,7 @@ Le site growth-horde.com est édité par Mehdi Naceri EI (entrepreneur individue
 
 - SIREN : 803 160 712
 - Code APE : 7022Z
-- TVA : non assujetti, franchise en base (article 293 B du CGI)
+- TVA : non applicable, article 293 B du CGI (franchise en base)
 - Adresse : 122 rue Ambroise Croizat, 93700 Drancy, France
 - Téléphone : 06 23 69 18 56
 - Email : contact@growthconsult.net
