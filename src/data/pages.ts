@@ -1,8 +1,5 @@
 // Registre des pages : sitemap, images Open Graph (une par page indexable).
-import { TERRAINS } from './terrains';
-
-// Majuscule initiale, sauf pour les noms d'outils écrits en minuscules (n8n).
-const cap = (s: string) => (/^n8n/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1));
+import { TERRAINS, cap } from './terrains';
 
 export type Piste = 'entreprises' | 'freelances' | 'les-deux';
 export interface PageInfo {
@@ -19,6 +16,7 @@ export interface PageInfo {
 export const PAGES: PageInfo[] = [
   { path: '/', og: 'accueil', ogTitle: 'Des freelances growth seniors, sélectionnés', ogRed: 'un par un.', ogSub: '', piste: 'les-deux', index: true },
   { path: '/entreprises', og: 'entreprises', ogTitle: 'Un freelance growth senior,', ogRed: 'choisi pour vous.', ogSub: '20 minutes en visio, zéro engagement. Réponse sous deux jours ouvrés.', piste: 'entreprises', index: true },
+  { path: '/entreprises/besoin', og: 'besoin', ogTitle: 'Décrivez votre besoin.', ogRed: 'Je le lis moi-même.', ogSub: 'Trois minutes par écrit. Réponse sous deux jours ouvrés.', piste: 'entreprises', index: true },
   { path: '/rejoindre', og: 'rejoindre', ogTitle: 'Freelance growth senior ?', ogRed: 'Des missions qui collent.', ogSub: 'Une fiche de deux minutes. Entrée gratuite, zéro exclusivité.', piste: 'freelances', index: true },
   { path: '/terrains', og: 'terrains', ogTitle: '10 terrains', ogRed: 'de chasse.', ogSub: 'Paid ads, SEO et GEO, outbound, automatisation et IA, data et CRO…', piste: 'les-deux', index: true },
   ...TERRAINS.map((t): PageInfo => ({

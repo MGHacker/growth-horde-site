@@ -70,6 +70,9 @@ export function suivreLesLiens(porterLaSource: boolean): void {
       a.closest('details')?.removeAttribute('open'); // menu mobile : il se referme, comme lors d'un changement de page
       return;
     }
+    // Le terrain d'où vient l'entreprise suit jusqu'au besoin par écrit, où il est présélectionné.
+    const terrain = new URLSearchParams(location.search).get('terrain');
+    if (terrain && u.pathname === '/entreprises/besoin') { u.searchParams.set('terrain', terrain); a.href = u.toString(); }
     if (!porterLaSource) return;
     if (utm.utm_source) Object.entries(utm).forEach(([k, v]) => { if (v && !u.searchParams.has(k)) u.searchParams.set(k, v); });
     else if (canal !== 'inconnu' && !u.searchParams.has('src')) u.searchParams.set('src', canal);

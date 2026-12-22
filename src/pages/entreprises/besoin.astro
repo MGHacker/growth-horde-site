@@ -1,0 +1,58 @@
+---
+// Le besoin par écrit : pour une entreprise qui n'a pas le temps d'un appel, ou quand l'agenda est fermé.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import FormulaireBesoin from '../../components/FormulaireBesoin.astro';
+
+const crumbs = [
+  { name: 'Accueil', href: '/' },
+  { name: 'Entreprises', href: '/entreprises' },
+  { name: 'Besoin par écrit', href: '/entreprises/besoin' },
+];
+---
+<BaseLayout
+  title="Confier une mission growth à un freelance | Growth Horde"
+  description="Décrivez votre besoin growth par écrit, en trois minutes. Je le lis moi-même et je vous réponds sous deux jours ouvrés : un profil senior, ou un non franc."
+  path="/entreprises/besoin"
+  og="besoin"
+  crumbs={crumbs}
+>
+  <Breadcrumb items={crumbs} />
+  <section class="besoin" data-piste="entreprises" aria-labelledby="besoin-titre">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="wrap besoin__grid">
+      <div class="besoin__texte">
+        <p class="guidon guidon--red">Entreprises</p>
+        <h1 id="besoin-titre">Décrivez votre besoin. <span class="t-red">Je le lis moi-même.</span></h1>
+        <p class="lead">Trois minutes par écrit, si vous n'avez pas le temps d'un appel. Je vous réponds sous deux jours ouvrés : avec un ou deux freelances seniors qui collent, ou avec un non franc.</p>
+        <p class="renvoi" data-piste="freelances">Vous êtes freelance growth ? <a href="/rejoindre">Rejoindre la Horde</a></p>
+      </div>
+      <div class="besoin__form" id="formulaire">
+        <FormulaireBesoin />
+      </div>
+      <div class="besoin__suite">
+        <h2 class="h3">Ce qui se passe ensuite</h2>
+        <ol class="etapes" role="list">
+          <li><h3>Je lis votre besoin</h3><p>Moi-même, sous deux jours ouvrés. S'il manque un détail, je vous le demande.</p></li>
+          <li><h3>Vous rencontrez le freelance</h3><p>30 minutes à trois, avant toute signature. S'il ne vous convient pas, vous ne signez pas.</p></li>
+          <li><h3>On signe, vous démarrez</h3><p>Périmètre, prix, formule : le cadre est écrit avant le premier jour.</p></li>
+        </ol>
+        <p><a class="link-arrow" href="/entreprises#reserver" data-event="book_call_click">Vous préférez en parler ? Réservez 20 minutes</a></p>
+        <p><a class="link-arrow" href="/formules">Combien ça coûte : les deux formules</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .besoin { position: relative; overflow: hidden; padding-block: clamp(20px, 3vw, 40px) clamp(48px, 6vw, 88px); }
+  .besoin__grid { position: relative; z-index: 1; display: grid; gap: clamp(24px, 4vw, 48px); align-items: start; }
+  .besoin__texte { display: grid; gap: 18px; justify-items: start; }
+  .besoin__form { background: var(--paper); border: var(--bw) solid var(--ink); box-shadow: 8px 8px 0 var(--shadow-c); padding: clamp(18px, 3vw, 32px); }
+  .besoin__suite { display: grid; gap: 18px; }
+  @media (min-width: 960px) {
+    .besoin__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr; }
+    .besoin__form { grid-column: 2; grid-row: 1 / span 2; }
+    .besoin__suite { grid-column: 1; }
+  }
+</style>

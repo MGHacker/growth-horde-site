@@ -30,7 +30,7 @@ const terrains = defineCollection({
         (t) => (t.tjmMin === undefined) === (t.tjmMax === undefined) && (t.tjmMin === undefined || t.tjmMin < (t.tjmMax ?? 0)),
         { message: 'tjmMin et tjmMax vont ensemble, avec tjmMin < tjmMax' },
       ),
-    faq: z.array(z.object({ q: z.string(), a: z.string() })).min(3).max(5),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).min(3).max(6),
   }),
 });
 

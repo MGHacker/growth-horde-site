@@ -46,6 +46,8 @@ faq:
     a: "Demandez-lui comment il évite le spam, puis ce qu'il fait d'une séquence qui n'obtient aucune réponse. Faites-vous raconter une campagne passée, des premières réponses jusqu'aux ventes. S'il vous promet un nombre de rendez-vous dès le premier échange, il compte sur le volume."
   - q: "Faut-il acheter un fichier de prospects ?"
     a: "Rarement tel quel. Un fichier acheté vieillit vite, et ses adresses périmées abîment vos domaines d'envoi. Vous devez aussi pouvoir dire à chaque prospect d'où viennent ses coordonnées. Un senior part de votre cible et construit la base à partir de signaux et d'outils d'enrichissement, puis il vérifie les adresses avant l'envoi. Si vous avez déjà une base ou un CRM, dites-le pendant l'appel : on part de ce qui existe."
+  - q: "SDR freelance ou freelance outbound : quelle différence ?"
+    a: "Un SDR freelance prospecte chaque jour et décroche des rendez-vous. Un freelance outbound senior construit le système qui les produit : ciblage, domaines d'envoi, séquences, CRM. Si votre offre est cadrée et qu'il vous manque des bras pour appeler, cherchez un SDR. Si rien n'est en place, commencez par le système."
 ---
 L'outbound, c'est aller chercher vos clients au lieu de les attendre : cold email, messages LinkedIn, séquences de relance, appels, jusqu'au rendez-vous dans l'agenda d'un commercial. Le freelance définit la cible, construit et enrichit la base de contacts, prépare l'infrastructure d'envoi, écrit les séquences et branche le tout à votre CRM.
 

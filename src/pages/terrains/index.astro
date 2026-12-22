@@ -6,7 +6,7 @@ import Section from '../../components/Section.astro';
 import Button from '../../components/Button.astro';
 import CarteTerrain from '../../components/CarteTerrain.astro';
 import StickyCta from '../../components/StickyCta.astro';
-import { TERRAINS } from '../../data/terrains';
+import { TERRAINS, cap } from '../../data/terrains';
 import { SITE } from '../../config';
 
 const contenus = new Map((await getCollection('terrains')).map((e) => [e.id, e.data]));
@@ -21,7 +21,7 @@ const jsonLd = [{
   '@type': 'ItemList',
   '@id': `${SITE.url}/terrains#liste`,
   name: 'Les 10 terrains de la Growth Horde',
-  itemListElement: TERRAINS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `Freelance ${t.terme} senior`, url: `${SITE.url}/terrains/${t.slug}` })),
+  itemListElement: TERRAINS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `${cap(t.metier)} senior`, url: `${SITE.url}/terrains/${t.slug}` })),
 }];
 const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Terrains', href: '/terrains' }];
 ---

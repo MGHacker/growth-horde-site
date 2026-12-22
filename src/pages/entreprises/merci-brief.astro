@@ -1,5 +1,5 @@
 ---
-// Après le brief écrit (formulaire n8n « Déposer une mission ») : proposer les 20 minutes tout de suite. Non indexée.
+// Après le besoin envoyé par écrit (/entreprises/besoin, ou le formulaire n8n « Déposer une mission ») : proposer les 20 minutes tout de suite. Non indexée.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
 import EmbedCalendly from '../../components/EmbedCalendly.astro';
@@ -22,13 +22,13 @@ import EmbedCalendly from '../../components/EmbedCalendly.astro';
 
   <Section id="appel" num="01" label="Pour aller plus vite" title="20 minutes, et on avance." piste="entreprises">
     <div class="narrow-col">
-      <EmbedCalendly />
+      <EmbedCalendly ecrit={false} />
     </div>
   </Section>
 </BaseLayout>
 
 <script>
-  // Brief écrit envoyé : n8n renvoie ici avec ?brief=ok. Compté à l'arrivée, pas à l'actualisation de la page.
+  // Besoin envoyé avec le formulaire n8n : il renvoie ici avec ?brief=ok (celui du site compte l'envoi lui-même). Compté à l'arrivée, pas à l'actualisation de la page.
   import { track } from '../../scripts/track';
   const arrivee = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
   if (new URLSearchParams(location.search).get('brief') === 'ok' && arrivee?.type === 'navigate') track('brief_envoye', { form: 'brief-entreprise' });

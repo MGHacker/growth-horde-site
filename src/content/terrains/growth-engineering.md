@@ -1,6 +1,6 @@
 ---
 code: "T04"
-titreSeo: "Freelance growth engineer senior (scraping) | Growth Horde"
+titreSeo: "Growth engineer et GTM engineer freelance | Growth Horde"
 descriptionSeo: "Expériences, scraping dans les règles, boucles d'acquisition : un growth engineer freelance senior qui code et mesure. TJM observé : 500 à 600 € HT."
 accroche: "Tracking, expériences, collecte de données, boucles d'acquisition : codés, mis en production et mesurés par la même personne, sans attendre votre équipe technique."
 missions:
@@ -59,6 +59,8 @@ faq:
     a: "Il est encadré : conditions d'utilisation des sites, protection des bases de données, RGPD dès qu'il touche des données personnelles. Un senior vérifie ce qui est permis avant de coder, passe par une API ou une base sous licence quand elles existent, et sait dire d'où vient chaque donnée. Si un profil propose d'aspirer n'importe quoi sans poser la question, passez votre chemin."
   - q: "Un growth engineer doit-il toucher à notre code ?"
     a: "Oui, c'est ce qui le distingue d'un consultant : il ne s'arrête pas aux recommandations, il code. Ouvrez-lui les accès une fois le cadre signé, avec des identifiants créés à votre nom et les seuls droits dont la mission a besoin. Pendant l'appel, dites-moi vos outils (analytics, CRM, base de données), ce que vous mesurez déjà, et si vos développeurs relisent le code d'un intervenant extérieur : le profil à chercher en dépend."
+  - q: "Growth engineer, growth hacker, GTM engineer : quelle différence ?"
+    a: "Le growth engineer écrit le code qui sert la croissance : mesure, expériences, boucles de partage, collecte de données. Le GTM engineer fait ce travail côté vente. Growth hacker est le nom plus ancien et plus large, souvent employé pour les deux."
 ---
 Le growth engineering met du code au service de la croissance. Le freelance pose le tracking pour savoir ce qui se passe dans votre produit. Il code les expériences, écrit les scripts qui collectent et enrichissent des données, construit des boucles d'acquisition. Une boucle, c'est quand chaque utilisateur en amène un autre : il partage un document, son destinataire découvre l'outil.
 
