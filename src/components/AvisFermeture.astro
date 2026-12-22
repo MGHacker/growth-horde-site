@@ -1,0 +1,19 @@
+---
+// Avis daté (agenda fermé). Il n'est pas construit après la date de reprise, et le script l'enlève
+// ce jour-là même si le site n'a pas été redéployé.
+import { FERMETURE } from '../config';
+interface Props { texte: string }
+const { texte } = Astro.props;
+const visible = Date.now() < Date.parse(FERMETURE.reprise);
+---
+{visible && <p class="avis-date" data-jusqu-au={FERMETURE.reprise}>{texte}</p>}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-jusqu-au]').forEach((el) => {
+    if (Date.now() >= Date.parse(el.dataset.jusquAu || '')) el.remove();
+  });
+</script>
+
+<style>
+  .avis-date { border-left: 8px solid var(--red); padding: 4px 0 4px 14px; font-weight: 500; }
+</style>

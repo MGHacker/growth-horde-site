@@ -82,7 +82,7 @@ const crumbs = [
   <!-- La barre d'appel collante ne vit qu'à partir des missions : au premier écran mobile, elle apparaissait à moitié sous le hero. -->
   <div class="sticky-zone">
     <Section id="missions" num="02" label="Missions typiques" title="Le genre de missions qui passent." variant="panel">
-      <p class="lead sec-intro">Des exemples anonymisés, tirés des missions que je trie chaque jour. Aucun nom d'entreprise.</p>
+      <p class="lead sec-intro">Des exemples anonymisés, tirés d'offres réelles publiées en 2026 sur Collective, Codeur.com et LinkedIn. Aucun nom d'entreprise.</p>
       <ul class="missions" role="list">
         {d.missions.map((m, i) => (
           <li class="fiche mission">
@@ -163,7 +163,7 @@ const crumbs = [
         <Button href={`/rejoindre?terrain=${t.slug}#fiche`} variant="navy" event="cta_freelances_click">Rejoindre la Horde</Button>
       </div>
     </Section>
-    <StickyCta mode="les-deux" />
+    <StickyCta mode="les-deux" terrain={t.slug} />
   </div>
 
   <Section id="autres" num="08" label="Les autres terrains" title="Les 9 autres terrains.">

@@ -37,7 +37,7 @@ export const CALENDLY = {
   url: CALENDLY_BASE,
   embedParams: {
     hide_gdpr_banner: '1',
-    hide_event_type_details: '0',
+    hide_event_type_details: '1',
     primary_color: 'c21a12',
     text_color: '15120b',
     background_color: 'fbf9f1',
@@ -46,20 +46,52 @@ export const CALENDLY = {
   },
 } as const;
 
+// Fermeture de l'agenda, relevée dans Calendly le 22/12/2026 (aucun créneau du 24/12 au 03/01, entreprises et freelances).
+// À changer ici à la prochaine fermeture : les avis disparaissent d'eux-mêmes à la date de reprise.
+export const FERMETURE = {
+  reprise: '2027-01-04T00:00:00+01:00',
+  entreprises: 'Agenda fermé du 24 décembre au 3 janvier. Premiers créneaux ensuite : lundi 4 janvier.',
+  freelances: 'Les prochaines visios ont lieu à partir du lundi 4 janvier.',
+} as const;
+
 export const FORMULAIRES = {
   // Webhook du workflow n8n « Growth Horde · Candidature site ».
   candidature:
     env.PUBLIC_N8N_WEBHOOK_URL || 'https://mdn.app.n8n.cloud/webhook/growth-horde-candidature',
-  // Formulaire n8n « Déposer une mission » : le lien n'apparaît que s'il est renseigné.
-  brief: env.PUBLIC_BRIEF_FORM_URL || '',
 } as const;
 
+// Besoin d'entreprise par écrit : un email à trous. Il ne dépend d'aucun robot, donc il marche même quand n8n est à l'arrêt.
+export const BESOIN_PAR_EMAIL = `mailto:${SITE.email}?subject=${encodeURIComponent('Mon besoin en freelance growth')}&body=${encodeURIComponent([
+  'Bonjour Mehdi,', '',
+  'Voici mon besoin en freelance growth.', '',
+  'Mon entreprise :',
+  'Le terrain (paid ads, SEO, outbound, automatisation…) :',
+  'Ce que je veux obtenir :',
+  'Le budget (TJM ou forfait) :',
+  'Le rythme et la durée :',
+  'La date de début :', '',
+].join('\r\n'))}`;
+
+// Identifiant mal collé (espaces, adresse, balise entière) : on garde la partie utile, sinon le build s'arrête.
+// Sans ce contrôle, la mesure resterait muette sans aucune erreur visible.
+function identifiant(nom: string, valeur: string | undefined, motif: RegExp): string {
+  const brut = (valeur || '').trim();
+  if (!brut) return '';
+  const trouve = brut.match(motif);
+  if (!trouve) throw new Error(`${nom} : format inattendu (« ${brut.slice(0, 60)} »)`);
+  return trouve[1] ?? trouve[0];
+}
+
+const gtm = identifiant('PUBLIC_GTM_ID', env.PUBLIC_GTM_ID, /GTM-[A-Z0-9]{4,12}/);
+const ga4 = identifiant('PUBLIC_GA4_ID', env.PUBLIC_GA4_ID, /G-[A-Z0-9]{6,14}/);
+
 export const MESURE = {
-  gtm: env.PUBLIC_GTM_ID || '',
-  ga4: env.PUBLIC_GA4_ID || '',
-  hotjar: env.PUBLIC_HOTJAR_ID || '',
-  clarity: env.PUBLIC_CLARITY_ID || '',
-  gscVerification: env.PUBLIC_GSC_VERIFICATION || '',
+  gtm,
+  // GTM charge lui-même GA4 : les deux ensemble compteraient chaque page deux fois.
+  ga4: gtm ? '' : ga4,
+  hotjar: identifiant('PUBLIC_HOTJAR_ID', env.PUBLIC_HOTJAR_ID, /^\d{5,9}$/),
+  clarity: identifiant('PUBLIC_CLARITY_ID', env.PUBLIC_CLARITY_ID, /(?:^|\/tag\/)([a-z0-9]{8,14})$/),
+  gscVerification: identifiant('PUBLIC_GSC_VERIFICATION', env.PUBLIC_GSC_VERIFICATION, /(?:content=["'])?([\w-]{6,})["']?\s*(?:\/?>)?$/),
 } as const;
 
 // Production = déploiement de production Vercel. En preview, les [À FOURNIR : …] restent visibles.

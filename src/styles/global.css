@@ -136,6 +136,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 88px; }
+@media (max-width: 959px) { html { scroll-padding-bottom: 88px; } }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -542,7 +543,7 @@ fieldset.field { border: 0; }
   .site-header nav, .sticky-cta, .consent, .site-footer nav { display: none !important; }
   body { background: #fff; color: #000; }
 }
-.form-note { margin-top: 12px; }
+.form-note, .form-avis { margin-top: 12px; }
 
 /* ---------- Blocs partagés entre pages ---------- */
 .renvoi { font-size: var(--fs-small); border-left: 6px solid var(--piste); padding: 6px 12px 6px 12px; background: var(--paper); width: fit-content; max-width: 100%; }

@@ -38,8 +38,9 @@ const hasMesure = Boolean(MESURE.ga4 || MESURE.gtm || MESURE.hotjar || MESURE.cl
     <meta name="theme-color" content="#F1ECDF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0E0C07" media="(prefers-color-scheme: dark)" />
     <script is:inline set:html={THEME_INIT}></script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
@@ -63,12 +64,12 @@ const hasMesure = Boolean(MESURE.ga4 || MESURE.gtm || MESURE.hotjar || MESURE.cl
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
+    {hasMesure && <Consent />}
     <Header current={current} />
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
     <Footer showCookies={hasMesure} />
-    {hasMesure && <Consent />}
     <script>
       import '../scripts/utm';
     </script>

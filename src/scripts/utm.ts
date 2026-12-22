@@ -1,3 +1,5 @@
+import { suivreLesLiens } from './attribution';
+
 // Attribution : garde les UTM et le référent de la page d'arrivée pendant la visite (sessionStorage),
 // uniquement si le visiteur a accepté la mesure d'audience. Sans accord, rien n'est stocké :
 // l'attribution se fait alors sur l'URL et le référent de la page courante, au moment de l'envoi.
@@ -27,4 +29,11 @@ export function persistAttribution(): void {
   } catch { /* stockage indisponible */ }
 }
 
-if (mesureAcceptee()) persistAttribution();
+// Retrait ou refus : la source gardée pendant la visite disparaît aussi.
+export function oublierAttribution(): void {
+  try { sessionStorage.removeItem('gh_utm'); sessionStorage.removeItem('gh_ref'); } catch { /* stockage indisponible */ }
+}
+
+const mesure = mesureAcceptee();
+if (mesure) persistAttribution();
+suivreLesLiens(!mesure);

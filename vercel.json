@@ -1,17 +1,48 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build && npm run check:seo && npm run check:copy",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/recrutement-freelance",
+      "destination": "https://growth-horde.com/rejoindre",
+      "permanent": true
+    },
+    {
+      "source": "/tarifs",
+      "destination": "https://growth-horde.com/formules",
+      "permanent": true
+    },
+    {
+      "source": "/a-propos",
+      "destination": "https://growth-horde.com/manifeste",
+      "permanent": true
+    },
+    {
+      "source": "/missions-pour-:cible",
+      "destination": "https://growth-horde.com/entreprises",
+      "permanent": true
+    },
     {
       "source": "/:path*",
       "has": [
         {
           "type": "host",
           "value": "www.growth-horde.com"
+        }
+      ],
+      "destination": "https://growth-horde.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "growth-horde.vercel.app"
         }
       ],
       "destination": "https://growth-horde.com/:path*",

@@ -1,6 +1,7 @@
 // Génère les icônes PNG à partir du logo 02 (monogramme GH dans le guidon).
 // Usage : node scripts/make-icons.mjs (à relancer seulement si le logo change).
-// - favicon-32.png : la version dessinée au pixel (grille de 16), identique à public/favicon.svg.
+// - favicon.ico (16, 32 et 48 px) et favicon-96.png : la version dessinée au pixel (grille de 16), identique à public/favicon.svg.
+//   Google affiche dans ses résultats une icône d'au moins 48 px, et demande /favicon.ico d'office.
 // - apple-touch-icon.png et logo-512.png : le monogramme vectoriel (lettres Anton) sur fond papier.
 import { Resvg } from '@resvg/resvg-js';
 import { writeFileSync } from 'node:fs';
@@ -21,13 +22,32 @@ const square = (size, markWidth) => {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="${PAPER}"/><g transform="translate(${x} ${y}) scale(${scale})"><path fill="${RED}" d="${GUIDON}"/><path fill="${PAPER}" d="${GH}"/></g></svg>`;
 };
 
-const render = (svg, size, out) => {
-  const png = new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();
-  writeFileSync(out, png);
-  console.log(out, png.length);
+const toPng = (svg, size) => new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();
+const save = (out, buffer) => { writeFileSync(out, buffer); console.log(out, buffer.length); };
+const render = (svg, size, out) => save(out, toPng(svg, size));
+
+// Conteneur ICO : un en-tête de 6 octets, 16 octets par taille, puis les PNG à la suite.
+const toIco = (sizes) => {
+  const pngs = sizes.map((size) => toPng(PIXEL, size));
+  const head = Buffer.alloc(6 + 16 * sizes.length);
+  head.writeUInt16LE(1, 2); // type : icône
+  head.writeUInt16LE(sizes.length, 4);
+  let offset = head.length;
+  pngs.forEach((png, i) => {
+    const at = 6 + 16 * i;
+    head.writeUInt8(sizes[i], at); // largeur
+    head.writeUInt8(sizes[i], at + 1); // hauteur
+    head.writeUInt16LE(1, at + 4); // plans de couleur
+    head.writeUInt16LE(32, at + 6); // bits par pixel
+    head.writeUInt32LE(png.length, at + 8);
+    head.writeUInt32LE(offset, at + 12);
+    offset += png.length;
+  });
+  return Buffer.concat([head, ...pngs]);
 };
 
-render(PIXEL, 32, 'public/favicon-32.png');
+save('public/favicon.ico', toIco([16, 32, 48]));
+render(PIXEL, 96, 'public/favicon-96.png');
 // iOS arrondit les coins : le monogramme reste dans la zone sûre (environ 70 % de la largeur).
 render(square(180, 124), 180, 'public/apple-touch-icon.png');
 render(square(512, 360), 512, 'public/images/logo-512.png');

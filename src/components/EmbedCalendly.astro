@@ -1,6 +1,7 @@
 ---
 // Agenda Calendly 20 min : façade sans JS tiers au chargement, iframe au clic seulement (le clic vaut accord pour les cookies de Calendly).
-import { CALENDLY } from '../config';
+import AvisFermeture from './AvisFermeture.astro';
+import { CALENDLY, FERMETURE } from '../config';
 interface Props { id?: string; merci?: string }
 const { id = 'reserver', merci = '/entreprises/merci' } = Astro.props;
 const src = `${CALENDLY.url}?${new URLSearchParams(CALENDLY.embedParams as unknown as Record<string, string>).toString()}`;
@@ -15,9 +16,11 @@ const direct = `${CALENDLY.url}?utm_source=growth-horde.com&utm_medium=site&utm_
       <li>Zéro engagement. Si aucun profil ne colle, je vous le dis.</li>
       <li>Réponse sous deux jours ouvrés après l'appel.</li>
     </ul>
-    <button type="button" class="btn btn--red" data-calendly-load data-event="book_call_click">Voir les créneaux disponibles <span class="arrow" aria-hidden="true">→</span></button>
-    <p class="small muted">L'agenda est géré par Calendly : en l'ouvrant, vous acceptez ses cookies, dont certains servent à sa mesure d'audience et à son marketing (<a href="/confidentialite#cookies">le détail</a>). Sans l'agenda, écrivez-moi à <a href="mailto:contact@growthconsult.net">contact@growthconsult.net</a>, je vous propose un créneau. <a href={direct} data-event="book_call_click" target="_blank" rel="noopener">Ouvrir l'agenda dans un nouvel onglet</a></p>
+    <AvisFermeture texte={FERMETURE.entreprises} />
+    <a class="btn btn--red" href={direct} target="_blank" rel="noopener" data-calendly-load data-calendly-direct data-event="agenda_ouvert">Voir les créneaux disponibles <span class="arrow" aria-hidden="true">→</span></a>
+    <p class="small muted">L'agenda est géré par Calendly : en l'ouvrant, vous acceptez ses cookies, dont certains servent à sa mesure d'audience et à son marketing (<a href="/confidentialite#cookies">le détail</a>). Sans l'agenda, écrivez-moi à <a href="mailto:contact@growthconsult.net">contact@growthconsult.net</a>, je vous propose un créneau. <a href={direct} data-calendly-direct data-event="agenda_ouvert" target="_blank" rel="noopener">Ouvrir l'agenda dans un nouvel onglet</a></p>
   </div>
+  <p class="calendly__secours small muted" data-calendly-secours>Chargement de l'agenda… L'agenda ne s'affiche pas ? <a href={direct} data-calendly-direct target="_blank" rel="noopener">Ouvrez-le dans un nouvel onglet</a> ou écrivez-moi à <a href="mailto:contact@growthconsult.net">contact@growthconsult.net</a>, je vous propose un créneau.</p>
   <div class="calendly__frame" data-calendly-frame></div>
 </div>
 
@@ -31,6 +34,8 @@ const direct = `${CALENDLY.url}?utm_source=growth-horde.com&utm_medium=site&utm_
   .calendly__kicker { color: var(--red); }
   .calendly__title { font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-h3); line-height: 1; }
   .calendly.is-loaded .calendly__facade { display: none; }
+  .calendly__secours { display: none; padding: 12px 16px 0; }
+  .calendly.is-loaded .calendly__secours { display: block; }
   .calendly__frame :global(iframe) { display: block; width: 100%; height: 760px; border: 0; background: var(--panel); }
   @media (max-width: 640px) { .calendly__frame :global(iframe) { height: 1040px; } }
 </style>

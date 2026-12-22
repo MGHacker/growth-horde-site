@@ -1,7 +1,8 @@
 ---
 // La fiche freelance (deux minutes) : les champs dont les workflows n8n se servent pour filtrer les missions.
 // Sans JavaScript, le formulaire part quand même vers n8n, qui redirige vers la page merci.
-import { FORMULAIRES } from '../config';
+import AvisFermeture from './AvisFermeture.astro';
+import { FERMETURE, FORMULAIRES, SITE } from '../config';
 import { TERRAINS } from '../data/terrains';
 
 const RYTHMES = ['Temps plein', '3 à 4 jours par semaine', '1 à 2 jours par semaine', 'Ponctuel'];
@@ -16,7 +17,6 @@ const REMOTE = ['Full remote', 'Hybride', 'Sur site possible'];
   action={FORMULAIRES.candidature}
   method="post"
   enctype="multipart/form-data"
-  novalidate
   aria-describedby="fiche-aide"
 >
   <p id="fiche-aide" class="small muted">Tous les champs sont obligatoires, sauf la preuve. Comptez deux minutes.</p>
@@ -32,7 +32,7 @@ const REMOTE = ['Full remote', 'Hybride', 'Sur site possible'];
     </div>
     <div class="field">
       <label for="email">Email professionnel</label>
-      <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="email-err" data-msg="Indiquez un email valide, par exemple jean.dupont@exemple.fr." />
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" aria-describedby="email-err" data-msg="Indiquez un email valide, par exemple jean.dupont@exemple.fr." />
       <p id="email-err" class="err" hidden></p>
     </div>
   </div>
@@ -50,13 +50,13 @@ const REMOTE = ['Full remote', 'Hybride', 'Sur site possible'];
     </div>
     <div class="field">
       <label for="tjm_min">TJM minimum (€ HT par jour)</label>
-      <input id="tjm_min" name="tjm_min" type="number" inputmode="numeric" min="100" max="3000" step="10" required aria-describedby="tjm-hint tjm_min-err" data-msg="Indiquez votre TJM minimum, en euros HT, entre 100 et 3 000." />
+      <input id="tjm_min" name="tjm_min" type="number" inputmode="numeric" min="100" max="3000" step="1" required aria-describedby="tjm-hint tjm_min-err" data-msg="Indiquez votre TJM minimum, en euros HT, entre 100 et 3 000." />
       <p id="tjm-hint" class="hint">En dessous, vous ne recevez pas la mission.</p>
       <p id="tjm_min-err" class="err" hidden></p>
     </div>
   </div>
 
-  <fieldset class="field">
+  <fieldset class="field" aria-describedby="forfait-err">
     <legend>Vous travaillez aussi au forfait ?</legend>
     <div class="choices">
       <label class="choice"><input type="radio" name="forfait" value="Oui" required data-msg="Dites-moi si vous acceptez les missions au forfait." /><span>Oui</span></label>
@@ -65,7 +65,7 @@ const REMOTE = ['Full remote', 'Hybride', 'Sur site possible'];
     <p id="forfait-err" class="err" hidden></p>
   </fieldset>
 
-  <fieldset class="field">
+  <fieldset class="field" aria-describedby="rythme-err">
     <legend>Votre rythme possible</legend>
     <div class="choices">
       {RYTHMES.map((r, i) => (
@@ -75,7 +75,7 @@ const REMOTE = ['Full remote', 'Hybride', 'Sur site possible'];
     <p id="rythme-err" class="err" hidden></p>
   </fieldset>
 
-  <fieldset class="field">
+  <fieldset class="field" aria-describedby="disponibilite-err">
     <legend>Disponibilité</legend>
     <div class="choices">
       {DISPOS.map((d, i) => (
@@ -101,7 +101,7 @@ const REMOTE = ['Full remote', 'Hybride', 'Sur site possible'];
     </div>
   </div>
 
-  <fieldset class="field">
+  <fieldset class="field" aria-describedby="remote_pref-err">
     <legend>Préférence de travail</legend>
     <div class="choices">
       {REMOTE.map((r, i) => (
@@ -129,16 +129,18 @@ const REMOTE = ['Full remote', 'Hybride', 'Sur site possible'];
   </div>
 
   <label class="consent-check">
-    <input type="checkbox" name="consentement" value="oui" required data-msg="Cochez la case pour que je puisse étudier votre fiche." />
+    <input type="checkbox" name="consentement" value="oui" required aria-describedby="consentement-err" data-msg="Cochez la case pour que je puisse étudier votre fiche." />
     <span>J'accepte que Growth Consult utilise ces informations pour étudier ma candidature, me proposer des missions et, si je deviens membre, présenter mon profil sans mon nom aux entreprises, y compris sur une page publique des membres disponibles. Je peux demander leur suppression à tout moment à contact@growthconsult.net. <a href="/confidentialite#candidature">Confidentialité</a></span>
   </label>
   <p id="consentement-err" class="err" hidden></p>
 
   <p class="form-status" data-form-status role="alert" tabindex="-1" hidden></p>
+  <p data-form-secours hidden><a class="btn btn--small" data-form-mail href={`mailto:${SITE.email}`} data-event="fiche_par_email_click">Envoyer ma fiche par email</a></p>
 
   <div>
     <button type="submit" class="btn btn--navy" data-event="candidature_submit_click"><span data-label>Envoyer ma fiche</span> <span class="arrow" aria-hidden="true">→</span></button>
     <p class="small muted form-note">Réponse sous deux jours ouvrés : le lien de la visio, ou un non avec la raison.</p>
+    <div class="form-avis"><AvisFermeture texte={FERMETURE.freelances} /></div>
   </div>
 </form>
 
